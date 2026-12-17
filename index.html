@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSPhoto</title>
+<meta name="claude:search" content="Site portfolio de photographie SSPhoto, en français. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Exemples dessinés à remplacer par ses propres photos.">
+<meta name="description" content="SSPhoto : portfolio de photographies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#haut" id="mark">SSPhoto</a>
+  <nav aria-label="Navigation principale">
+    <a href="#galerie">Galerie</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="hero band">
+    <div class="intro">
+      <h1 id="titre">SSPhoto</h1>
+      <p class="sig" id="sig">Photographies</p>
+      <p class="count" id="count"></p>
+      <a class="btn" href="#galerie">Voir la galerie</a>
+    </div>
+    <button class="feature" id="feature" type="button" aria-label="Ouvrir la photo mise en avant">
+      <img id="feature-img" alt="">
+      <span class="cap" id="feature-cap"></span>
+    </button>
+  </section>
+
+  <section class="band" id="galerie" aria-labelledby="g-titre">
+    <div class="g-head">
+      <h2 id="g-titre">Galerie</h2>
+      <div class="filters scroll" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+    </div>
+    <p class="note" id="note">Images d'exemple dessinées : remplacez-les par vos photos dans <code>photos.js</code>, ou essayez-les ici.
+      <label class="link" for="pick">Prévisualiser mes photos</label>
+      <input id="pick" type="file" accept="image/*" multiple hidden>
+      <button class="link" id="reset" type="button" hidden>Revenir aux exemples</button>
+    </p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="band about" id="apropos" aria-labelledby="a-titre">
+    <img id="about-img" alt="">
+    <div>
+      <h2 id="a-titre">À propos</h2>
+      <p id="about-text"></p>
+      <ul class="series" id="series"></ul>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" aria-labelledby="c-titre">
+    <h2 id="c-titre">Contact</h2>
+    <p class="lead">Pour une commande, un tirage ou une collaboration :</p>
+    <div class="ways" id="ways"></div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <span id="copy"></span>
+  <span class="foot-links">
+    <button class="link" id="ed-open" type="button">Modifier le site</button>
+    <a href="#haut">Haut de page</a>
+  </span>
+</footer>
+
+<dialog id="ed" aria-labelledby="ed-titre">
+  <form class="ed" id="ed-form" method="dialog">
+    <div class="ed-top">
+      <h2 id="ed-titre">Modifier le site</h2>
+      <button class="ico ed-x" id="ed-close" type="button" aria-label="Fermer l'éditeur">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="hint">Les changements s'affichent tout de suite et restent enregistrés dans ce navigateur. Pour les rendre permanents, copiez le code en bas de l'éditeur et remplacez le contenu du fichier <code>photos.js</code>.</p>
+
+    <fieldset>
+      <legend>Vos informations</legend>
+      <label for="ed-nom">Nom du site</label><input id="ed-nom" data-site="nom" autocomplete="off">
+      <label for="ed-signature">Signature</label><input id="ed-signature" data-site="signature" placeholder="Photographies de …">
+      <label for="ed-apropos">À propos</label><textarea id="ed-apropos" data-site="apropos" rows="4" placeholder="Quelques lignes sur vous"></textarea>
+      <label for="ed-ville">Ville</label><input id="ed-ville" data-site="ville">
+      <label for="ed-email">E-mail</label><input id="ed-email" data-site="email" type="email">
+      <label for="ed-instagram">Instagram (pseudo)</label><input id="ed-instagram" data-site="instagram" autocomplete="off">
+    </fieldset>
+
+    <fieldset>
+      <legend>Photos <span class="hint">(la première est mise en avant)</span></legend>
+      <ol class="ed-list" id="ed-list"></ol>
+      <button class="btn ghost" id="ed-add" type="button">Ajouter une photo</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Rendre permanent</legend>
+      <div class="ed-actions">
+        <button class="btn" id="ed-copy" type="button">Copier le code de photos.js</button>
+        <button class="btn ghost" id="ed-dl" type="button">Télécharger photos.js</button>
+        <button class="link" id="ed-undo" type="button">Annuler mes modifications</button>
+      </div>
+      <p class="hint" id="ed-msg" role="status"></p>
+      <details><summary>Voir le code</summary><textarea id="ed-code" rows="10" readonly></textarea></details>
+    </fieldset>
+  </form>
+</dialog>
+
+<dialog id="lb" aria-label="Photo en plein écran">
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+  <button class="ico close" id="lb-close" type="button" aria-label="Fermer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="ico prev" id="lb-prev" type="button" aria-label="Photo précédente">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="ico next" id="lb-next" type="button" aria-label="Photo suivante">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</dialog>
+
+<script src="photos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
