@@ -44,7 +44,7 @@ Ouvrez-le avec n'importe quel éditeur de texte : chaque photo est une ligne.
 - Une politique de sécurité du contenu (CSP) bloque tout script ou ressource venant d'un autre site.
   Si vous ajoutez un jour un service externe (statistiques, formulaire…), il faudra l'autoriser dans la
   balise `Content-Security-Policy` de `index.html` **et** le mentionner dans la page de confidentialité.
-- Dans GitHub → Settings → Pages, gardez **Enforce HTTPS** coché.
+- Le fichier `.htaccess` ajoute les en-têtes de sécurité (HTTPS forcé, HSTS, CSP, protection contre l'affichage dans un cadre).
 
 ## Conseils pour les photos
 - Exportez-les en JPEG ou WebP, environ **2000 px** sur le grand côté, qualité 80 %.
@@ -53,6 +53,22 @@ Ouvrez-le avec n'importe quel éditeur de texte : chaque photo est une ligne.
 ## Voir le site sur votre ordinateur
 Double-cliquez sur `index.html`.
 
-## Mettre le site en ligne (gratuit)
-- **GitHub Pages** : déposez ce dossier dans un dépôt GitHub, puis Settings → Pages.
-- **Netlify Drop** (app.netlify.com/drop) : glissez-déposez le dossier.
+## Mettre le site en ligne (hébergement Infomaniak)
+Le site est hébergé chez Infomaniak, à l'adresse **https://shotbys.art**. Ce dépôt GitHub garde
+la version de référence et l'historique de toutes les modifications.
+
+**Fichiers à envoyer** dans le dossier du site chez Infomaniak (gestionnaire de fichiers ou FTP) :
+`index.html`, `styles.css`, `app.js`, `photos.js`, `confidentialite.html`, `legal.js`,
+`.htaccess`, et les dossiers `fonts/` et `photos/`.
+Ne pas envoyer : `README.md`, `SECURITY.md`, `.github/`, `.git/`.
+
+Pour préparer un ZIP prêt à envoyer :
+```bash
+zip -r shotbys-site.zip index.html styles.css app.js photos.js confidentialite.html legal.js .htaccess fonts photos -x "*.gitkeep"
+```
+
+**Après une modification** (par exemple de `photos.js` ou de nouvelles photos) : renvoyez seulement
+les fichiers modifiés dans le gestionnaire de fichiers Infomaniak, en remplaçant les anciens.
+
+**Important :** le fichier `.htaccess` force le HTTPS. Le certificat SSL doit être actif chez
+Infomaniak avant de l'envoyer, sinon le site devient inaccessible.

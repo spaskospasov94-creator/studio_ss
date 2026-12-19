@@ -14,7 +14,9 @@ Vous recevrez une réponse dans les 7 jours.
 
 ## Mesures en place
 
-- Site servi uniquement en HTTPS (GitHub Pages, « Enforce HTTPS »).
-- Politique de sécurité du contenu (CSP) stricte : aucun script, police ou ressource externe.
+- Hébergement en Suisse chez Infomaniak, site servi uniquement en HTTPS (certificat Let's Encrypt).
+- En-têtes de sécurité via `.htaccess` : HSTS, CSP stricte avec `frame-ancestors 'none'`,
+  `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- Aucun script, police ou ressource externe.
 - Polices hébergées sur le site, aucun service tiers ni outil de suivi.
 - Analyse automatique du code avec CodeQL et mises à jour avec Dependabot.
