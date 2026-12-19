@@ -11,7 +11,7 @@ const SITE = {
   // Quelques lignes sur vous : ce que vous photographiez, où, avec quoi.
   apropos: "",
   ville: "",
-  email: "",
+  email: "spaskospasov94@gmail.com",
   instagram: "", // juste le pseudo, sans @
   // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
   responsable: "Spasko Spasov", // votre nom complet
