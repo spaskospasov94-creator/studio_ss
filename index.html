@@ -25,10 +25,15 @@
 <main id="haut">
   <section class="hero band">
     <div class="intro">
+      <p class="hello" id="hello">Bienvenue</p>
       <h1 id="titre">SSPhoto</h1>
       <p class="sig" id="sig">Photographies</p>
+      <p class="welcome" id="welcome"></p>
       <p class="count" id="count"></p>
-      <a class="btn" href="#galerie">Voir la galerie</a>
+      <div class="actions">
+        <a class="btn" href="#galerie">Découvrir la galerie</a>
+        <a class="btn ghost" href="#contact">Me contacter</a>
+      </div>
     </div>
     <button class="feature" id="feature" type="button" aria-label="Ouvrir la photo mise en avant">
       <img id="feature-img" alt="">
@@ -60,7 +65,7 @@
 
   <section class="band contact" id="contact" aria-labelledby="c-titre">
     <h2 id="c-titre">Contact</h2>
-    <p class="lead">Pour une commande, un tirage ou une collaboration :</p>
+    <p class="lead">Une question, un projet, l'envie d'un tirage, ou simplement envie de dire bonjour ? Écrivez-moi, je vous répondrai avec plaisir.</p>
     <div class="ways" id="ways"></div>
   </section>
 </main>
@@ -88,6 +93,7 @@
       <legend>Vos informations</legend>
       <label for="ed-nom">Nom du site</label><input id="ed-nom" data-site="nom" autocomplete="off">
       <label for="ed-signature">Signature</label><input id="ed-signature" data-site="signature" placeholder="Photographies de …">
+      <label for="ed-bienvenue">Mot d'accueil</label><textarea id="ed-bienvenue" data-site="bienvenue" rows="3" placeholder="Bienvenue sur mon portfolio…"></textarea>
       <label for="ed-apropos">À propos</label><textarea id="ed-apropos" data-site="apropos" rows="4" placeholder="Quelques lignes sur vous"></textarea>
       <label for="ed-ville">Ville</label><input id="ed-ville" data-site="ville">
       <label for="ed-email">E-mail</label><input id="ed-email" data-site="email" type="email">

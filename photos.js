@@ -7,7 +7,9 @@
 const SITE = {
   nom: "SSPhoto",
   // Votre nom tel qu'il doit apparaître (ex. "Photographies de Marie Dupont")
-  signature: "",
+  signature: "Photographies de Spasko Spasov",
+  // Le mot d'accueil sous le titre (laissez vide pour le texte par défaut)
+  bienvenue: "",
   // Quelques lignes sur vous : ce que vous photographiez, où, avec quoi.
   apropos: "",
   ville: "Froideville, Suisse",

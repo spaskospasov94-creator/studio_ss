@@ -130,6 +130,9 @@
     $("mark").textContent = name;
     document.title = name;
     $("sig").textContent = SITE.signature || "Photographies";
+    const hour = new Date().getHours();
+    $("hello").textContent = `${hour >= 5 && hour < 18 ? "Bonjour" : "Bonsoir"} et bienvenue`;
+    $("welcome").textContent = SITE.bienvenue || "Merci de passer par ici. Toutes les photos de ce portfolio ont été prises par moi : prenez votre temps, ouvrez celles qui vous parlent, et n'hésitez pas à m'écrire.";
     const n = items.length, c = cats().length - 1;
     $("count").textContent = `${n} photographie${n > 1 ? "s" : ""} · ${c} série${c > 1 ? "s" : ""}`;
 
@@ -143,8 +146,7 @@
     if (a) { $("about-img").src = a.url; $("about-img").alt = a.titre || ""; }
 
     const t = $("about-text");
-    t.textContent = SITE.apropos || "Présentez-vous ici en quelques lignes : ce que vous photographiez, où, et ce qui vous attire. Remplissez « apropos » dans photos.js.";
-    t.classList.toggle("todo", !SITE.apropos);
+    t.textContent = SITE.apropos || "Chaque image de ce site est un moment que j'ai eu envie de garder et de partager : une lumière, un lieu, une atmosphère. Merci de prendre le temps de les regarder. Bonne visite !";
 
     const counts = cats().slice(1).map((k) => [k, items.filter((p) => p.categorie === k).length]);
     const max = Math.max(1, ...counts.map((x) => x[1]));

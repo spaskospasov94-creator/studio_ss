@@ -50,7 +50,18 @@ code { font-size: 0.92em; color: var(--ink); }
   min-height: min(82vh, 820px);
 }
 .intro { display: grid; gap: 14px; justify-items: start; padding-bottom: 8px; }
+.hello { margin: 0; color: var(--accent); font-weight: 500; font-size: 17px; }
 .sig { font-size: 20px; margin: 0; }
+.welcome { margin: 4px 0 0; max-width: 40ch; font-size: 17px; color: #d9d3ca; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.intro > * { animation: rise .7s ease both; }
+.intro > :nth-child(2) { animation-delay: .06s; }
+.intro > :nth-child(3) { animation-delay: .12s; }
+.intro > :nth-child(4) { animation-delay: .18s; }
+.intro > :nth-child(n+5) { animation-delay: .24s; }
+.feature { animation: fade .9s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
 .count { color: var(--muted); margin: 0; }
 .btn {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin-top: 8px;
@@ -221,5 +232,6 @@ dialog::backdrop { background: rgba(0, 0, 0, .8); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .intro > *, .feature { animation: none; }
   *, *::before, *::after { transition: none !important; }
 }
