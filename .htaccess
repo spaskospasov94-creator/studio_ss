@@ -4,8 +4,9 @@
 #  sinon la redirection vers HTTPS rendrait le site inaccessible.
 # ─────────────────────────────────────────────────────────────
 
-# Pas de liste des fichiers d'un dossier
+# Pas de liste des fichiers d'un dossier ; la page d'accueil est toujours index.html
 Options -Indexes
+DirectoryIndex index.html
 
 # Toujours en HTTPS, et sans « www »
 <IfModule mod_rewrite.c>
