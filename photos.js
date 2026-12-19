@@ -14,7 +14,7 @@ const SITE = {
   email: "",
   instagram: "", // juste le pseudo, sans @
   // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
-  responsable: "", // votre nom complet
+  responsable: "Spasko Spasov", // votre nom complet
   adresse: "",     // adresse postale (rue, NPA, ville, pays)
   // Bouton « Modifier le site » en bas de page. Laissez false sur le site public :
   // vous pouvez toujours ouvrir l'éditeur en ajoutant #edition à la fin de l'adresse.
