@@ -149,16 +149,18 @@
     const counts = cats().slice(1).map((k) => [k, items.filter((p) => p.categorie === k).length]);
     const max = Math.max(1, ...counts.map((x) => x[1]));
     $("series").innerHTML = counts.map(([k, v]) =>
-      `<li><span>${esc(k)}</span><span class="bar"><i style="width:${(v / max) * 100}%"></i></span><b>${v}</b></li>`).join("");
+      `<li><span>${esc(k)}</span><span class="bar"><i data-w="${(v / max) * 100}"></i></span><b>${v}</b></li>`).join("");
+    // largeur fixée en JS : la politique de sécurité interdit les styles écrits dans le HTML
+    for (const i of $("series").querySelectorAll("i[data-w]")) i.style.width = i.dataset.w + "%";
 
     const ways = [];
     if (SITE.email) ways.push(`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`);
-    if (SITE.instagram) ways.push(`<a href="https://instagram.com/${esc(SITE.instagram)}" rel="noopener">@${esc(SITE.instagram)}</a>`);
+    if (SITE.instagram) ways.push(`<a href="https://www.instagram.com/${esc(encodeURIComponent(SITE.instagram.replace(/^@/, "")))}/" rel="noopener noreferrer" target="_blank">@${esc(SITE.instagram)}</a>`);
     if (SITE.ville) ways.push(`<span>${esc(SITE.ville)}</span>`);
     $("ways").innerHTML = ways.join("") || `<p class="todo">Ajoutez votre e-mail, votre Instagram et votre ville dans photos.js.</p>`;
 
     $("note").hidden = !items.some((p) => p.sample) && !uploads.length;
-    $("copy").textContent = `© ${new Date().getFullYear()} ${name}`;
+    $("copy").textContent = `© ${new Date().getFullYear()} ${name} · Tous droits réservés`;
     $("ed-open").hidden = SITE.modifier === false;
     renderFilters();
     renderGrid();

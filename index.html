@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSPhoto</title>
 <meta name="claude:search" content="Site portfolio de photographie SSPhoto, en français. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Exemples dessinés à remplacer par ses propres photos.">
 <meta name="description" content="SSPhoto : portfolio de photographies.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -68,6 +68,7 @@
 <footer class="band foot">
   <span id="copy"></span>
   <span class="foot-links">
+    <a href="confidentialite.html">Confidentialité et mentions légales</a>
     <button class="link" id="ed-open" type="button">Modifier le site</button>
     <a href="#haut">Haut de page</a>
   </span>
@@ -91,6 +92,8 @@
       <label for="ed-ville">Ville</label><input id="ed-ville" data-site="ville">
       <label for="ed-email">E-mail</label><input id="ed-email" data-site="email" type="email">
       <label for="ed-instagram">Instagram (pseudo)</label><input id="ed-instagram" data-site="instagram" autocomplete="off">
+      <label for="ed-responsable">Nom complet (page Confidentialité)</label><input id="ed-responsable" data-site="responsable">
+      <label for="ed-adresse">Adresse postale (page Confidentialité)</label><input id="ed-adresse" data-site="adresse" placeholder="Rue, NPA ville, pays">
     </fieldset>
 
     <fieldset>

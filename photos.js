@@ -13,8 +13,12 @@ const SITE = {
   ville: "",
   email: "",
   instagram: "", // juste le pseudo, sans @
-  // Affiche le bouton « Modifier le site » en bas de page (mettez false une fois le site terminé)
-  modifier: true,
+  // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
+  responsable: "", // votre nom complet
+  adresse: "",     // adresse postale (rue, NPA, ville, pays)
+  // Bouton « Modifier le site » en bas de page. Laissez false sur le site public :
+  // vous pouvez toujours ouvrir l'éditeur en ajoutant #edition à la fin de l'adresse.
+  modifier: false,
 };
 
 // Vos photos.
