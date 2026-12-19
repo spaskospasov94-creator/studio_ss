@@ -10,12 +10,12 @@ const SITE = {
   signature: "",
   // Quelques lignes sur vous : ce que vous photographiez, où, avec quoi.
   apropos: "",
-  ville: "",
+  ville: "Froideville, Suisse",
   email: "spaskospasov94@gmail.com",
   instagram: "", // juste le pseudo, sans @
   // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
   responsable: "Spasko Spasov", // votre nom complet
-  adresse: "",     // adresse postale (rue, NPA, ville, pays)
+  adresse: "Ch. du Closel 2c, 1055 Froideville, Suisse",     // adresse postale (rue, NPA, ville, pays)
   // Bouton « Modifier le site » en bas de page. Laissez false sur le site public :
   // vous pouvez toujours ouvrir l'éditeur en ajoutant #edition à la fin de l'adresse.
   modifier: false,
