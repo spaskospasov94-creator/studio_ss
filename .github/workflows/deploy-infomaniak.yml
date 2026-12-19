@@ -1,0 +1,54 @@
+# Met le site en ligne chez Infomaniak à chaque modification sur GitHub.
+# Il faut une fois pour toutes trois secrets dans GitHub
+# (Settings → Secrets and variables → Actions → New repository secret) :
+#   FTP_SERVER   ex. abcd.ftp.infomaniak.com
+#   FTP_USERNAME l'utilisateur FTP créé chez Infomaniak
+#   FTP_PASSWORD son mot de passe
+# Tant que ces secrets n'existent pas, la mise en ligne est simplement ignorée.
+name: Mise en ligne chez Infomaniak
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-infomaniak
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier les accès FTP
+        id: check
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -n "$FTP_SERVER" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Secrets FTP absents : mise en ligne ignorée."; fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.check.outputs.ok == 'true'
+        with:
+          persist-credentials: false
+
+      - name: Envoyer le site par FTPS
+        if: steps.check.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            SECURITY.md
+            **/.gitkeep

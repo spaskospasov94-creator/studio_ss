@@ -67,7 +67,11 @@ Pour préparer un ZIP prêt à envoyer :
 zip -r shotbys-site.zip index.html styles.css app.js photos.js confidentialite.html legal.js .htaccess fonts photos -x "*.gitkeep"
 ```
 
-**Après une modification** (par exemple de `photos.js` ou de nouvelles photos) : renvoyez seulement
+**Mise en ligne automatique :** une fois les secrets FTP ajoutés dans GitHub (voir
+`.github/workflows/deploy-infomaniak.yml`), chaque modification enregistrée sur GitHub est envoyée
+toute seule chez Infomaniak. Suivi dans l'onglet **Actions**.
+
+**Sans la mise en ligne automatique, après une modification** (par exemple de `photos.js` ou de nouvelles photos) : renvoyez seulement
 les fichiers modifiés dans le gestionnaire de fichiers Infomaniak, en remplaçant les anciens.
 
 **Important :** le fichier `.htaccess` force le HTTPS. Le certificat SSL doit être actif chez
