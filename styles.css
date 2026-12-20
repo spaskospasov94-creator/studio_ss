@@ -44,8 +44,8 @@ code { font-size: 0.92em; color: var(--ink); }
 .mark-icon { height: 30px; width: auto; }
 .mark-name { height: 14px; width: auto; }
 ::selection { background: var(--accent); color: #0a0a0a; }
-.top nav { display: flex; gap: 4px; }
-.top nav a { white-space: nowrap; text-decoration: none; color: var(--muted); padding: 12px 10px; border-radius: 8px; transition: color .2s; }
+.top nav { display: flex; align-items: center; gap: 4px; }
+.top nav > a { white-space: nowrap; text-decoration: none; color: var(--muted); padding: 12px 10px; border-radius: 8px; transition: color .2s; }
 
 /* Ouverture */
 .hero {
@@ -144,7 +144,7 @@ code { font-size: 0.92em; color: var(--ink); }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 .foot-brand { display: inline-flex; align-items: center; gap: 12px; }
 .foot-brand img { height: 22px; width: auto; }
-@media (hover: hover) and (pointer: fine) { .top nav a:hover, .foot a:hover { color: var(--accent); } }
+@media (hover: hover) and (pointer: fine) { .top nav > a:hover, .foot a:hover { color: var(--accent); } }
 
 .foot-links { display: flex; gap: 20px; align-items: center; }
 .foot-links .link { margin: 0; color: var(--muted); }
@@ -244,7 +244,7 @@ dialog { overscroll-behavior: contain; }
   .hero, .about { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; }
   .feature { height: 62vh; height: 62svh; order: -1; }
-  .top nav a { padding: 12px 8px; }
+  .top nav > a { padding: 12px 8px; }
   dialog { padding: 64px 12px 72px; }
   .prev, .next { top: auto; bottom: 8px; translate: none; }
   .lb-cap { bottom: 20px; padding: 0 70px; font-size: 14px; }
@@ -254,3 +254,36 @@ dialog { overscroll-behavior: contain; }
   .intro > *, .feature { animation: none; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Langues */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.lang { position: relative; }
+.lang summary {
+  list-style: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px 0 12px; margin-left: 4px;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 14px; letter-spacing: .04em; cursor: pointer;
+  -webkit-user-select: none; user-select: none; transition: border-color .2s;
+}
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s cubic-bezier(.23, 1, .32, 1); }
+.lang[open] summary { border-color: var(--accent); }
+.lang[open] summary svg { rotate: 180deg; }
+.lang ul {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; min-width: 168px; margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  transform-origin: top right; animation: menu-in .16s cubic-bezier(.23, 1, .32, 1);
+}
+@keyframes menu-in { from { opacity: 0; scale: .96; } }
+.lang ul a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.lang ul a[aria-current] { color: var(--accent); }
+.lang ul a[aria-current]::after { content: "✓"; margin-left: auto; padding-left: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .lang summary:hover { border-color: var(--muted); }
+  .lang ul a:hover { background: #1f1f1f; color: var(--ink); }
+}
+.notice { color: var(--muted); font-size: 14px; border-left: 2px solid var(--accent); padding-left: 12px; }
+@media (max-width: 420px) {
+  .top nav > a { padding: 12px 6px; font-size: 15px; }
+  .lang summary { padding: 0 6px 0 10px; margin-left: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .lang ul { animation: none; } }
+.legal dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }

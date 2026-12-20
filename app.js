@@ -117,49 +117,58 @@
   let cat = "Toutes";
   let current = 0;
 
-  const meta = (p) => [p.categorie, p.lieu, p.annee].filter(Boolean).map(esc).join(" · ");
-  const capHTML = (p) => `<strong>${esc(p.titre)}</strong><small>${meta(p)}</small>`;
-  const imgAttrs = (p) => `src="${esc(p.url)}" alt="${esc(p.titre)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async"`;
+  // catégorie affichée dans la langue choisie (la clé reste celle de photos.js)
+  const catLabel = (k) => {
+    if (k === "Toutes") return t("cat.all");
+    const own = I18N[LANG]["cat." + k];
+    if (own) return own;
+    const p = items.find((x) => x.categorie === k);
+    return (p && p["categorie_" + LANG]) || k;
+  };
+  const title = (p) => tr(p, "titre");
+  const meta = (p) => [p.categorie && catLabel(p.categorie), tr(p, "lieu"), p.annee].filter(Boolean).map(esc).join(" · ");
+  const capHTML = (p) => `<strong>${esc(title(p))}</strong><small>${meta(p)}</small>`;
+  const imgAttrs = (p) => `src="${esc(p.url)}" alt="${esc(title(p))}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async"`;
   const cats = () => ["Toutes", ...new Set(items.map((p) => p.categorie).filter(Boolean))];
 
   // ── Rendu ──
   function renderSite() {
     const name = SITE.nom || "ShotbyS";
     $("brand-img").alt = name;
-    document.title = SITE.signature ? `${name} · ${SITE.signature}` : name;
-    $("sig").textContent = SITE.signature || "Photographies";
+    const sig = tr(SITE, "signature");
+    document.title = sig ? `${name} · ${sig}` : name;
+    $("sig").textContent = sig || t("sig.default");
     const hour = new Date().getHours();
-    $("hello").textContent = `${hour >= 5 && hour < 18 ? "Bonjour" : "Bonsoir"} et bienvenue`;
-    $("welcome").textContent = SITE.bienvenue || "Merci de passer par ici. Toutes les photos de ce portfolio ont été prises par moi : prenez votre temps, ouvrez celles qui vous parlent, et n'hésitez pas à m'écrire.";
+    $("hello").textContent = t(hour >= 5 && hour < 18 ? "hello.day" : "hello.night");
+    $("welcome").textContent = tr(SITE, "bienvenue") || t("welcome.default");
     const n = items.length, c = cats().length - 1;
-    $("count").textContent = `${n} photographie${n > 1 ? "s" : ""} · ${c} série${c > 1 ? "s" : ""}`;
+    $("count").textContent = t("count", n, c);
 
     const f = items[0];
     if (f) {
       $("feature-img").src = f.url;
-      $("feature-img").alt = f.titre || "";
+      $("feature-img").alt = title(f);
       $("feature-cap").innerHTML = capHTML(f);
     }
     const a = items[Math.min(2, items.length - 1)];
-    if (a) { $("about-img").src = a.url; $("about-img").alt = a.titre || ""; }
+    if (a) { $("about-img").src = a.url; $("about-img").alt = title(a); }
 
-    const t = $("about-text");
-    t.textContent = SITE.apropos || "Chaque image de ce site est un moment que j'ai eu envie de garder et de partager : une lumière, un lieu, une atmosphère. Merci de prendre le temps de les regarder. Bonne visite !";
+    $("about-text").textContent = tr(SITE, "apropos") || t("about.default");
 
     const counts = cats().slice(1).map((k) => [k, items.filter((p) => p.categorie === k).length]);
     const max = Math.max(1, ...counts.map((x) => x[1]));
     $("series").innerHTML = counts.map(([k, v]) =>
-      `<li><span>${esc(k)}</span><span class="bar"><i data-w="${(v / max) * 100}"></i></span><b>${v}</b></li>`).join("");
+      `<li><span>${esc(catLabel(k))}</span><span class="bar"><i data-w="${(v / max) * 100}"></i></span><b>${v}</b></li>`).join("");
     // largeur fixée en JS : la politique de sécurité interdit les styles écrits dans le HTML
     for (const i of $("series").querySelectorAll("i[data-w]")) i.style.width = i.dataset.w + "%";
 
     const ways = [];
     if (SITE.email) ways.push(`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`);
     if (SITE.instagram) ways.push(`<a href="https://www.instagram.com/${esc(encodeURIComponent(SITE.instagram.replace(/^@/, "")))}/" rel="noopener noreferrer" target="_blank">@${esc(SITE.instagram)}</a>`);
-    if (SITE.ville) ways.push(`<span>${esc(SITE.ville)}</span>`);
+    if (SITE.ville) ways.push(`<span>${esc(tr(SITE, "ville"))}</span>`);
     $("ways").innerHTML = ways.join("") || `<p class="todo">Ajoutez votre e-mail, votre Instagram et votre ville dans photos.js.</p>`;
 
-    $("copy").textContent = `© ${new Date().getFullYear()} ${name} · Tous droits réservés`;
+    $("copy").textContent = t("copy", name);
     $("ed-open").hidden = SITE.modifier === false;
     renderFilters();
     renderGrid();
@@ -167,14 +176,14 @@
 
   function renderFilters() {
     $("filters").innerHTML = cats().map((k) =>
-      `<button type="button" data-cat="${esc(k)}" aria-pressed="${k === cat}">${esc(k)}</button>`).join("");
+      `<button type="button" data-cat="${esc(k)}" aria-pressed="${k === cat}">${esc(catLabel(k))}</button>`).join("");
   }
 
   function renderGrid() {
     shown = cat === "Toutes" ? items : items.filter((p) => p.categorie === cat);
     $("grid").innerHTML = shown.map((p, i) =>
-      `<button class="tile" type="button" data-i="${i}" aria-label="Ouvrir « ${esc(p.titre)} »"><img ${imgAttrs(p)}><span class="cap">${capHTML(p)}</span></button>`).join("")
-      || `<p class="empty">Aucune photo dans cette catégorie.</p>`;
+      `<button class="tile" type="button" data-i="${i}" aria-label="${esc(t("tile.open", title(p)))}"><img ${imgAttrs(p)}><span class="cap">${capHTML(p)}</span></button>`).join("")
+      || `<p class="empty">${esc(t("grid.empty"))}</p>`;
   }
 
   // ── Plein écran ──
@@ -186,13 +195,13 @@
     // dimensions connues avant le chargement : l'image ne saute pas en arrivant
     if (p.w && p.h) { im.width = p.w; im.height = p.h; } else { im.removeAttribute("width"); im.removeAttribute("height"); }
     im.src = p.url;
-    $("lb-img").alt = p.titre || "";
+    $("lb-img").alt = title(p);
     const m = meta(p);
     const dl = $("lb-dl");
     const ext = p.sample ? "svg" : ((p.url.split("?")[0].match(/\.(\w+)$/) || [, "jpg"])[1]);
     dl.href = p.url;
-    dl.download = `ShotbyS - ${(p.titre || "photo").replace(/[\\/:*?"<>|]+/g, "")}.${ext}`;
-    $("lb-cap").innerHTML = `<strong>${esc(p.titre)}</strong>${m ? " · " + m : ""} <span>(${current + 1}/${shown.length})</span>`;
+    dl.download = `ShotbyS - ${(title(p) || "photo").replace(/[\\/:*?"<>|]+/g, "")}.${ext}`;
+    $("lb-cap").innerHTML = `<strong>${esc(title(p))}</strong>${m ? " · " + m : ""} <span>(${current + 1}/${shown.length})</span>`;
   }
   function open(i, list) {
     if (list) shown = list;
@@ -210,8 +219,8 @@
   });
   // retient la taille de chaque photo chargée, pour le plein écran
   $("grid").addEventListener("load", (e) => {
-    const t = e.target.closest?.(".tile");
-    const p = t && shown[+t.dataset.i];
+    const tile = e.target.closest?.(".tile");
+    const p = tile && shown[+tile.dataset.i];
     if (p && !p.w && e.target.naturalWidth) { p.w = e.target.naturalWidth; p.h = e.target.naturalHeight; }
   }, true);
   $("grid").addEventListener("click", (e) => {

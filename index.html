@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShotbyS · Photographies de Spasko Spasov</title>
-<meta name="claude:search" content="Site portfolio de photographie ShotbyS, en français, avec un logo appareil photo orange sur fond noir. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Chaque photo peut être téléchargée depuis le plein écran.">
+<meta name="claude:search" content="Site portfolio de photographie ShotbyS, en français, avec un logo appareil photo orange sur fond noir. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Chaque photo peut être téléchargée depuis le plein écran. Menu des langues : français, anglais, allemand, italien.">
 <meta name="description" content="ShotbyS : portfolio de photographies de Spasko Spasov.">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
@@ -14,6 +14,11 @@
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="canonical" href="https://shotbys.art/">
+<link rel="alternate" hreflang="fr" href="https://shotbys.art/">
+<link rel="alternate" hreflang="en" href="https://shotbys.art/?lang=en">
+<link rel="alternate" hreflang="de" href="https://shotbys.art/?lang=de">
+<link rel="alternate" hreflang="it" href="https://shotbys.art/?lang=it">
+<link rel="alternate" hreflang="x-default" href="https://shotbys.art/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="ShotbyS">
@@ -29,17 +34,26 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="accueil">
 
 <header class="top">
-  <a class="mark" href="#haut" id="mark" aria-label="ShotbyS, retour en haut">
+  <a class="mark" href="#haut" id="mark" aria-label="ShotbyS, retour en haut" data-i18n-aria="mark.aria">
     <img class="mark-icon" src="img/logo-icone.png" alt="" width="348" height="256">
     <img class="mark-name" src="img/logo-nom.png" alt="ShotbyS" width="586" height="88">
   </a>
-  <nav aria-label="Navigation principale">
-    <a href="#galerie">Galerie</a>
-    <a href="#apropos">À propos</a>
-    <a href="#contact">Contact</a>
+  <nav aria-label="Navigation principale" data-i18n-aria="nav.aria">
+    <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
+    <a href="#apropos" data-i18n="nav.about">À propos</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <details class="lang" id="lang">
+      <summary><span aria-hidden="true">FR</span><span class="sr-only" data-i18n="lang.aria">Langue</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <ul>
+        <li><a href="?lang=fr" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="?lang=en" hreflang="en" lang="en">English</a></li>
+        <li><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="?lang=it" hreflang="it" lang="it">Italiano</a></li>
+      </ul>
+    </details>
   </nav>
 </header>
 
@@ -52,11 +66,11 @@
       <p class="welcome" id="welcome">Merci de passer par ici. Toutes les photos de ce portfolio ont été prises par moi : prenez votre temps, ouvrez celles qui vous parlent, et n'hésitez pas à m'écrire.</p>
       <p class="count" id="count">&nbsp;</p>
       <div class="actions">
-        <a class="btn" href="#galerie">Découvrir la galerie</a>
-        <a class="btn ghost" href="#contact">Me contacter</a>
+        <a class="btn" href="#galerie" data-i18n="btn.discover">Découvrir la galerie</a>
+        <a class="btn ghost" href="#contact" data-i18n="btn.contact">Me contacter</a>
       </div>
     </div>
-    <button class="feature" id="feature" type="button" aria-label="Ouvrir la photo mise en avant">
+    <button class="feature" id="feature" type="button" aria-label="Ouvrir la photo mise en avant" data-i18n-aria="feature.aria">
       <img id="feature-img" alt="">
       <span class="cap" id="feature-cap"></span>
     </button>
@@ -64,8 +78,8 @@
 
   <section class="band" id="galerie" aria-labelledby="g-titre">
     <div class="g-head">
-      <h2 id="g-titre">Galerie</h2>
-      <div class="filters scroll" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+      <h2 id="g-titre" data-i18n="gallery.title">Galerie</h2>
+      <div class="filters scroll" id="filters" role="group" aria-label="Filtrer par catégorie" data-i18n-aria="filters.aria"></div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -73,15 +87,15 @@
   <section class="band about" id="apropos" aria-labelledby="a-titre">
     <img id="about-img" alt="">
     <div>
-      <h2 id="a-titre">À propos</h2>
+      <h2 id="a-titre" data-i18n="about.title">À propos</h2>
       <p id="about-text"></p>
       <ul class="series" id="series"></ul>
     </div>
   </section>
 
   <section class="band contact" id="contact" aria-labelledby="c-titre">
-    <h2 id="c-titre">Contact</h2>
-    <p class="lead">Une question, un projet, l'envie d'un tirage, ou simplement envie de dire bonjour ? Écrivez-moi, je vous répondrai avec plaisir.</p>
+    <h2 id="c-titre" data-i18n="contact.title">Contact</h2>
+    <p class="lead" data-i18n="contact.lead">Une question, un projet, l'envie d'un tirage, ou simplement envie de dire bonjour ? Écrivez-moi, je vous répondrai avec plaisir.</p>
     <div class="ways" id="ways"></div>
   </section>
 </main>
@@ -89,9 +103,9 @@
 <footer class="band foot">
   <span class="foot-brand"><img src="img/logo-icone.png" alt="" width="348" height="256"><span id="copy"></span></span>
   <span class="foot-links">
-    <a href="confidentialite.html">Confidentialité et mentions légales</a>
+    <a href="confidentialite.html" data-i18n="foot.privacy">Confidentialité et mentions légales</a>
     <button class="link" id="ed-open" type="button">Modifier le site</button>
-    <a href="#haut">Haut de page</a>
+    <a href="#haut" data-i18n="foot.top">Haut de page</a>
   </span>
 </footer>
 
@@ -137,23 +151,24 @@
   </form>
 </dialog>
 
-<dialog id="lb" aria-label="Photo en plein écran">
+<dialog id="lb" aria-label="Photo en plein écran" data-i18n-aria="lb.aria">
   <img id="lb-img" alt="">
   <p class="lb-cap" id="lb-cap"></p>
-  <a class="ico dl" id="lb-dl" href="#" download aria-label="Télécharger la photo" title="Télécharger">
+  <a class="ico dl" id="lb-dl" href="#" download aria-label="Télécharger la photo" title="Télécharger" data-i18n-aria="lb.download" data-i18n-title="lb.download.short">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
   </a>
-  <button class="ico close" id="lb-close" type="button" aria-label="Fermer">
+  <button class="ico close" id="lb-close" type="button" aria-label="Fermer" data-i18n-aria="lb.close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <button class="ico prev" id="lb-prev" type="button" aria-label="Photo précédente">
+  <button class="ico prev" id="lb-prev" type="button" aria-label="Photo précédente" data-i18n-aria="lb.prev">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
   </button>
-  <button class="ico next" id="lb-next" type="button" aria-label="Photo suivante">
+  <button class="ico next" id="lb-next" type="button" aria-label="Photo suivante" data-i18n-aria="lb.next">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
   </button>
 </dialog>
 
+<script src="i18n.js"></script>
 <script src="photos.js"></script>
 <script src="app.js"></script>
 </body>

@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confidentialité et mentions légales</title>
+<title data-i18n="legal.title">Confidentialité et mentions légales</title>
 <meta name="claude:search" content="Page de politique de confidentialité et de mentions légales d'un site portfolio de photographie, en français. Explique quelles données sont traitées, l'hébergement en Suisse, les droits des visiteurs selon la loi suisse et le RGPD, et les droits d'auteur sur les photos. Même fond sombre que le site.">
 <meta name="description" content="Politique de confidentialité et mentions légales.">
 <meta name="theme-color" content="#0a0a0a">
@@ -15,46 +15,64 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://shotbys.art/confidentialite.html">
+<link rel="alternate" hreflang="fr" href="https://shotbys.art/confidentialite.html">
+<link rel="alternate" hreflang="en" href="https://shotbys.art/confidentialite.html?lang=en">
+<link rel="alternate" hreflang="de" href="https://shotbys.art/confidentialite.html?lang=de">
+<link rel="alternate" hreflang="it" href="https://shotbys.art/confidentialite.html?lang=it">
+<link rel="alternate" hreflang="x-default" href="https://shotbys.art/confidentialite.html">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="legal">
 
 <header class="top">
-  <a class="mark" href="index.html" aria-label="ShotbyS, accueil">
+  <a class="mark" href="index.html" aria-label="ShotbyS, accueil" data-i18n-aria="legal.home.aria">
     <img class="mark-icon" src="img/logo-icone.png" alt="" width="348" height="256">
     <img class="mark-name" src="img/logo-nom.png" alt="ShotbyS" width="586" height="88">
   </a>
-  <nav aria-label="Navigation principale">
-    <a href="index.html">Retour au site</a>
+  <nav aria-label="Navigation principale" data-i18n-aria="nav.aria">
+    <a href="index.html" data-i18n="legal.back">Retour au site</a>
+    <details class="lang" id="lang">
+      <summary><span aria-hidden="true">FR</span><span class="sr-only" data-i18n="lang.aria">Langue</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <ul>
+        <li><a href="?lang=fr" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="?lang=en" hreflang="en" lang="en">English</a></li>
+        <li><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="?lang=it" hreflang="it" lang="it">Italiano</a></li>
+      </ul>
+    </details>
   </nav>
 </header>
 
 <main class="band legal">
-  <h1>Confidentialité et mentions légales</h1>
-  <p class="lead-in">En bref : ce site ne dépose <strong>aucun cookie</strong>, n'utilise <strong>aucun outil de mesure d'audience</strong> ni de publicité, ne contient <strong>aucun formulaire</strong> et ne charge <strong>aucun service externe</strong>. Les polices sont hébergées sur le site lui-même.</p>
-  <p class="updated">Dernière mise à jour : 19 décembre 2026</p>
+  <h1 data-i18n="legal.title">Confidentialité et mentions légales</h1>
+  <p class="notice" data-only-lang="other" hidden data-i18n="legal.notice"></p>
+  <p class="lead-in" data-i18n-html="legal.intro">En bref : ce site ne dépose <strong>aucun cookie</strong>, n'utilise <strong>aucun outil de mesure d'audience</strong> ni de publicité, ne contient <strong>aucun formulaire</strong> et ne charge <strong>aucun service externe</strong>. Les polices sont hébergées sur le site lui-même.</p>
+  <p class="updated" data-i18n="legal.updated">Dernière mise à jour : 20 décembre 2026</p>
 
-  <nav class="toc scroll" aria-label="Sommaire">
-    <a href="#editeur">Éditeur</a>
-    <a href="#donnees">Données traitées</a>
-    <a href="#droits">Vos droits</a>
-    <a href="#photos">Photos et droit d'auteur</a>
-    <a href="#securite">Sécurité</a>
+  <nav class="toc scroll" aria-label="Sommaire" data-i18n-aria="toc.aria">
+    <a href="#editeur" data-i18n="toc.editeur">Éditeur</a>
+    <a href="#donnees" data-i18n="toc.donnees">Données traitées</a>
+    <a href="#droits" data-i18n="toc.droits">Vos droits</a>
+    <a href="#photos" data-i18n="toc.photos">Photos et droit d'auteur</a>
+    <a href="#securite" data-i18n="toc.securite">Sécurité</a>
   </nav>
 
   <section id="editeur">
-    <h2>Éditeur et responsable du traitement</h2>
+    <h2 data-i18n="legal.editeur.h2">Éditeur et responsable du traitement</h2>
     <dl>
-      <dt>Responsable</dt><dd data-f="responsable">Spasko Spasov</dd>
-      <dt>Adresse</dt><dd data-f="adresse">Ch. du Closel 2c, 1055 Froideville, Suisse</dd>
-      <dt>Contact</dt><dd data-f="email"><a href="mailto:spaskospasov94@gmail.com">spaskospasov94@gmail.com</a></dd>
+      <dt data-i18n="legal.dt.resp">Responsable</dt><dd data-f="responsable">Spasko Spasov</dd>
+      <dt data-i18n="legal.dt.addr">Adresse</dt><dd data-f="adresse">Ch. du Closel 2c, 1055 Froideville, Suisse</dd>
+      <dt data-i18n="legal.dt.contact">Contact</dt><dd data-f="email"><a href="mailto:spaskospasov94@gmail.com">spaskospasov94@gmail.com</a></dd>
     </dl>
+    <div data-i18n-html="legal.host">
     <h3>Hébergement et nom de domaine</h3>
     <p>Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Les Acacias (Genève), Suisse. Le site et ses données sont hébergés en Suisse.</p>
+    </div>
   </section>
 
-  <section id="donnees">
+  <section id="donnees" data-i18n-html="legal.donnees">
     <h2>Données traitées</h2>
     <p>Cette politique s'applique selon la loi fédérale suisse sur la protection des données (nLPD) et, pour les visiteurs situés dans l'Union européenne, selon le Règlement général sur la protection des données (RGPD).</p>
 
@@ -70,28 +88,28 @@
     <p>Le lien vers Instagram vous fait quitter ce site. La politique de confidentialité de Meta s'applique alors. Aucune donnée n'est envoyée à Instagram tant que vous ne cliquez pas sur ce lien.</p>
 
     <h3>Cookies et stockage dans le navigateur</h3>
-    <p>Aucun cookie n'est utilisé. Seul l'outil d'édition, réservé au propriétaire du site, enregistre ses propres modifications dans le stockage local de son navigateur. Rien n'est envoyé ailleurs, et les visiteurs ne sont pas concernés.</p>
+    <p>Aucun cookie n'est utilisé. La langue que vous choisissez est mémorisée dans le stockage local de votre navigateur, pour que le site s'ouvre dans cette langue la fois suivante ; elle n'est envoyée nulle part. L'outil d'édition, réservé au propriétaire du site, enregistre ses propres modifications dans le stockage local du navigateur du propriétaire.</p>
   </section>
 
-  <section id="droits">
+  <section id="droits" data-i18n-html="legal.droits">
     <h2>Vos droits</h2>
     <p>Vous pouvez à tout moment demander l'accès à vos données, leur rectification ou leur effacement. Vous pouvez aussi demander la limitation du traitement, vous y opposer, ou recevoir vos données dans un format courant (portabilité). Écrivez-moi à l'adresse indiquée plus haut. Je réponds dans un délai de 30 jours.</p>
     <p>Vous pouvez aussi vous adresser au <a href="https://www.edoeb.admin.ch/fr" rel="noopener noreferrer" target="_blank">Préposé fédéral à la protection des données et à la transparence (PFPDT)</a> en Suisse, ou à l'autorité de protection des données de votre pays de résidence dans l'Union européenne.</p>
   </section>
 
-  <section id="photos">
+  <section id="photos" data-i18n-html="legal.photos">
     <h2>Photos et droit d'auteur</h2>
-    <p>Toutes les photographies de ce site sont des œuvres originales protégées par la loi fédérale sur le droit d'auteur (LDA) et par les conventions internationales. <strong>Toute reproduction, diffusion, modification ou utilisation commerciale sans autorisation écrite préalable est interdite</strong>, y compris sur les réseaux sociaux et pour entraîner des systèmes d'intelligence artificielle. Pour une licence ou un tirage, contactez-moi.</p>
+    <p>Toutes les photographies de ce site sont des œuvres originales protégées par la loi fédérale sur le droit d'auteur (LDA) et par les conventions internationales. <strong>Toute reproduction, diffusion, modification ou utilisation commerciale sans autorisation écrite préalable est interdite</strong>, y compris sur les réseaux sociaux et pour entraîner des systèmes d'intelligence artificielle. Télécharger une photo pour la regarder à titre privé est permis. Pour une licence ou un tirage, contactez-moi.</p>
     <h3>Droit à l'image</h3>
     <p>Les personnes reconnaissables sur les photos ont donné leur accord à leur publication. Si vous vous reconnaissez sur une image et souhaitez son retrait, écrivez-moi : la photo sera retirée rapidement.</p>
   </section>
 
-  <section id="securite">
+  <section id="securite" data-i18n-html="legal.securite">
     <h2>Sécurité</h2>
     <p>Le site est servi uniquement en HTTPS (connexion chiffrée), avec des en-têtes de sécurité stricts. Une politique de sécurité du contenu empêche le chargement de tout script, police ou ressource venant d'un autre site, et le site ne peut pas être affiché dans le cadre d'un autre site. Le site ne collecte ni mot de passe ni paiement.</p>
   </section>
 
-  <section>
+  <section data-i18n-html="legal.modifs">
     <h2>Modifications</h2>
     <p>Cette politique peut être mise à jour. La date de dernière mise à jour figure en haut de la page.</p>
   </section>
@@ -99,9 +117,10 @@
 
 <footer class="band foot">
   <span data-f="copy"></span>
-  <a href="index.html">Retour au site</a>
+  <a href="index.html" data-i18n="legal.back">Retour au site</a>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="photos.js"></script>
 <script src="legal.js"></script>
 </body>

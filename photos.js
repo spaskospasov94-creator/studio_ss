@@ -4,20 +4,31 @@
 // ─────────────────────────────────────────────────────────────
 
 // Vos informations. Laissez une valeur vide ("") pour la masquer.
+// Traductions : le même champ suivi de _en (anglais), _de (allemand) ou _it (italien).
+// Sans traduction, le texte français s'affiche dans toutes les langues.
 const SITE = {
   nom: "ShotbyS",
   // Votre nom tel qu'il doit apparaître (ex. "Photographies de Marie Dupont")
   signature: "Photographies de Spasko Spasov",
+  signature_en: "Photographs by Spasko Spasov",
+  signature_de: "Fotografien von Spasko Spasov",
+  signature_it: "Fotografie di Spasko Spasov",
   // Le mot d'accueil sous le titre (laissez vide pour le texte par défaut)
   bienvenue: "",
   // Quelques lignes sur vous : ce que vous photographiez, où, avec quoi.
   apropos: "",
   ville: "Froideville, Suisse",
+  ville_en: "Froideville, Switzerland",
+  ville_de: "Froideville, Schweiz",
+  ville_it: "Froideville, Svizzera",
   email: "spaskospasov94@gmail.com",
   instagram: "", // juste le pseudo, sans @
   // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
   responsable: "Spasko Spasov", // votre nom complet
   adresse: "Ch. du Closel 2c, 1055 Froideville, Suisse",     // adresse postale (rue, NPA, ville, pays)
+  adresse_en: "Ch. du Closel 2c, 1055 Froideville, Switzerland",
+  adresse_de: "Ch. du Closel 2c, 1055 Froideville, Schweiz",
+  adresse_it: "Ch. du Closel 2c, 1055 Froideville, Svizzera",
   // Bouton « Modifier le site » en bas de page. Laissez false sur le site public :
   // vous pouvez toujours ouvrir l'éditeur en ajoutant #edition à la fin de l'adresse.
   modifier: false,
@@ -30,20 +41,21 @@ const SITE = {
 //    titre    : le nom de la photo
 //    categorie: Paysage, Mer, Ville, Nature… (crée les filtres automatiquement)
 //    lieu, annee : facultatifs
+//    titre_en, titre_de, titre_it : le titre en anglais, allemand, italien (facultatifs)
 // La première photo de la liste est mise en avant en haut de la page.
 //
 // Tant que « src » est vide, le site affiche une image d'exemple dessinée.
 const PHOTOS = [
-  { src: "", titre: "Crête au crépuscule", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 6 },
-  { src: "", titre: "Marée basse", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 1 },
-  { src: "", titre: "Toits à l'heure bleue", categorie: "Ville", lieu: "", annee: "", exemple: "ville", palette: 2 },
-  { src: "", titre: "Dunes au matin", categorie: "Paysage", lieu: "", annee: "", exemple: "dunes", palette: 3 },
-  { src: "", titre: "Sous-bois", categorie: "Nature", lieu: "", annee: "", exemple: "foret", palette: 4 },
-  { src: "", titre: "Horizon gris", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 5 },
-  { src: "", titre: "Dernière lumière", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 0 },
-  { src: "", titre: "Avenue la nuit", categorie: "Ville", lieu: "", annee: "", exemple: "ville", palette: 7 },
-  { src: "", titre: "Brume sur les pins", categorie: "Nature", lieu: "", annee: "", exemple: "foret", palette: 8 },
-  { src: "", titre: "Vallée d'hiver", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 9 },
-  { src: "", titre: "Sable rouge", categorie: "Paysage", lieu: "", annee: "", exemple: "dunes", palette: 10 },
-  { src: "", titre: "Port au lever", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 11 },
+  { src: "", titre: "Crête au crépuscule", titre_en: "Ridge at Dusk", titre_de: "Grat in der Dämmerung", titre_it: "Cresta al crepuscolo", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 6 },
+  { src: "", titre: "Marée basse", titre_en: "Low Tide", titre_de: "Ebbe", titre_it: "Bassa marea", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 1 },
+  { src: "", titre: "Toits à l'heure bleue", titre_en: "Rooftops at Blue Hour", titre_de: "Dächer zur blauen Stunde", titre_it: "Tetti all'ora blu", categorie: "Ville", lieu: "", annee: "", exemple: "ville", palette: 2 },
+  { src: "", titre: "Dunes au matin", titre_en: "Morning Dunes", titre_de: "Dünen am Morgen", titre_it: "Dune al mattino", categorie: "Paysage", lieu: "", annee: "", exemple: "dunes", palette: 3 },
+  { src: "", titre: "Sous-bois", titre_en: "Undergrowth", titre_de: "Unterholz", titre_it: "Sottobosco", categorie: "Nature", lieu: "", annee: "", exemple: "foret", palette: 4 },
+  { src: "", titre: "Horizon gris", titre_en: "Grey Horizon", titre_de: "Grauer Horizont", titre_it: "Orizzonte grigio", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 5 },
+  { src: "", titre: "Dernière lumière", titre_en: "Last Light", titre_de: "Letztes Licht", titre_it: "Ultima luce", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 0 },
+  { src: "", titre: "Avenue la nuit", titre_en: "Avenue at Night", titre_de: "Allee bei Nacht", titre_it: "Viale di notte", categorie: "Ville", lieu: "", annee: "", exemple: "ville", palette: 7 },
+  { src: "", titre: "Brume sur les pins", titre_en: "Mist over the Pines", titre_de: "Nebel über den Kiefern", titre_it: "Nebbia sui pini", categorie: "Nature", lieu: "", annee: "", exemple: "foret", palette: 8 },
+  { src: "", titre: "Vallée d'hiver", titre_en: "Winter Valley", titre_de: "Wintertal", titre_it: "Valle d'inverno", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 9 },
+  { src: "", titre: "Sable rouge", titre_en: "Red Sand", titre_de: "Roter Sand", titre_it: "Sabbia rossa", categorie: "Paysage", lieu: "", annee: "", exemple: "dunes", palette: 10 },
+  { src: "", titre: "Port au lever", titre_en: "Harbour at Sunrise", titre_de: "Hafen bei Sonnenaufgang", titre_it: "Porto all'alba", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 11 },
 ];
