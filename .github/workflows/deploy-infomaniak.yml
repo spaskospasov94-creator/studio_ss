@@ -40,18 +40,41 @@ jobs:
         if: steps.check.outputs.ok == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Envoyer le site par SFTP (connexion chiffrée)
+      - name: Diagnostic de connexion (sans afficher les secrets)
+        id: diag
+        if: steps.check.outputs.ok == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          case "$FTP_SERVER" in
+            *.ftp.infomaniak.com) echo "Format de FTP_SERVER : correct (se termine par .ftp.infomaniak.com)";;
+            *://*) echo "::warning::FTP_SERVER contient un préfixe comme ftp:// : à retirer";;
+            *) echo "::warning::FTP_SERVER ne se termine pas par .ftp.infomaniak.com : vérifiez l'adresse dans Infomaniak (FTP / SSH)";;
+          esac
+          for port in 21 22; do
+            if timeout 8 bash -c "exec 3<>/dev/tcp/$FTP_SERVER/$port" 2>/dev/null; then
+              echo "Port $port : ouvert"; echo "p$port=open" >> "$GITHUB_OUTPUT"
+            else echo "Port $port : fermé ou injoignable"; fi
+          done
+
+      - name: Envoyer le site (SFTP si possible, sinon FTP chiffré TLS)
         if: steps.check.outputs.ok == 'true'
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          P22: ${{ steps.diag.outputs.p22 }}
         run: |
+          if [ "$P22" = "open" ]; then URL="sftp://$FTP_SERVER"; echo "Envoi par SFTP"
+          else URL="ftp://$FTP_SERVER"; echo "Envoi par FTP chiffré (TLS)"; fi
           lftp -c "
             set sftp:auto-confirm yes
-            set net:timeout 30
+            set ftp:ssl-force true
+            set ftp:ssl-protect-data true
+            set ssl:verify-certificate true
+            set net:timeout 20
             set net:max-retries 2
-            open --env-password -u \"$FTP_USERNAME\" sftp://$FTP_SERVER
+            open --env-password -u \"$FTP_USERNAME\" $URL
             mirror --reverse --verbose --parallel=4 \
               --exclude-glob .git/ --exclude-glob .git* --exclude-glob .github/ \
               --exclude-glob README.md --exclude-glob SECURITY.md --exclude-glob .gitkeep --exclude-glob .nojekyll \
