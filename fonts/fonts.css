@@ -20,3 +20,16 @@
   src: url("space-grotesk-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+
+/* Polices de secours calées sur les mesures d'Archivo et de Space Grotesk :
+   le texte ne bouge pas quand les vraies polices arrivent. */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 109.94%; ascent-override: 89.5%; descent-override: 26.56%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback"; font-weight: 500 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  size-adjust: 94.53%; ascent-override: 92.88%; descent-override: 22.22%; line-gap-override: 0%;
+}

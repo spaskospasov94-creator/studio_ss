@@ -182,7 +182,10 @@
   function show(i) {
     current = (i + shown.length) % shown.length;
     const p = shown[current];
-    $("lb-img").src = p.url;
+    const im = $("lb-img");
+    // dimensions connues avant le chargement : l'image ne saute pas en arrivant
+    if (p.w && p.h) { im.width = p.w; im.height = p.h; } else { im.removeAttribute("width"); im.removeAttribute("height"); }
+    im.src = p.url;
     $("lb-img").alt = p.titre || "";
     const m = meta(p);
     const dl = $("lb-dl");
@@ -205,6 +208,12 @@
     renderFilters();
     renderGrid();
   });
+  // retient la taille de chaque photo chargée, pour le plein écran
+  $("grid").addEventListener("load", (e) => {
+    const t = e.target.closest?.(".tile");
+    const p = t && shown[+t.dataset.i];
+    if (p && !p.w && e.target.naturalWidth) { p.w = e.target.naturalWidth; p.h = e.target.naturalHeight; }
+  }, true);
   $("grid").addEventListener("click", (e) => {
     const b = e.target.closest(".tile");
     if (b) open(+b.dataset.i);
