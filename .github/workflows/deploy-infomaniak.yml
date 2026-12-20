@@ -7,9 +7,8 @@
 # Tant que ces secrets n'existent pas, la mise en ligne est simplement ignorée.
 name: Mise en ligne chez Infomaniak
 
+# Désactivé : le site est désormais déposé à la main dans le Web FTP d'Infomaniak.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
