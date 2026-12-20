@@ -5,13 +5,12 @@
     if (saved && saved.site) Object.assign(SITE, saved.site);
   } catch { /* stockage indisponible : on garde photos.js */ }
 
-  const name = SITE.nom || "SSPhoto";
+  const name = SITE.nom || "ShotbyS";
   const todo = (el, text) => { el.textContent = text; el.classList.add("todo"); };
 
   for (const el of document.querySelectorAll("[data-f]")) {
     const f = el.dataset.f;
-    if (f === "nom") el.textContent = name;
-    else if (f === "copy") el.textContent = `© ${new Date().getFullYear()} ${name} · Tous droits réservés`;
+    if (f === "copy") el.textContent = `© ${new Date().getFullYear()} ${name} · Tous droits réservés`;
     else if (f === "email") {
       if (!SITE.email) { todo(el, "À compléter : ajoutez votre e-mail dans photos.js"); continue; }
       const a = document.createElement("a");

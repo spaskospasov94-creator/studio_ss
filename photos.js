@@ -1,11 +1,11 @@
 // ─────────────────────────────────────────────────────────────
-//  SSPhoto : vos réglages et la liste de vos photos
+//  ShotbyS : vos réglages et la liste de vos photos
 //  Modifiez ce fichier pour personnaliser le site.
 // ─────────────────────────────────────────────────────────────
 
 // Vos informations. Laissez une valeur vide ("") pour la masquer.
 const SITE = {
-  nom: "SSPhoto",
+  nom: "ShotbyS",
   // Votre nom tel qu'il doit apparaître (ex. "Photographies de Marie Dupont")
   signature: "Photographies de Spasko Spasov",
   // Le mot d'accueil sous le titre (laissez vide pour le texte par défaut)
@@ -34,13 +34,13 @@ const SITE = {
 //
 // Tant que « src » est vide, le site affiche une image d'exemple dessinée.
 const PHOTOS = [
-  { src: "", titre: "Crête au crépuscule", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 0 },
+  { src: "", titre: "Crête au crépuscule", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 6 },
   { src: "", titre: "Marée basse", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 1 },
   { src: "", titre: "Toits à l'heure bleue", categorie: "Ville", lieu: "", annee: "", exemple: "ville", palette: 2 },
   { src: "", titre: "Dunes au matin", categorie: "Paysage", lieu: "", annee: "", exemple: "dunes", palette: 3 },
   { src: "", titre: "Sous-bois", categorie: "Nature", lieu: "", annee: "", exemple: "foret", palette: 4 },
   { src: "", titre: "Horizon gris", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 5 },
-  { src: "", titre: "Dernière lumière", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 6 },
+  { src: "", titre: "Dernière lumière", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 0 },
   { src: "", titre: "Avenue la nuit", categorie: "Ville", lieu: "", annee: "", exemple: "ville", palette: 7 },
   { src: "", titre: "Brume sur les pins", categorie: "Nature", lieu: "", annee: "", exemple: "foret", palette: 8 },
   { src: "", titre: "Vallée d'hiver", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 9 },

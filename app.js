@@ -1,4 +1,4 @@
-// SSPhoto : galerie, filtres et plein écran.
+// ShotbyS : galerie, filtres et plein écran.
 // Vos réglages et vos photos se trouvent dans photos.js.
 {
   const $ = (id) => document.getElementById(id);
@@ -125,10 +125,9 @@
 
   // ── Rendu ──
   function renderSite() {
-    const name = SITE.nom || "SSPhoto";
-    $("titre").textContent = name;
-    $("mark").textContent = name;
-    document.title = name;
+    const name = SITE.nom || "ShotbyS";
+    $("brand-img").alt = name;
+    document.title = SITE.signature ? `${name} · ${SITE.signature}` : name;
     $("sig").textContent = SITE.signature || "Photographies";
     const hour = new Date().getHours();
     $("hello").textContent = `${hour >= 5 && hour < 18 ? "Bonjour" : "Bonsoir"} et bienvenue`;
@@ -281,7 +280,7 @@
     $("ed-code").value = codeText();
   }
   function codeText() {
-    return `// SSPhoto : vos réglages et la liste de vos photos.
+    return `// ShotbyS : vos réglages et la liste de vos photos.
 // Fichier créé avec « Modifier le site ». Pour une photo, mettez le fichier
 // dans le dossier photos/ et son chemin dans « src » (ex. "photos/mer.jpg").
 // La première photo est mise en avant ; « src » vide = image d'exemple.

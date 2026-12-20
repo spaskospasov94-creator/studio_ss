@@ -5,16 +5,34 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SSPhoto</title>
-<meta name="claude:search" content="Site portfolio de photographie SSPhoto, en français. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Exemples dessinés à remplacer par ses propres photos.">
-<meta name="description" content="SSPhoto : portfolio de photographies.">
+<title>ShotbyS · Photographies de Spasko Spasov</title>
+<meta name="claude:search" content="Site portfolio de photographie ShotbyS, en français, avec un logo appareil photo orange sur fond noir. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Exemples dessinés à remplacer par ses propres photos.">
+<meta name="description" content="ShotbyS : portfolio de photographies de Spasko Spasov.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://shotbys.art/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="ShotbyS">
+<meta property="og:title" content="ShotbyS · Photographies de Spasko Spasov">
+<meta property="og:description" content="Portfolio de photographies de Spasko Spasov.">
+<meta property="og:url" content="https://shotbys.art/">
+<meta property="og:image" content="https://shotbys.art/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="top">
-  <a class="mark" href="#haut" id="mark">SSPhoto</a>
+  <a class="mark" href="#haut" id="mark" aria-label="ShotbyS, retour en haut">
+    <img class="mark-icon" src="img/logo-icone.png" alt="" width="348" height="256">
+    <img class="mark-name" src="img/logo-nom.png" alt="ShotbyS" width="586" height="88">
+  </a>
   <nav aria-label="Navigation principale">
     <a href="#galerie">Galerie</a>
     <a href="#apropos">À propos</a>
@@ -26,7 +44,7 @@
   <section class="hero band">
     <div class="intro">
       <p class="hello" id="hello">Bienvenue</p>
-      <h1 id="titre">SSPhoto</h1>
+      <h1 id="titre" class="brand"><img id="brand-img" src="img/logo.png" alt="ShotbyS" width="586" height="378"></h1>
       <p class="sig" id="sig">Photographies</p>
       <p class="welcome" id="welcome"></p>
       <p class="count" id="count"></p>
@@ -71,7 +89,7 @@
 </main>
 
 <footer class="band foot">
-  <span id="copy"></span>
+  <span class="foot-brand"><img src="img/logo-icone.png" alt="" width="348" height="256"><span id="copy"></span></span>
   <span class="foot-links">
     <a href="confidentialite.html">Confidentialité et mentions légales</a>
     <button class="link" id="ed-open" type="button">Modifier le site</button>

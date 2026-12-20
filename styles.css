@@ -1,12 +1,12 @@
-/* SSPhoto : galerie sombre, la photo d'abord */
+/* ShotbyS : noir et orange, la photo d'abord */
 :root {
   color-scheme: dark;
-  --bg: #0f0e0d;
-  --panel: #1a1816;
-  --ink: #f3efe9;
-  --muted: #a8a197;
-  --line: #34302b;
-  --accent: #ff5a36;
+  --bg: #0a0a0a;
+  --panel: #141414;
+  --ink: #f5f2ed;
+  --muted: #a3a3a3;
+  --line: #2a2a2a;
+  --accent: #ff7a1a;
   --head: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
 }
@@ -37,10 +37,12 @@ code { font-size: 0.92em; color: var(--ink); }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.mark { font: 700 20px/1 var(--head); text-decoration: none; letter-spacing: -0.02em; }
-.mark::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: 4px; }
+.mark { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
+.mark-icon { height: 30px; width: auto; }
+.mark-name { height: 14px; width: auto; }
+::selection { background: var(--accent); color: #0a0a0a; }
 .top nav { display: flex; gap: 4px; }
-.top nav a { text-decoration: none; color: var(--muted); padding: 12px 10px; border-radius: 8px; transition: color .2s; }
+.top nav a { white-space: nowrap; text-decoration: none; color: var(--muted); padding: 12px 10px; border-radius: 8px; transition: color .2s; }
 .top nav a:hover { color: var(--ink); }
 
 /* Ouverture */
@@ -52,7 +54,9 @@ code { font-size: 0.92em; color: var(--ink); }
 .intro { display: grid; gap: 14px; justify-items: start; padding-bottom: 8px; }
 .hello { margin: 0; color: var(--accent); font-weight: 500; font-size: 17px; }
 .sig { font-size: 20px; margin: 0; }
-.welcome { margin: 4px 0 0; max-width: 40ch; font-size: 17px; color: #d9d3ca; }
+.welcome { margin: 4px 0 0; max-width: 40ch; font-size: 17px; color: #d6d3cf; }
+.brand { margin: 6px 0 4px; line-height: 0; }
+.brand img { width: clamp(190px, 22vw, 270px); height: auto; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .intro > * { animation: rise .7s ease both; }
 .intro > :nth-child(2) { animation-delay: .06s; }
@@ -65,10 +69,10 @@ code { font-size: 0.92em; color: var(--ink); }
 .count { color: var(--muted); margin: 0; }
 .btn {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin-top: 8px;
-  background: var(--accent); color: #140603; font-weight: 500; text-decoration: none; border-radius: 999px;
+  background: var(--accent); color: #0a0a0a; font-weight: 500; text-decoration: none; border-radius: 999px;
   transition: transform .2s, background .2s;
 }
-.btn:hover { background: #ff7656; transform: translateY(-1px); }
+.btn:hover { background: #ff9040; transform: translateY(-1px); }
 .feature {
   position: relative; padding: 0; border: 0; background: var(--panel); cursor: zoom-in;
   height: min(74vh, 760px); overflow: hidden; border-radius: 4px;
@@ -132,7 +136,10 @@ code { font-size: 0.92em; color: var(--ink); }
 .ways a:hover { color: var(--accent); }
 .ways .todo { font: 16px var(--body); color: var(--muted); border: 1px dashed var(--line); padding: 14px 16px; border-radius: 6px; }
 
-.foot { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.foot-brand { display: inline-flex; align-items: center; gap: 12px; }
+.foot-brand img { height: 22px; width: auto; }
+.top nav a:hover, .foot a:hover { color: var(--accent); }
 
 .foot-links { display: flex; gap: 20px; align-items: center; }
 .foot-links .link { margin: 0; color: var(--muted); }
@@ -221,6 +228,10 @@ dialog::backdrop { background: rgba(0, 0, 0, .8); }
 .prev { left: 12px; top: 50%; translate: 0 -50%; }
 .next { right: 12px; top: 50%; translate: 0 -50%; }
 
+@media (max-width: 460px) {
+  .mark-name { display: none; }
+  .top nav { gap: 0; }
+}
 @media (max-width: 800px) {
   .hero, .about { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; }
