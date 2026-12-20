@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShotbyS · Photographies de Spasko Spasov</title>
-<meta name="claude:search" content="Site portfolio de photographie ShotbyS, en français, avec un logo appareil photo orange sur fond noir. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Exemples dessinés à remplacer par ses propres photos.">
+<meta name="claude:search" content="Site portfolio de photographie ShotbyS, en français, avec un logo appareil photo orange sur fond noir. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Chaque photo peut être téléchargée depuis le plein écran.">
 <meta name="description" content="ShotbyS : portfolio de photographies de Spasko Spasov.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -64,11 +64,6 @@
       <h2 id="g-titre">Galerie</h2>
       <div class="filters scroll" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
     </div>
-    <p class="note" id="note">Images d'exemple dessinées : remplacez-les par vos photos dans <code>photos.js</code>, ou essayez-les ici.
-      <label class="link" for="pick">Prévisualiser mes photos</label>
-      <input id="pick" type="file" accept="image/*" multiple hidden>
-      <button class="link" id="reset" type="button" hidden>Revenir aux exemples</button>
-    </p>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -142,6 +137,9 @@
 <dialog id="lb" aria-label="Photo en plein écran">
   <img id="lb-img" alt="">
   <p class="lb-cap" id="lb-cap"></p>
+  <a class="ico dl" id="lb-dl" href="#" download aria-label="Télécharger la photo" title="Télécharger">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+  </a>
   <button class="ico close" id="lb-close" type="button" aria-label="Fermer">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>

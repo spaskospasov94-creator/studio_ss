@@ -116,7 +116,6 @@
   let shown = items;
   let cat = "Toutes";
   let current = 0;
-  let uploads = [];
 
   const meta = (p) => [p.categorie, p.lieu, p.annee].filter(Boolean).map(esc).join(" · ");
   const capHTML = (p) => `<strong>${esc(p.titre)}</strong><small>${meta(p)}</small>`;
@@ -160,7 +159,6 @@
     if (SITE.ville) ways.push(`<span>${esc(SITE.ville)}</span>`);
     $("ways").innerHTML = ways.join("") || `<p class="todo">Ajoutez votre e-mail, votre Instagram et votre ville dans photos.js.</p>`;
 
-    $("note").hidden = !items.some((p) => p.sample) && !uploads.length;
     $("copy").textContent = `© ${new Date().getFullYear()} ${name} · Tous droits réservés`;
     $("ed-open").hidden = SITE.modifier === false;
     renderFilters();
@@ -187,6 +185,10 @@
     $("lb-img").src = p.url;
     $("lb-img").alt = p.titre || "";
     const m = meta(p);
+    const dl = $("lb-dl");
+    const ext = p.sample ? "svg" : ((p.url.split("?")[0].match(/\.(\w+)$/) || [, "jpg"])[1]);
+    dl.href = p.url;
+    dl.download = `ShotbyS - ${(p.titre || "photo").replace(/[\\/:*?"<>|]+/g, "")}.${ext}`;
     $("lb-cap").innerHTML = `<strong>${esc(p.titre)}</strong>${m ? " · " + m : ""} <span>(${current + 1}/${shown.length})</span>`;
   }
   function open(i, list) {
@@ -229,26 +231,6 @@
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
   });
 
-  // Aperçu local de vos propres photos (rien n'est envoyé ni enregistré)
-  $("pick").addEventListener("change", (e) => {
-    const files = [...e.target.files].filter((f) => f.type.startsWith("image/"));
-    if (!files.length) return;
-    uploads.forEach((u) => URL.revokeObjectURL(u));
-    uploads = files.map((f) => URL.createObjectURL(f));
-    items = files.map((f, i) => ({ titre: f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "), categorie: "Aperçu", url: uploads[i] }));
-    cat = "Toutes";
-    $("reset").hidden = false;
-    renderSite();
-    e.target.value = "";
-  });
-  $("reset").addEventListener("click", () => {
-    uploads.forEach((u) => URL.revokeObjectURL(u));
-    uploads = [];
-    items = fromList();
-    cat = "Toutes";
-    $("reset").hidden = true;
-    renderSite();
-  });
 
   // ── Éditeur « Modifier le site » ──
   const ed = $("ed");
@@ -259,7 +241,6 @@
     $("ed-code").value = codeText();
   }
   function refresh() {
-    if (uploads.length) { uploads.forEach((u) => URL.revokeObjectURL(u)); uploads = []; $("reset").hidden = true; }
     items = fromList();
     if (cat !== "Toutes" && !items.some((p) => p.categorie === cat)) cat = "Toutes";
     renderSite();
