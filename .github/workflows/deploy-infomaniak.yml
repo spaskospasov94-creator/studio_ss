@@ -1,4 +1,4 @@
-# Met le site en ligne chez Infomaniak à chaque modification sur GitHub.
+# Met le site en ligne chez Infomaniak (SFTP) à chaque modification sur GitHub.
 # Il faut une fois pour toutes trois secrets dans GitHub
 # (Settings → Secrets and variables → Actions → New repository secret) :
 #   FTP_SERVER   ex. abcd.ftp.infomaniak.com
@@ -36,19 +36,24 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Envoyer le site par FTPS
+      - name: Installer lftp
         if: steps.check.outputs.ok == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          server-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            README.md
-            SECURITY.md
-            **/.gitkeep
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Envoyer le site par SFTP (connexion chiffrée)
+        if: steps.check.outputs.ok == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:timeout 30
+            set net:max-retries 2
+            open --env-password -u \"$FTP_USERNAME\" sftp://$FTP_SERVER
+            mirror --reverse --verbose --parallel=4 \
+              --exclude-glob .git/ --exclude-glob .git* --exclude-glob .github/ \
+              --exclude-glob README.md --exclude-glob SECURITY.md --exclude-glob .gitkeep --exclude-glob .nojekyll \
+              ./ ./
+          "
