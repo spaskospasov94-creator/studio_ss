@@ -139,7 +139,7 @@
   function renderSite() {
     const name = SITE.nom || "ShotbyS";
     const sig = tr(SITE, "signature");
-    document.title = sig ? `${name} · ${sig}` : name;
+    document.title = t("meta.title") || (sig ? `${name} · ${sig}` : name);
     $("sig").innerHTML = `<span class="line"><span>${esc(SITE.responsable || sig || t("sig.default"))}</span></span>`;
     $("sub").textContent = tr(SITE, "bienvenue") || t("hero.sub", tr(SITE, "ville"));
 
