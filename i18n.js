@@ -50,6 +50,7 @@ const I18N = {
     "f.copy": "Copier l'adresse", "f.copied": "Adresse copiée",
     "mail.subject": (s) => `Demande via ShotbyS : ${s}`, "mail.from": "Nom", "mail.reply": "Répondre à",
     "nf.title": "Cette page n'existe pas", "nf.text": "Le lien est peut-être ancien ou mal recopié. Les photos, elles, sont toujours là.", "nf.back": "Retour aux photos",
+    "theme.light": "Passer en mode clair", "theme.dark": "Passer en mode sombre",
     "meta.desc": "ShotbyS : portfolio de photographies de Spasko Spasov.",
     "legal.title": "Confidentialité et mentions légales",
     "legal.back": "Retour au site", "legal.home.aria": "ShotbyS, accueil",
@@ -98,6 +99,7 @@ const I18N = {
     "f.copy": "Copy the address", "f.copied": "Address copied",
     "mail.subject": (s) => `Request via ShotbyS: ${s}`, "mail.from": "Name", "mail.reply": "Reply to",
     "nf.title": "This page doesn't exist", "nf.text": "The link may be old or mistyped. The photos are still here.", "nf.back": "Back to the photos",
+    "theme.light": "Switch to light mode", "theme.dark": "Switch to dark mode",
     "meta.desc": "ShotbyS: a photography portfolio by Spasko Spasov.",
     "legal.title": "Privacy and legal notice",
     "legal.back": "Back to the site", "legal.home.aria": "ShotbyS, home",
@@ -122,7 +124,7 @@ const I18N = {
     <h3>Links to other sites</h3>
     <p>The link to Instagram takes you away from this site. Meta's privacy policy then applies. No data is sent to Instagram unless you click that link.</p>
     <h3>Cookies and browser storage</h3>
-    <p>No cookies are used. Your language choice is remembered in your browser's local storage so the site opens in that language next time; it is never sent anywhere. The editing tool, reserved for the site owner, saves its own changes in the local storage of the owner's browser.</p>`,
+    <p>No cookies are used. Your choice of language and of light or dark mode is remembered in your browser's local storage so the site opens the same way next time; it is never sent anywhere. The editing tool, reserved for the site owner, saves its own changes in the local storage of the owner's browser.</p>`,
     "legal.droits": `<h2>Your rights</h2>
     <p>You may at any time request access to your data, its correction or its deletion. You may also request the restriction of processing, object to it, or receive your data in a common format (portability). Write to me at the address given above. I reply within 30 days.</p>
     <p>You may also contact the <a href="https://www.edoeb.admin.ch/en" rel="noopener noreferrer" target="_blank">Federal Data Protection and Information Commissioner (FDPIC)</a> in Switzerland, or the data protection authority of your country of residence in the European Union.</p>`,
@@ -179,6 +181,7 @@ const I18N = {
     "f.copy": "Adresse kopieren", "f.copied": "Adresse kopiert",
     "mail.subject": (s) => `Anfrage über ShotbyS: ${s}`, "mail.from": "Name", "mail.reply": "Antwort an",
     "nf.title": "Diese Seite gibt es nicht", "nf.text": "Der Link ist vielleicht alt oder falsch abgeschrieben. Die Fotos sind aber noch da.", "nf.back": "Zurück zu den Fotos",
+    "theme.light": "Zum hellen Modus wechseln", "theme.dark": "Zum dunklen Modus wechseln",
     "meta.desc": "ShotbyS: Fotografie-Portfolio von Spasko Spasov.",
     "legal.title": "Datenschutz und Impressum",
     "legal.back": "Zurück zur Website", "legal.home.aria": "ShotbyS, Startseite",
@@ -203,7 +206,7 @@ const I18N = {
     <h3>Links zu anderen Websites</h3>
     <p>Der Link zu Instagram führt Sie von dieser Website weg. Dann gilt die Datenschutzerklärung von Meta. Es werden keine Daten an Instagram gesendet, solange Sie diesen Link nicht anklicken.</p>
     <h3>Cookies und Speicher im Browser</h3>
-    <p>Es werden keine Cookies verwendet. Ihre Sprachwahl wird im lokalen Speicher Ihres Browsers gemerkt, damit die Website beim nächsten Mal in dieser Sprache öffnet; sie wird nirgendwohin gesendet. Das Bearbeitungswerkzeug, das nur dem Inhaber der Website dient, speichert seine Änderungen im lokalen Speicher von dessen Browser.</p>`,
+    <p>Es werden keine Cookies verwendet. Ihre Wahl der Sprache und des hellen oder dunklen Modus wird im lokalen Speicher Ihres Browsers gemerkt, damit die Website beim nächsten Mal gleich öffnet; sie wird nirgendwohin gesendet. Das Bearbeitungswerkzeug, das nur dem Inhaber der Website dient, speichert seine Änderungen im lokalen Speicher von dessen Browser.</p>`,
     "legal.droits": `<h2>Ihre Rechte</h2>
     <p>Sie können jederzeit Auskunft über Ihre Daten, deren Berichtigung oder Löschung verlangen. Sie können auch die Einschränkung der Bearbeitung verlangen, ihr widersprechen oder Ihre Daten in einem gängigen Format erhalten (Datenübertragbarkeit). Schreiben Sie mir an die oben angegebene Adresse. Ich antworte innerhalb von 30 Tagen.</p>
     <p>Sie können sich auch an den <a href="https://www.edoeb.admin.ch/de" rel="noopener noreferrer" target="_blank">Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB)</a> in der Schweiz oder an die Datenschutzbehörde Ihres Wohnsitzlandes in der Europäischen Union wenden.</p>`,
@@ -260,6 +263,7 @@ const I18N = {
     "f.copy": "Copia l'indirizzo", "f.copied": "Indirizzo copiato",
     "mail.subject": (s) => `Richiesta tramite ShotbyS: ${s}`, "mail.from": "Nome", "mail.reply": "Rispondere a",
     "nf.title": "Questa pagina non esiste", "nf.text": "Il link forse è vecchio o copiato male. Le foto invece sono ancora qui.", "nf.back": "Torna alle foto",
+    "theme.light": "Passa alla modalità chiara", "theme.dark": "Passa alla modalità scura",
     "meta.desc": "ShotbyS: portfolio fotografico di Spasko Spasov.",
     "legal.title": "Privacy e note legali",
     "legal.back": "Torna al sito", "legal.home.aria": "ShotbyS, home",
@@ -284,7 +288,7 @@ const I18N = {
     <h3>Link ad altri siti</h3>
     <p>Il link a Instagram vi fa lasciare questo sito. Si applica allora l'informativa sulla privacy di Meta. Nessun dato viene inviato a Instagram finché non cliccate su quel link.</p>
     <h3>Cookie e memoria del browser</h3>
-    <p>Non viene usato alcun cookie. La lingua scelta viene ricordata nella memoria locale del vostro browser, così che il sito si apra in quella lingua la volta successiva; non viene inviata da nessuna parte. Lo strumento di modifica, riservato al proprietario del sito, salva le proprie modifiche nella memoria locale del browser del proprietario.</p>`,
+    <p>Non viene usato alcun cookie. La lingua e la modalità (chiara o scura) scelte vengono ricordate nella memoria locale del vostro browser, così che il sito si apra allo stesso modo la volta successiva; non vengono inviate da nessuna parte. Lo strumento di modifica, riservato al proprietario del sito, salva le proprie modifiche nella memoria locale del browser del proprietario.</p>`,
     "legal.droits": `<h2>I vostri diritti</h2>
     <p>Potete chiedere in qualsiasi momento l'accesso ai vostri dati, la loro rettifica o cancellazione. Potete anche chiedere la limitazione del trattamento, opporvi o ricevere i vostri dati in un formato comune (portabilità). Scrivetemi all'indirizzo indicato sopra. Rispondo entro 30 giorni.</p>
     <p>Potete anche rivolgervi all'<a href="https://www.edoeb.admin.ch/it" rel="noopener noreferrer" target="_blank">Incaricato federale della protezione dei dati e della trasparenza (IFPDT)</a> in Svizzera, o all'autorità di protezione dei dati del vostro paese di residenza nell'Unione europea.</p>`,
