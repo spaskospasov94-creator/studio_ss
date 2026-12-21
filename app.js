@@ -166,6 +166,7 @@
 
     const ways = [];
     if (SITE.email) ways.push(`<a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`, `<button class="link copy" id="copy-mail" type="button">${esc(t("f.copy"))}</button>`);
+    if (SITE.telephone) ways.push(`<a class="tel" href="tel:${esc(SITE.telephone.replace(/[^\d+]/g, ""))}">${esc(SITE.telephone)}</a>`);
     if (SITE.instagram) ways.push(igLink("ig"));
     $("ways").innerHTML = ways.join("");
     $("form").hidden = !SITE.email;

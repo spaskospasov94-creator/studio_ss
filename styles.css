@@ -281,7 +281,8 @@ code { font-size: .92em; }
 .ways .copy { color: var(--muted); font-size: 14px; }
 .ways .plain { color: var(--soft); }
 .ways .ig { color: var(--soft); }
-@media (hover: hover) and (pointer: fine) { .ways .mail:hover, .ways .ig:hover { color: var(--accent); } }
+.ways .tel { font-size: 18px; text-decoration: none; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .ways .mail:hover, .ways .ig:hover, .ways .tel:hover { color: var(--accent); } }
 .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 20px; }
 .field { display: grid; gap: 8px; align-content: start; }
 .field.wide { grid-column: 1 / -1; }
