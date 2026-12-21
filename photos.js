@@ -48,18 +48,19 @@ const SITE = {
 //
 // Tant que « src » est vide, le site affiche une image d'exemple dessinée.
 const PHOTOS = [
-  { src: "", titre: "Crête au crépuscule", titre_en: "Ridge at Dusk", titre_de: "Grat in der Dämmerung", titre_it: "Cresta al crepuscolo", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 6 },
-  { src: "", titre: "Marée basse", titre_en: "Low Tide", titre_de: "Ebbe", titre_it: "Bassa marea", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 1 },
-  { src: "", titre: "Toits à l'heure bleue", titre_en: "Rooftops at Blue Hour", titre_de: "Dächer zur blauen Stunde", titre_it: "Tetti all'ora blu", categorie: "Ville", lieu: "", annee: "", exemple: "ville", palette: 2 },
-  { src: "", titre: "Dunes au matin", titre_en: "Morning Dunes", titre_de: "Dünen am Morgen", titre_it: "Dune al mattino", categorie: "Paysage", lieu: "", annee: "", exemple: "dunes", palette: 3 },
-  { src: "", titre: "Sous-bois", titre_en: "Undergrowth", titre_de: "Unterholz", titre_it: "Sottobosco", categorie: "Nature", lieu: "", annee: "", exemple: "foret", palette: 4 },
-  { src: "", titre: "Horizon gris", titre_en: "Grey Horizon", titre_de: "Grauer Horizont", titre_it: "Orizzonte grigio", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 5 },
-  { src: "", titre: "Dernière lumière", titre_en: "Last Light", titre_de: "Letztes Licht", titre_it: "Ultima luce", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 0 },
-  { src: "", titre: "Avenue la nuit", titre_en: "Avenue at Night", titre_de: "Allee bei Nacht", titre_it: "Viale di notte", categorie: "Ville", lieu: "", annee: "", exemple: "ville", palette: 7 },
-  { src: "", titre: "Brume sur les pins", titre_en: "Mist over the Pines", titre_de: "Nebel über den Kiefern", titre_it: "Nebbia sui pini", categorie: "Nature", lieu: "", annee: "", exemple: "foret", palette: 8 },
-  { src: "", titre: "Vallée d'hiver", titre_en: "Winter Valley", titre_de: "Wintertal", titre_it: "Valle d'inverno", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 9 },
-  { src: "", titre: "Sable rouge", titre_en: "Red Sand", titre_de: "Roter Sand", titre_it: "Sabbia rossa", categorie: "Paysage", lieu: "", annee: "", exemple: "dunes", palette: 10 },
-  { src: "", titre: "Port au lever", titre_en: "Harbour at Sunrise", titre_de: "Hafen bei Sonnenaufgang", titre_it: "Porto all'alba", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 11 },
+  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/portrait-bebe-bord-eau.jpg", titre: "Au bord de l'eau", titre_en: 'By the Water', titre_de: 'Am Wasser', titre_it: "In riva all'acqua", categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/poneys-enfants.jpg", titre: 'La balade', titre_en: 'The Pony Ride', titre_de: 'Der Ausritt', titre_it: 'La passeggiata', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Nouveau-né', w: 2000, h: 1333, lieu: "", annee: "" },
+  { src: "photos/portrait-enfant-piscine.jpg", titre: 'Jaune soleil', titre_en: 'Sunny Yellow', titre_de: 'Sonnengelb', titre_it: 'Giallo sole', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/portrait-deux-hommes.jpg", titre: 'Entre nous', titre_en: 'Side by Side', titre_de: 'Zu zweit', titre_it: 'Fianco a fianco', categorie: 'Portraits', w: 2000, h: 1333, lieu: "", annee: "" },
+  { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Nouveau-né', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/poney-criniere.jpg", titre: 'Crinière tressée', titre_en: 'Braided Mane', titre_de: 'Geflochtene Mähne', titre_it: 'Criniera intrecciata', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/poney-au-pre.jpg", titre: 'Au pré', titre_en: 'In the Meadow', titre_de: 'Auf der Weide', titre_it: 'Al prato', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/poney-preparatifs.jpg", titre: 'En selle', titre_en: 'In the Saddle', titre_de: 'Im Sattel', titre_it: 'In sella', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/evenement-salle-bleue.jpg", titre: 'La salle en bleu', titre_en: 'The Blue Room', titre_de: 'Der blaue Saal', titre_it: 'La sala in blu', categorie: 'Événements', w: 2000, h: 1333, lieu: "", annee: "" },
+  { src: "photos/evenement-jour-de-fete.jpg", titre: 'Jour de fête', titre_en: 'A Day to Celebrate', titre_de: 'Festtag', titre_it: 'Giorno di festa', categorie: 'Événements', w: 1333, h: 2000, lieu: "", annee: "" },
 ];
 
 // Vos séances et tirages (section « Séances »).
