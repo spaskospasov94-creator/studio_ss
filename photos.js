@@ -22,7 +22,6 @@ const SITE = {
   ville_de: "Froideville, Schweiz",
   ville_it: "Froideville, Svizzera",
   email: "spaskospasov94@gmail.com",
-  telephone: "+41 76 572 53 21", // affiché dans Contact ; laissez "" pour le masquer
   instagram: "", // juste le pseudo, sans @ (le lien Instagram s'affiche dès qu'il est rempli)
   // Votre portrait pour « À propos » (ex. "photos/portrait.jpg"). Vide : une de vos photos s'affiche.
   portrait: "",
