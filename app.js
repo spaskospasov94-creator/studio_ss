@@ -134,7 +134,6 @@
   // ── Rendu ──
   function renderSite() {
     const name = SITE.nom || "ShotbyS";
-    $("brand-img").alt = name;
     const sig = tr(SITE, "signature");
     document.title = sig ? `${name} · ${sig}` : name;
     $("sig").textContent = sig || t("sig.default");
