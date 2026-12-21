@@ -1,0 +1,45 @@
+# ShotbyS design system
+
+The dark photographer portfolio, done straight: the photograph is the page. Chrome recedes; one confident type voice; motion only on images.
+
+## Colour
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | #0d0c0b | warm near-black page |
+| `--panel` | #161412 | Séances band, image placeholders, inputs |
+| `--raise` | #1f1c19 | focused input, menu hover |
+| `--ink` | #f2eee8 | text |
+| `--soft` | #cfc8bf | secondary text |
+| `--muted` | #a8a198 | labels, notes (7.6:1 on bg) |
+| `--line` | #2b2723 | hairlines |
+| `--accent` | #ff6a3d | ember: primary button, focus ring, active filter, selection. Nothing decorative. |
+| `--err` | #ffb09e | form errors |
+
+## Type
+One family, Archivo (variable weight 100–900, width 62–125 %), self-hosted in `fonts/`.
+- Display (`--wide`, width 125 %, uppercase): name 800 at clamp(44px, 8.4vw, 96px); section titles 700 at clamp(28px, 4.2vw, 52px); service names 700 at 20–28px.
+- Text (`--text`, normal width): body 17px/1.6, leads 18px, labels 14–15px.
+- Metric-matched fallbacks (`Archivo Fallback`, `Archivo Wide Fallback`) keep text still while the font loads.
+
+## Layout
+- Gutter `--pad: max(5vw, 18px)`; sections 72–144px vertical padding; square corners everywhere.
+- Hero: 100svh photo, text bottom-left, caption, progress ticks and pause bottom-right.
+- Gallery: justified rows (flex, each tile `--r` = width/height), row height clamp(200px, 22vw, 320px), 128px on phones.
+- Séances: rows, not cards (name · text · price · arrow), whole row links to the form and preselects the subject.
+- About and Contact: 5/6 split, single column under 900px.
+
+## Motion
+- Opening (the one authored moment): photo unveils top-down (clip-path, 1.1s expo), name rises out of a mask (0.9s), sub and buttons follow.
+- Slideshow: first 4 photos, 6s each, 1.4s crossfade, slow 1.08 → 1 drift; pauses off screen, in background tabs and with the pause button.
+- Gallery → full screen: the tile morphs into the viewer and back (View Transitions, 0.42s); filters crossfade the same way.
+- Images fade in as they load. Menu (phones) wipes down with a 40ms link stagger.
+- `prefers-reduced-motion`: everything off, slideshow stopped on the first photo.
+
+## Components
+`.btn` (accent fill) and `.btn.ghost` (outline on photo); `.ico` 48px round tool buttons; `.lang` menu; `.field` inputs 52px, accent border on focus, `aria-invalid` errors under the field.
+
+## Assets and provenance
+- `img/logo-*.png`, favicons: the owner's camera logo (supplied by the owner, recoloured).
+- `img/partage.jpg`: share image composed from the owner's logo.
+- Gallery images: drawn in code (`app.js`, `scene()`) as stand-ins until the owner's photos are added in `photos.js`.
+- No stock or AI imagery ships.

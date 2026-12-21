@@ -22,7 +22,9 @@ const SITE = {
   ville_de: "Froideville, Schweiz",
   ville_it: "Froideville, Svizzera",
   email: "spaskospasov94@gmail.com",
-  instagram: "", // juste le pseudo, sans @
+  instagram: "", // juste le pseudo, sans @ (le lien Instagram s'affiche dès qu'il est rempli)
+  // Votre portrait pour « À propos » (ex. "photos/portrait.jpg"). Vide : une de vos photos s'affiche.
+  portrait: "",
   // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
   responsable: "Spasko Spasov", // votre nom complet
   adresse: "Ch. du Closel 2c, 1055 Froideville, Suisse",     // adresse postale (rue, NPA, ville, pays)
@@ -58,4 +60,34 @@ const PHOTOS = [
   { src: "", titre: "Vallée d'hiver", titre_en: "Winter Valley", titre_de: "Wintertal", titre_it: "Valle d'inverno", categorie: "Paysage", lieu: "", annee: "", exemple: "montagne", palette: 9 },
   { src: "", titre: "Sable rouge", titre_en: "Red Sand", titre_de: "Roter Sand", titre_it: "Sabbia rossa", categorie: "Paysage", lieu: "", annee: "", exemple: "dunes", palette: 10 },
   { src: "", titre: "Port au lever", titre_en: "Harbour at Sunrise", titre_de: "Hafen bei Sonnenaufgang", titre_it: "Porto all'alba", categorie: "Mer", lieu: "", annee: "", exemple: "mer", palette: 11 },
+];
+
+// Vos séances et tirages (section « Séances »).
+// prix : laissez "" pour afficher « Prix sur demande », ou écrivez-le (ex. "dès CHF 250").
+// Traductions : nom_en, texte_de, prix_it… comme pour les photos.
+const SERVICES = [
+  { nom: "Portraits", nom_en: "Portraits", nom_de: "Porträts", nom_it: "Ritratti",
+    texte: "Seul, en couple ou en famille, dehors ou chez vous, avec une lumière naturelle.",
+    texte_en: "On your own, as a couple or with your family, outdoors or at home, in natural light.",
+    texte_de: "Allein, als Paar oder mit der Familie, draussen oder bei Ihnen zu Hause, mit natürlichem Licht.",
+    texte_it: "Da soli, in coppia o in famiglia, all'aperto o a casa vostra, con luce naturale.",
+    prix: "" },
+  { nom: "Événements", nom_en: "Events", nom_de: "Anlässe", nom_it: "Eventi",
+    texte: "Mariages, anniversaires, fêtes et rencontres : la journée racontée en images.",
+    texte_en: "Weddings, birthdays, parties and gatherings: the day told in pictures.",
+    texte_de: "Hochzeiten, Geburtstage, Feste und Treffen: der Tag in Bildern erzählt.",
+    texte_it: "Matrimoni, compleanni, feste e incontri: la giornata raccontata per immagini.",
+    prix: "" },
+  { nom: "Entreprises", nom_en: "Businesses", nom_de: "Unternehmen", nom_it: "Aziende",
+    texte: "Portraits d'équipe, lieux et produits pour votre site et vos réseaux.",
+    texte_en: "Team portraits, places and products for your website and social media.",
+    texte_de: "Teamporträts, Räume und Produkte für Ihre Website und Ihre sozialen Netzwerke.",
+    texte_it: "Ritratti del team, luoghi e prodotti per il vostro sito e i vostri social.",
+    prix: "" },
+  { nom: "Tirages", nom_en: "Prints", nom_de: "Abzüge", nom_it: "Stampe",
+    texte: "Une photo de la galerie vous plaît ? Je la fais tirer pour vous, au format de votre choix.",
+    texte_en: "Like a photo from the gallery? I'll have it printed for you, in the size you choose.",
+    texte_de: "Gefällt Ihnen ein Foto aus der Galerie? Ich lasse es für Sie drucken, im Format Ihrer Wahl.",
+    texte_it: "Vi piace una foto della galleria? La faccio stampare per voi, nel formato che preferite.",
+    prix: "" },
 ];

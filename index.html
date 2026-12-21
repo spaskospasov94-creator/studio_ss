@@ -6,9 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShotbyS · Photographies de Spasko Spasov</title>
-<meta name="claude:search" content="Site portfolio de photographie ShotbyS, en français, avec un logo appareil photo orange sur fond noir. Une grande photo mise en avant, puis une galerie en mosaïque filtrable par catégorie qui s'ouvre en plein écran avec navigation au clavier. Fond sombre de galerie, typographie sobre, sections À propos et Contact. Chaque photo peut être téléchargée depuis le plein écran. Menu des langues : français, anglais, allemand, italien.">
+<meta name="claude:search" content="Portfolio de photographie ShotbyS de Spasko Spasov, sur fond noir chaud. Ouverture plein écran avec un diaporama de photos, puis une galerie en rangées justifiées filtrable par catégorie, qui s'ouvre en plein écran avec téléchargement. Sections Séances et tirages (prix sur demande), À propos, et formulaire de contact qui ouvre la messagerie du visiteur. Quatre langues : français, anglais, allemand, italien.">
 <meta name="description" content="ShotbyS : portfolio de photographies de Spasko Spasov.">
-<meta name="theme-color" content="#0e1016">
+<meta name="theme-color" content="#0d0c0b">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
@@ -29,7 +29,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
@@ -38,14 +37,19 @@
 <link rel="preload" href="app.js" as="script">
 </head>
 <body data-page="accueil">
+<a class="skip" href="#galerie" data-i18n="btn.work">Voir les photos</a>
 
-<header class="top">
-  <a class="mark" href="#haut" id="mark" aria-label="ShotbyS, retour en haut" data-i18n-aria="mark.aria">
+<header class="top" id="top">
+  <a class="mark" href="#haut" aria-label="ShotbyS, retour en haut" data-i18n-aria="mark.aria">
     <img class="mark-icon" src="img/logo-icone.png" alt="" width="348" height="256">
     <img class="mark-name" src="img/logo-nom.png" alt="ShotbyS" width="586" height="88">
   </a>
-  <nav aria-label="Navigation principale" data-i18n-aria="nav.aria">
-    <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+    <span class="menu-word" data-i18n="menu.open">Menu</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.aria">
+    <a href="#galerie" data-i18n="nav.work">Galerie</a>
+    <a href="#seances" data-i18n="nav.services">Séances</a>
     <a href="#apropos" data-i18n="nav.about">À propos</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
     <details class="lang" id="lang">
@@ -61,54 +65,100 @@
 </header>
 
 <main id="haut">
-  <section class="hero band">
-    <div class="intro">
-      <p class="hello" id="hello">Bonjour et bienvenue</p>
-      <h1 class="sig" id="sig">Photographies de Spasko Spasov</h1>
-      <p class="welcome" id="welcome">Merci de passer par ici. Toutes les photos de ce portfolio ont été prises par moi : prenez votre temps, ouvrez celles qui vous parlent, et n'hésitez pas à m'écrire.</p>
-      <p class="count" id="count">&nbsp;</p>
+  <section class="hero" id="hero" aria-labelledby="sig">
+    <div class="slides" id="slides"></div>
+    <div class="hero-text">
+      <h1 class="sig" id="sig"><span class="line"><span>Spasko Spasov</span></span></h1>
+      <p class="sub" id="sub">Photographe à Froideville, Suisse. Paysages et nature, portraits, événements, ville et rue.</p>
       <div class="actions">
-        <a class="btn" href="#galerie" data-i18n="btn.discover">Découvrir la galerie</a>
-        <a class="btn ghost" href="#contact" data-i18n="btn.contact">Me contacter</a>
+        <a class="btn" href="#galerie" data-i18n="btn.work">Voir les photos</a>
+        <a class="btn ghost" href="#seances" data-i18n="btn.book">Réserver une séance</a>
       </div>
     </div>
-    <button class="feature" id="feature" type="button" aria-label="Ouvrir la photo mise en avant" data-i18n-aria="feature.aria">
-      <img id="feature-img" alt="">
-      <span class="cap" id="feature-cap"></span>
-    </button>
+    <div class="hero-meta">
+      <button class="slide-cap" id="slide-cap" type="button"></button>
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <button class="ico play" id="play" type="button" aria-label="Mettre le diaporama en pause" data-i18n-aria="hero.pause">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </button>
+    </div>
   </section>
 
   <section class="band" id="galerie" aria-labelledby="g-titre">
-    <div class="g-head">
+    <div class="s-head">
       <h2 id="g-titre" data-i18n="gallery.title">Galerie</h2>
-      <div class="filters scroll" id="filters" role="group" aria-label="Filtrer par catégorie" data-i18n-aria="filters.aria"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie" data-i18n-aria="filters.aria"></div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
 
+  <section class="band services" id="seances" aria-labelledby="s-titre">
+    <div class="s-head stack">
+      <h2 id="s-titre" data-i18n="services.title">Séances et tirages</h2>
+      <p class="lead" data-i18n="services.lead">Chaque séance se prépare avec vous : le lieu, la lumière, le moment. Le prix dépend de la durée, du lieu et du nombre de photos. Écrivez-moi et je vous fais une proposition.</p>
+    </div>
+    <ul class="svc" id="svc"></ul>
+  </section>
+
   <section class="band about" id="apropos" aria-labelledby="a-titre">
-    <img id="about-img" alt="">
-    <div>
+    <figure class="portrait"><img id="about-img" alt="" width="1200" height="1500"></figure>
+    <div class="about-body">
       <h2 id="a-titre" data-i18n="about.title">À propos</h2>
-      <p id="about-text"></p>
-      <ul class="series" id="series"></ul>
+      <p class="about-text" id="about-text">Chaque image de ce site est un moment que j'ai eu envie de garder et de partager : une lumière, un lieu, une atmosphère. Merci de prendre le temps de les regarder. Bonne visite !</p>
+      <dl class="facts" id="facts"></dl>
     </div>
   </section>
 
   <section class="band contact" id="contact" aria-labelledby="c-titre">
-    <h2 id="c-titre" data-i18n="contact.title">Contact</h2>
-    <p class="lead" data-i18n="contact.lead">Une question, un projet, l'envie d'un tirage, ou simplement envie de dire bonjour ? Écrivez-moi, je vous répondrai avec plaisir.</p>
-    <div class="ways" id="ways"></div>
+    <div class="contact-side">
+      <h2 id="c-titre" data-i18n="contact.write">Écrivez-moi</h2>
+      <p class="lead" data-i18n="contact.lead">Une question, un projet, l'envie d'un tirage, ou simplement envie de dire bonjour ? Écrivez-moi, je vous répondrai avec plaisir.</p>
+      <div class="ways" id="ways"></div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="f-name" data-i18n="f.name">Votre nom</label>
+        <input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+        <p class="err" id="f-name-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-email" data-i18n="f.email">Votre e-mail</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+        <p class="err" id="f-email-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-subject" data-i18n="f.subject">Sujet</label>
+        <span class="select"><select id="f-subject" name="subject"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      </div>
+      <div class="field">
+        <label for="f-date"><span data-i18n="f.date">Date souhaitée</span> <small data-i18n="f.optional">facultatif</small></label>
+        <input id="f-date" name="date" type="date">
+      </div>
+      <div class="field wide">
+        <label for="f-msg" data-i18n="f.msg">Votre message</label>
+        <textarea id="f-msg" name="message" rows="5" required aria-describedby="f-msg-err"></textarea>
+        <p class="err" id="f-msg-err"></p>
+      </div>
+      <div class="field wide send">
+        <button class="btn" type="submit" data-i18n="f.send">Préparer mon e-mail</button>
+        <p class="note" data-i18n="f.note">Le bouton ouvre votre messagerie avec le message prêt. Rien n'est envoyé ni enregistré par ce site.</p>
+        <p class="done" id="f-done" role="status"></p>
+      </div>
+    </form>
   </section>
 </main>
 
 <footer class="band foot">
-  <span class="foot-brand"><img src="img/logo-icone.png" alt="" width="348" height="256"><span id="copy"></span></span>
-  <span class="foot-links">
-    <a href="confidentialite.html" data-i18n="foot.privacy">Confidentialité et mentions légales</a>
-    <button class="link" id="ed-open" type="button">Modifier le site</button>
-    <a href="#haut" data-i18n="foot.top">Haut de page</a>
-  </span>
+  <img class="foot-mark" src="img/logo-nom.png" alt="ShotbyS" width="586" height="88">
+  <div class="foot-row">
+    <span id="copy">&nbsp;</span>
+    <span class="foot-links">
+      <a href="confidentialite.html" data-i18n="foot.privacy">Confidentialité et mentions légales</a>
+      <button class="link" id="ed-open" type="button" hidden>Modifier le site</button>
+      <a href="#haut" data-i18n="foot.top">Haut de page</a>
+    </span>
+  </div>
 </footer>
 
 <dialog id="ed" aria-labelledby="ed-titre">
@@ -125,11 +175,12 @@
       <legend>Vos informations</legend>
       <label for="ed-nom">Nom du site</label><input id="ed-nom" data-site="nom" autocomplete="off">
       <label for="ed-signature">Signature</label><input id="ed-signature" data-site="signature" placeholder="Photographies de …">
-      <label for="ed-bienvenue">Mot d'accueil</label><textarea id="ed-bienvenue" data-site="bienvenue" rows="3" placeholder="Bienvenue sur mon portfolio…"></textarea>
+      <label for="ed-bienvenue">Phrase sous votre nom</label><textarea id="ed-bienvenue" data-site="bienvenue" rows="3" placeholder="Photographe à …"></textarea>
       <label for="ed-apropos">À propos</label><textarea id="ed-apropos" data-site="apropos" rows="4" placeholder="Quelques lignes sur vous"></textarea>
       <label for="ed-ville">Ville</label><input id="ed-ville" data-site="ville">
       <label for="ed-email">E-mail</label><input id="ed-email" data-site="email" type="email">
       <label for="ed-instagram">Instagram (pseudo)</label><input id="ed-instagram" data-site="instagram" autocomplete="off">
+      <label for="ed-portrait">Portrait (fichier, ex. photos/portrait.jpg)</label><input id="ed-portrait" data-site="portrait" autocomplete="off">
       <label for="ed-responsable">Nom complet (page Confidentialité)</label><input id="ed-responsable" data-site="responsable">
       <label for="ed-adresse">Adresse postale (page Confidentialité)</label><input id="ed-adresse" data-site="adresse" placeholder="Rue, NPA ville, pays">
     </fieldset>
@@ -152,20 +203,23 @@
     </fieldset>
   </form>
 </dialog>
-
 <dialog id="lb" aria-label="Photo en plein écran" data-i18n-aria="lb.aria">
-  <img id="lb-img" alt="">
-  <p class="lb-cap" id="lb-cap"></p>
-  <a class="ico dl" id="lb-dl" href="#" download aria-label="Télécharger la photo" title="Télécharger" data-i18n-aria="lb.download" data-i18n-title="lb.download.short">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-  </a>
-  <button class="ico close" id="lb-close" type="button" aria-label="Fermer" data-i18n-aria="lb.close">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <button class="ico prev" id="lb-prev" type="button" aria-label="Photo précédente" data-i18n-aria="lb.prev">
+  <figure class="lb-fig"><img id="lb-img" alt=""></figure>
+  <div class="lb-bar">
+    <p class="lb-cap" id="lb-cap"></p>
+    <span class="lb-tools">
+      <a class="ico" id="lb-dl" href="#" download aria-label="Télécharger la photo" title="Télécharger" data-i18n-aria="lb.download" data-i18n-title="lb.download.short">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      </a>
+      <button class="ico" id="lb-close" type="button" aria-label="Fermer" data-i18n-aria="lb.close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </span>
+  </div>
+  <button class="ico nav-btn prev" id="lb-prev" type="button" aria-label="Photo précédente" data-i18n-aria="lb.prev">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
   </button>
-  <button class="ico next" id="lb-next" type="button" aria-label="Photo suivante" data-i18n-aria="lb.next">
+  <button class="ico nav-btn next" id="lb-next" type="button" aria-label="Photo suivante" data-i18n-aria="lb.next">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
   </button>
 </dialog>

@@ -131,62 +131,143 @@
   const imgAttrs = (p) => `src="${esc(p.url)}" alt="${esc(title(p))}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async"`;
   const cats = () => ["Toutes", ...new Set(items.map((p) => p.categorie).filter(Boolean))];
 
+  const SVC = typeof SERVICES !== "undefined" && Array.isArray(SERVICES) ? SERVICES : [];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const ICON_GO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
   // ── Rendu ──
   function renderSite() {
     const name = SITE.nom || "ShotbyS";
     const sig = tr(SITE, "signature");
     document.title = sig ? `${name} · ${sig}` : name;
-    $("sig").textContent = sig || t("sig.default");
-    const hour = new Date().getHours();
-    $("hello").textContent = t(hour >= 5 && hour < 18 ? "hello.day" : "hello.night");
-    $("welcome").textContent = tr(SITE, "bienvenue") || t("welcome.default");
-    const n = items.length, c = cats().length - 1;
-    $("count").textContent = t("count", n, c);
+    $("sig").innerHTML = `<span class="line"><span>${esc(SITE.responsable || sig || t("sig.default"))}</span></span>`;
+    $("sub").textContent = tr(SITE, "bienvenue") || t("hero.sub", tr(SITE, "ville"));
 
-    const f = items[0];
-    if (f) {
-      $("feature-img").src = f.url;
-      $("feature-img").alt = title(f);
-      $("feature-cap").innerHTML = capHTML(f);
-    }
-    const a = items[Math.min(2, items.length - 1)];
-    if (a) { $("about-img").src = a.url; $("about-img").alt = title(a); }
+    renderSlides();
 
+    const portrait = SITE.portrait ? { url: previews[SITE.portrait] || SITE.portrait, titre: SITE.responsable } : items[Math.min(2, items.length - 1)];
+    if (portrait) { $("about-img").src = portrait.url; $("about-img").alt = SITE.portrait ? (SITE.responsable || name) : title(portrait); }
     $("about-text").textContent = tr(SITE, "apropos") || t("about.default");
 
-    const counts = cats().slice(1).map((k) => [k, items.filter((p) => p.categorie === k).length]);
-    const max = Math.max(1, ...counts.map((x) => x[1]));
-    $("series").innerHTML = counts.map(([k, v]) =>
-      `<li><span>${esc(catLabel(k))}</span><span class="bar"><i data-w="${(v / max) * 100}"></i></span><b>${v}</b></li>`).join("");
-    // largeur fixée en JS : la politique de sécurité interdit les styles écrits dans le HTML
-    for (const i of $("series").querySelectorAll("i[data-w]")) i.style.width = i.dataset.w + "%";
+    const facts = [];
+    if (SITE.ville) facts.push([t("about.where"), esc(tr(SITE, "ville"))]);
+    facts.push([t("about.what"), esc(t("about.subjects"))]);
+    if (SITE.instagram) facts.push([t("about.find"), igLink("")]);
+    $("facts").innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("");
+
+    $("svc").innerHTML = SVC.map((v, i) =>
+      `<li><a href="#contact" data-svc="${i}" aria-label="${esc(t("service.ask") + " : " + tr(v, "nom"))}">` +
+      `<h3>${esc(tr(v, "nom"))}</h3><p>${esc(tr(v, "texte"))}</p><span class="price">${esc(tr(v, "prix") || t("price.ask"))}</span>` +
+      `<span class="go">${ICON_GO}</span></a></li>`).join("");
+    $("seances").hidden = !SVC.length;
+    const sel = $("f-subject"), keep = sel.value;
+    sel.innerHTML = [...SVC.map((v) => tr(v, "nom")), t("f.other")].map((n) => `<option>${esc(n)}</option>`).join("");
+    if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
 
     const ways = [];
-    if (SITE.email) ways.push(`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`);
-    if (SITE.instagram) ways.push(`<a href="https://www.instagram.com/${esc(encodeURIComponent(SITE.instagram.replace(/^@/, "")))}/" rel="noopener noreferrer" target="_blank">@${esc(SITE.instagram)}</a>`);
-    if (SITE.ville) ways.push(`<span>${esc(tr(SITE, "ville"))}</span>`);
-    $("ways").innerHTML = ways.join("") || `<p class="todo">Ajoutez votre e-mail, votre Instagram et votre ville dans photos.js.</p>`;
+    if (SITE.email) ways.push(`<a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`, `<button class="link copy" id="copy-mail" type="button">${esc(t("f.copy"))}</button>`);
+    if (SITE.instagram) ways.push(igLink("ig"));
+    $("ways").innerHTML = ways.join("");
+    $("form").hidden = !SITE.email;
 
     $("copy").textContent = t("copy", name);
     $("ed-open").hidden = SITE.modifier === false;
     renderFilters();
     renderGrid();
   }
+  function igLink(cls) {
+    const u = SITE.instagram.replace(/^@/, "");
+    return `<a class="${cls}" href="https://www.instagram.com/${esc(encodeURIComponent(u))}/" rel="noopener noreferrer" target="_blank">Instagram @${esc(u)}</a>`;
+  }
 
+  // ── Diaporama d'ouverture ──
+  const hero = $("hero");
+  let slide = 0, slideTimer = 0, playing = !still.matches, heroSeen = true;
+  const SLIDE_MS = 6000;
+  function renderSlides() {
+    const list = items.slice(0, 4);
+    $("slides").innerHTML = list.map((p, i) =>
+      `<figure class="slide${i === slide ? " on" : ""}"><img src="${esc(p.url)}" alt=""${p.w ? ` width="${p.w}" height="${p.h}"` : ""}${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></figure>`).join("");
+    $("ticks").innerHTML = list.length > 1 ? list.map(() => "<i></i>").join("") : "";
+    hero.classList.toggle("still", list.length < 2 || still.matches);
+    if (slide >= list.length) slide = 0;
+    goSlide(slide, true);
+  }
+  function goSlide(i, quiet) {
+    const n = Math.min(4, items.length);
+    if (!n) return;
+    slide = (i + n) % n;
+    $("slides").querySelectorAll(".slide").forEach((el, k) => el.classList.toggle("on", k === slide));
+    const ticks = $("ticks").children;
+    for (let k = 0; k < ticks.length; k++) {
+      ticks[k].classList.toggle("done", k < slide);
+      ticks[k].classList.remove("on");
+    }
+    if (ticks[slide]) { void ticks[slide].offsetWidth; ticks[slide].classList.add("on"); }
+    const p = items[slide];
+    $("slide-cap").innerHTML = `<strong>${esc(title(p))}</strong>${meta(p) ? " · " + meta(p) : ""}`;
+    $("slide-cap").setAttribute("aria-label", t("hero.open", title(p)));
+    if (!quiet) { /* rien d'autre */ }
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(slideTimer);
+    const run = playing && heroSeen && !document.hidden && Math.min(4, items.length) > 1 && !still.matches;
+    hero.classList.toggle("paused", !run);
+    if (run) slideTimer = setTimeout(() => goSlide(slide + 1), SLIDE_MS);
+  }
+  $("play").addEventListener("click", () => {
+    playing = !playing;
+    $("play").setAttribute("aria-label", t(playing ? "hero.pause" : "hero.play"));
+    goSlide(slide);
+  });
+  document.addEventListener("visibilitychange", schedule);
+  $("slide-cap").addEventListener("click", () => { cat = "Toutes"; renderFilters(); renderGrid(); open(slide, items, null); });
+
+  // en-tête : transparent sur la photo d'ouverture, opaque ensuite
+  const top = $("top");
+  new IntersectionObserver(([e]) => {
+    top.classList.toggle("solid", !e.isIntersecting);
+    const seen = e.intersectionRatio > 0;
+    if (seen !== heroSeen) { heroSeen = seen; schedule(); }
+  }, { rootMargin: `-${top.offsetHeight}px 0px 0px 0px` }).observe(hero);
+
+  // menu (téléphone et tablette)
+  const menuBtn = $("menu-btn");
+  function menu(open) {
+    top.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.querySelector(".menu-word").textContent = open ? t("menu.close").split(" ")[0] : t("menu.open");
+    document.documentElement.classList.toggle("menu-open", open);
+  }
+  menuBtn.addEventListener("click", () => menu(!top.classList.contains("open")));
+  $("nav").addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")) menu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("open")) { menu(false); menuBtn.focus(); } });
+  matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches) menu(false); });
+
+  // ── Galerie ──
   function renderFilters() {
     $("filters").innerHTML = cats().map((k) =>
       `<button type="button" data-cat="${esc(k)}" aria-pressed="${k === cat}">${esc(catLabel(k))}</button>`).join("");
   }
-
   function renderGrid() {
     shown = cat === "Toutes" ? items : items.filter((p) => p.categorie === cat);
     $("grid").innerHTML = shown.map((p, i) =>
       `<button class="tile" type="button" data-i="${i}" aria-label="${esc(t("tile.open", title(p)))}"><img ${imgAttrs(p)}><span class="cap">${capHTML(p)}</span></button>`).join("")
       || `<p class="empty">${esc(t("grid.empty"))}</p>`;
+    for (const tile of $("grid").children) {
+      const p = shown[+tile.dataset.i];
+      if (!p) continue;
+      // rangées justifiées : chaque photo garde ses proportions (CSSOM, autorisé par la politique de sécurité)
+      if (p.w && p.h) tile.style.setProperty("--r", (p.w / p.h).toFixed(4));
+      const im = tile.querySelector("img");
+      if (im.complete && im.naturalWidth) tile.classList.add("in");
+    }
   }
 
   // ── Plein écran ──
   const lb = $("lb");
+  const canMorph = () => typeof document.startViewTransition === "function" && !still.matches;
   function show(i) {
     current = (i + shown.length) % shown.length;
     const p = shown[current];
@@ -194,7 +275,7 @@
     // dimensions connues avant le chargement : l'image ne saute pas en arrivant
     if (p.w && p.h) { im.width = p.w; im.height = p.h; } else { im.removeAttribute("width"); im.removeAttribute("height"); }
     im.src = p.url;
-    $("lb-img").alt = title(p);
+    im.alt = title(p);
     const m = meta(p);
     const dl = $("lb-dl");
     const ext = p.sample ? "svg" : ((p.url.split("?")[0].match(/\.(\w+)$/) || [, "jpg"])[1]);
@@ -202,38 +283,54 @@
     dl.download = `ShotbyS - ${(title(p) || "photo").replace(/[\\/:*?"<>|]+/g, "")}.${ext}`;
     $("lb-cap").innerHTML = `<strong>${esc(title(p))}</strong>${m ? " · " + m : ""} <span>(${current + 1}/${shown.length})</span>`;
   }
-  function open(i, list) {
+  // la vignette se transforme en photo plein écran (et inversement)
+  function morph(from, to, change) {
+    if (!canMorph() || !from) { change(); return; }
+    from.style.viewTransitionName = "photo";
+    document.documentElement.classList.add("vt");
+    const vt = document.startViewTransition(() => { from.style.viewTransitionName = ""; change(); if (to()) to().style.viewTransitionName = "photo"; });
+    vt.finished.finally(() => { const el = to(); if (el) el.style.viewTransitionName = ""; document.documentElement.classList.remove("vt"); });
+  }
+  let opener = null;
+  function open(i, list, fromImg) {
     if (list) shown = list;
-    show(i);
-    if (!lb.open) lb.showModal();
+    opener = fromImg;
+    morph(fromImg, () => $("lb-img"), () => { show(i); if (!lb.open) lb.showModal(); });
+  }
+  function closeLb() {
+    const tileImg = $("grid").querySelector(`.tile[data-i="${current}"] img`);
+    const inView = tileImg && (() => { const r = tileImg.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })();
+    morph(lb.open ? $("lb-img") : null, () => (inView ? tileImg : null), () => lb.close());
   }
 
   // ── Événements ──
   $("filters").addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (!b) return;
+    if (!b || b.dataset.cat === cat) return;
     cat = b.dataset.cat;
     renderFilters();
-    renderGrid();
+    if (canMorph()) document.startViewTransition(renderGrid); else renderGrid();
   });
-  // retient la taille de chaque photo chargée, pour le plein écran
+  // retient la taille de chaque photo chargée, pour le plein écran et les rangées
   $("grid").addEventListener("load", (e) => {
     const tile = e.target.closest?.(".tile");
-    const p = tile && shown[+tile.dataset.i];
-    if (p && !p.w && e.target.naturalWidth) { p.w = e.target.naturalWidth; p.h = e.target.naturalHeight; }
+    if (!tile) return;
+    tile.classList.add("in");
+    const p = shown[+tile.dataset.i];
+    if (p && !p.w && e.target.naturalWidth) {
+      p.w = e.target.naturalWidth; p.h = e.target.naturalHeight;
+      tile.style.setProperty("--r", (p.w / p.h).toFixed(4));
+    }
   }, true);
   $("grid").addEventListener("click", (e) => {
     const b = e.target.closest(".tile");
-    if (b) open(+b.dataset.i);
+    if (b) open(+b.dataset.i, null, b.querySelector("img"));
   });
-  $("feature").addEventListener("click", () => {
-    cat = "Toutes"; renderFilters(); renderGrid(); open(0, items);
-  });
-  $("lb-close").addEventListener("click", () => lb.close());
+  $("lb-close").addEventListener("click", closeLb);
   $("lb-prev").addEventListener("click", () => show(current - 1));
   $("lb-next").addEventListener("click", () => show(current + 1));
-  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-  lb.addEventListener("close", renderGrid);
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-fig")) closeLb(); });
+  lb.addEventListener("cancel", (e) => { e.preventDefault(); closeLb(); });
   document.addEventListener("keydown", (e) => {
     if (!lb.open) return;
     if (e.key === "ArrowLeft") show(current - 1);
@@ -248,6 +345,43 @@
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
   });
 
+  // ── Séances et contact ──
+  $("svc").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-svc]");
+    if (!a) return;
+    $("f-subject").selectedIndex = +a.dataset.svc;
+  });
+  $("ways").addEventListener("click", async (e) => {
+    const b = e.target.closest("#copy-mail");
+    if (!b) return;
+    try { await navigator.clipboard.writeText(SITE.email); b.textContent = t("f.copied"); setTimeout(() => { b.textContent = t("f.copy"); }, 2000); }
+    catch { location.href = "mailto:" + SITE.email; }
+  });
+  const form = $("form");
+  const CHECKS = [
+    ["f-name", (v) => v.length > 0, "f.err.name"],
+    ["f-email", (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), "f.err.email"],
+    ["f-msg", (v) => v.length > 1, "f.err.msg"],
+  ];
+  function check(id) {
+    const [, ok, msg] = CHECKS.find((c) => c[0] === id);
+    const el = $(id), good = ok(el.value.trim());
+    el.setAttribute("aria-invalid", !good);
+    $(id + "-err").textContent = good ? "" : t(msg);
+    return good;
+  }
+  form.addEventListener("focusout", (e) => { if (e.target.getAttribute("aria-invalid")) check(e.target.id); });
+  form.addEventListener("input", (e) => { if (e.target.getAttribute("aria-invalid") === "true") check(e.target.id); });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const bad = CHECKS.map((c) => c[0]).filter((id) => !check(id));
+    if (bad.length) { $(bad[0]).focus(); return; }
+    const v = (id) => $(id).value.trim();
+    const date = v("f-date") ? new Date(v("f-date") + "T12:00").toLocaleDateString(LANG + "-CH", { day: "numeric", month: "long", year: "numeric" }) : "";
+    const body = [v("f-msg"), "", "—", `${t("mail.from")} : ${v("f-name")}`, `${t("mail.reply")} : ${v("f-email")}`, date && `${t("f.date")} : ${date}`].filter((x) => x !== "").join("\n");
+    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(t("mail.subject", v("f-subject")))}&body=${encodeURIComponent(body)}`;
+    $("f-done").textContent = t("f.done", SITE.email);
+  });
 
   // ── Éditeur « Modifier le site » ──
   const ed = $("ed");
@@ -288,6 +422,9 @@ const SITE = ${JSON.stringify(SITE, null, 2)};
 const PHOTOS = [
 ${PHOTOS.map((p) => "  " + JSON.stringify(p)).join(",\n")}
 ];
+
+// Vos séances et tirages. prix vide = « Prix sur demande ».
+const SERVICES = ${JSON.stringify(SVC, null, 2)};
 `;
   }
   function openEditor() {
