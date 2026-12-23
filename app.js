@@ -403,6 +403,10 @@
       done.append(" ", a);
     }
   }
+  function clearForm() {
+    form.reset();
+    for (const [id] of CHECKS) { $(id).removeAttribute("aria-invalid"); $(id + "-err").textContent = ""; }
+  }
   async function sendForm(data) {
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
     try {
@@ -419,7 +423,7 @@
     e.preventDefault();
     if (sending) return;
     const bad = CHECKS.map((c) => c[0]).filter((id) => !check(id));
-    if (bad.length) { $(bad[0]).focus(); return; }
+    if (bad.length) { formState("", ""); $(bad[0]).focus(); return; }
     const v = (id) => $(id).value.trim();
     const date = v("f-date") ? new Date(v("f-date") + "T12:00").toLocaleDateString(LANG + "-CH", { day: "numeric", month: "long", year: "numeric" }) : "";
     const body = [v("f-msg"), "", "—", `${t("mail.from")} : ${v("f-name")}`, `${t("mail.reply")} : ${v("f-email")}`, date && `${t("f.date")} : ${date}`].filter((x) => x !== "").join("\n");
@@ -428,7 +432,7 @@
       location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       return;
     }
-    if ($("f-web").value) { form.reset(); formState("ok", t("f.ok")); return; } // robot
+    if ($("f-web").value) { clearForm(); formState("ok", t("f.ok")); return; } // robot
     const btn = $("f-send");
     sending = true;
     btn.setAttribute("aria-disabled", "true");
@@ -438,7 +442,7 @@
     sending = false;
     btn.removeAttribute("aria-disabled");
     btn.textContent = t("f.send");
-    if (ok) form.reset();
+    if (ok) clearForm();
     formState(ok ? "ok" : "bad", t(ok ? "f.ok" : "f.fail"));
   });
 
