@@ -53,21 +53,21 @@ const SITE = {
 // Tant que « src » est vide, le site affiche une image d'exemple dessinée.
 const PHOTOS = [
   { src: "photos/portrait-bebe-bord-eau.jpg", titre: "Au bord de l'eau", titre_en: 'By the Water', titre_de: 'Am Wasser', titre_it: "In riva all'acqua", categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "65% 52%" },
+  { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Maternité & nouveau-né', w: 1200, h: 1800, lieu: "", annee: "", cadre: "50% 43%" },
+  { src: "photos/fillette-vespa.jpg", titre: 'En Vespa', titre_en: 'On the Vespa', titre_de: 'Auf der Vespa', titre_it: 'In Vespa', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "30% 52%" },
+  { src: "photos/cave-arcades.jpg", titre: 'Sous les arcades', titre_en: 'Under the Arches', titre_de: 'Unter den Arkaden', titre_it: 'Sotto le arcate', categorie: 'Voyage & architecture', w: 1350, h: 1800, lieu: "", annee: "", cadre: "50% 50%" },
+  { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "25% 12%" },
   { src: "photos/domaine-pierre.jpg", titre: 'Le domaine', titre_en: 'The Estate', titre_de: 'Das Weingut', titre_it: 'La tenuta', categorie: 'Voyage & architecture', w: 1800, h: 1294, lieu: "", annee: "", cadre: "90% 40%" },
   { src: "photos/poneys-enfants.jpg", titre: 'La balade', titre_en: 'The Pony Ride', titre_de: 'Der Ausritt', titre_it: 'La passeggiata', categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "50% 36%" },
-  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Maternité & nouveau-né', w: 1800, h: 1200, lieu: "", annee: "", cadre: "88% 50%" },
-  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "35% 86%" },
-  { src: "photos/village-cotier.jpg", titre: 'Village côtier', titre_en: 'Coastal Village', titre_de: 'Küstendorf', titre_it: 'Villaggio sulla costa', categorie: 'Voyage & architecture', w: 1355, h: 1800, lieu: "", annee: "", cadre: "90% 90%" },
-  { src: "photos/evenement-salle-bleue.jpg", titre: 'La salle en bleu', titre_en: 'The Blue Room', titre_de: 'Der blaue Saal', titre_it: 'La sala in blu', categorie: 'Événements', w: 1800, h: 1200, lieu: "", annee: "", cadre: "60% 50%" },
-  { src: "photos/cave-arcades.jpg", titre: 'Sous les arcades', titre_en: 'Under the Arches', titre_de: 'Unter den Arkaden', titre_it: 'Sotto le arcate', categorie: 'Voyage & architecture', w: 1350, h: 1800, lieu: "", annee: "", cadre: "50% 50%" },
-  { src: "photos/enfants-complices.jpg", titre: 'Complices', titre_en: 'Partners in Play', titre_de: 'Verbündete', titre_it: 'Complici', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "40% 55%" },
-  { src: "photos/maternite-robe-rouge.jpg", titre: 'Robe rouge', titre_en: 'Red Dress', titre_de: 'Rotes Kleid', titre_it: 'Vestito rosso', categorie: 'Maternité & nouveau-né', w: 1355, h: 1800, lieu: "", annee: "", cadre: "65% 38%" },
-  { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "25% 12%" },
   { src: "photos/street-ruelle-sud.jpg", titre: 'Ruelle du Sud', titre_en: 'Southern Alley', titre_de: 'Südliche Gasse', titre_it: 'Vicolo del Sud', categorie: 'Voyage & architecture', w: 1417, h: 1800, lieu: "", annee: "", cadre: "45% 48%" },
+  { src: "photos/maternite-robe-rouge.jpg", titre: 'Robe rouge', titre_en: 'Red Dress', titre_de: 'Rotes Kleid', titre_it: 'Vestito rosso', categorie: 'Maternité & nouveau-né', w: 1355, h: 1800, lieu: "", annee: "", cadre: "65% 38%" },
   { src: "photos/bebe-eclat-de-rire.jpg", titre: 'Éclat de rire', titre_en: 'Burst of Joy', titre_de: 'Freudenlachen', titre_it: 'Scoppio di gioia', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "35% 60%" },
+  { src: "photos/village-cotier.jpg", titre: 'Village côtier', titre_en: 'Coastal Village', titre_de: 'Küstendorf', titre_it: 'Villaggio sulla costa', categorie: 'Voyage & architecture', w: 1355, h: 1800, lieu: "", annee: "", cadre: "90% 90%" },
   { src: "photos/evenement-jour-de-fete.jpg", titre: 'Jour de fête', titre_en: 'A Day to Celebrate', titre_de: 'Festtag', titre_it: 'Giorno di festa', categorie: 'Événements', w: 1200, h: 1800, lieu: "", annee: "", cadre: "62% 18%" },
-  { src: "photos/fillette-vespa.jpg", titre: 'En Vespa', titre_en: 'On the Vespa', titre_de: 'Auf der Vespa', titre_it: 'In Vespa', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "30% 52%" },
-  { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Maternité & nouveau-né', w: 1200, h: 1800, lieu: "", annee: "", cadre: "50% 43%" },
+  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "35% 86%" },
+  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Maternité & nouveau-né', w: 1800, h: 1200, lieu: "", annee: "", cadre: "88% 50%" },
+  { src: "photos/evenement-salle-bleue.jpg", titre: 'La salle en bleu', titre_en: 'The Blue Room', titre_de: 'Der blaue Saal', titre_it: 'La sala in blu', categorie: 'Événements', w: 1800, h: 1200, lieu: "", annee: "", cadre: "60% 50%" },
+  { src: "photos/enfants-complices.jpg", titre: 'Complices', titre_en: 'Partners in Play', titre_de: 'Verbündete', titre_it: 'Complici', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "40% 55%" },
 ];
 
 // Vos séances et tirages (section « Séances »).
