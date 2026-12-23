@@ -21,22 +21,8 @@ s, b = call("GET", "/api/config")
 cfg = json.loads(b).get("result", {})
 print("config", s, json.dumps({k: cfg.get(k) for k in ("connections", "auth", "upload_pool_size", "version")})[:1500])
 host, user, pw = os.environ["FTP_SERVER"].strip(), os.environ["FTP_USERNAME"].strip(), os.environ["FTP_PASSWORD"].strip()
-print("forme : hote valide", host.endswith(".ftp.infomaniak.com"), "| prefixe", "://" in host, "| points", host.count("."),
-      "| utilisateur avec _", "_" in user, "| espaces", any(" " in x for x in (host, user, pw)), "| vides", [not x for x in (host, user, pw)])
-base = {"type": "ftp", "hostname": host, "username": user, "password": pw}
-tests = [("identifiants bidon", {**base, "username": "test-inexistant", "password": "x"}),
-         ("chemin /", {**base, "path": "/"}), ("port 21", {**base, "path": "/", "port": "21"}),
-         ("label", {**base, "label": "ftp_auto", "path": "", "port": ""})]
-for nom, c in tests:
-    jar.clear()
-    s, b = call("POST", "/api/session", json.dumps(c).encode())
-    r = json.loads(b)
-    print(nom, s, r.get("status"), r.get("message") or "")
-    if s == 200 and nom != "identifiants bidon":
-        s, b = call("GET", "/api/files/ls", path="/")
-        r = json.loads(b)
-        print("liste", s, r.get("status"), r.get("message"))
-        for f in r.get("results") or []:
-            print("  ", f.get("type"), f.get("name"), f.get("size"))
-        call("DELETE", "/api/session")
-        break
+import hashlib
+emp = lambda x: hashlib.sha256(x.encode()).hexdigest()[:6]
+print("hote identique", emp(host) == "1b4e92", "| hote sans casse", emp(host.lower()) == "1b4e92",
+      "| utilisateur identique", emp(user) == "5167d8", "| sans casse", emp(user.lower()) == "5167d8",
+      "| mot de passe avec espaces autour", os.environ["FTP_PASSWORD"] != pw, "| mot de passe = utilisateur", pw == user)
