@@ -130,7 +130,10 @@
   const meta = (p) => [p.categorie && catLabel(p.categorie), tr(p, "lieu"), p.annee].filter(Boolean).map(esc).join(" · ");
   const capHTML = (p) => `<strong>${esc(title(p))}</strong><small>${meta(p)}</small>`;
   const imgAttrs = (p) => `src="${esc(p.url)}" alt="${esc(title(p))}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async"`;
-  const cats = () => ["Toutes", ...new Set(items.map((p) => p.categorie).filter(Boolean))];
+  // Ordre des filtres ; une catégorie absente de cette liste s'ajoute à la fin
+  const CAT_ORDER = ["Enfance & famille", "Maternité & nouveau-né", "Événements", "Animaux", "Gastronomie & vin", "Voyage & architecture"];
+  const catRank = (k) => (CAT_ORDER.indexOf(k) + 1) || CAT_ORDER.length + 1;
+  const cats = () => ["Toutes", ...[...new Set(items.map((p) => p.categorie).filter(Boolean))].sort((a, b) => catRank(a) - catRank(b))];
 
   const SVC = typeof SERVICES !== "undefined" && Array.isArray(SERVICES) ? SERVICES : [];
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -184,40 +187,52 @@
   // ── Diaporama d'ouverture ──
   const hero = $("hero");
   let slide = 0, slideTimer = 0, playing = !still.matches, heroSeen = true;
-  const SLIDE_MS = 6000;
+  const SLIDE_MS = 5000; // même durée que l'animation « tick » dans styles.css
+  // Toutes les photos défilent ; chacune n'est téléchargée que juste avant son tour
   function renderSlides() {
-    const list = items.slice(0, 4);
-    $("slides").innerHTML = list.map((p, i) =>
-      `<figure class="slide${i === slide ? " on" : ""}"><img src="${esc(p.url)}" alt=""${p.w ? ` width="${p.w}" height="${p.h}"` : ""}${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></figure>`).join("");
+    $("slides").innerHTML = items.map((p) =>
+      `<figure class="slide"><img alt=""${p.w ? ` width="${p.w}" height="${p.h}"` : ""} decoding="async"></figure>`).join("");
     // « cadre » (photos.js) : partie de la photo à garder visible quand l'écran la recadre
-    $("slides").querySelectorAll("img").forEach((el, i) => { el.style.objectPosition = list[i].cadre || ""; });
-    $("ticks").innerHTML = list.length > 1 ? list.map(() => "<i></i>").join("") : "";
-    hero.classList.toggle("still", list.length < 2 || still.matches);
-    if (slide >= list.length) slide = 0;
-    goSlide(slide, true);
+    $("slides").querySelectorAll("img").forEach((el, i) => { el.style.objectPosition = items[i].cadre || ""; });
+    $("ticks").innerHTML = items.length > 1 ? `<span></span><i></i>` : "";
+    hero.classList.toggle("still", items.length < 2 || still.matches);
+    if (slide >= items.length) slide = 0;
+    goSlide(slide);
   }
-  function goSlide(i, quiet) {
-    const n = Math.min(4, items.length);
+  function loadSlide(i) {
+    const img = $("slides").children[i].firstElementChild;
+    if (!img.hasAttribute("src")) img.src = items[i].url;
+    return img;
+  }
+  function goSlide(i) {
+    const n = items.length;
     if (!n) return;
     slide = (i + n) % n;
-    $("slides").querySelectorAll(".slide").forEach((el, k) => el.classList.toggle("on", k === slide));
-    const ticks = $("ticks").children;
-    for (let k = 0; k < ticks.length; k++) {
-      ticks[k].classList.toggle("done", k < slide);
-      ticks[k].classList.remove("on");
+    loadSlide(slide);
+    [...$("slides").children].forEach((el, k) => el.classList.toggle("on", k === slide));
+    const [count, bar] = $("ticks").children;
+    if (count) {
+      count.textContent = `${slide + 1} / ${n}`;
+      bar.classList.remove("on"); void bar.offsetWidth; bar.classList.add("on");
     }
-    if (ticks[slide]) { void ticks[slide].offsetWidth; ticks[slide].classList.add("on"); }
     const p = items[slide];
     $("slide-cap").innerHTML = `<strong>${esc(title(p))}</strong>${meta(p) ? " · " + meta(p) : ""}`;
     $("slide-cap").setAttribute("aria-label", t("hero.open", title(p)));
-    if (!quiet) { /* rien d'autre */ }
     schedule();
   }
+  // Passe à la suivante dès qu'elle est chargée (connexion lente : on garde la photo en cours)
+  function nextSlide() {
+    const i = (slide + 1) % items.length, img = loadSlide(i), from = slide;
+    const go = () => { if (slide === from && running()) goSlide(i); };
+    if (img.complete) go();
+    else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", go, { once: true }); }
+  }
+  const running = () => playing && heroSeen && !document.hidden && items.length > 1 && !still.matches;
   function schedule() {
     clearTimeout(slideTimer);
-    const run = playing && heroSeen && !document.hidden && Math.min(4, items.length) > 1 && !still.matches;
+    const run = running();
     hero.classList.toggle("paused", !run);
-    if (run) slideTimer = setTimeout(() => goSlide(slide + 1), SLIDE_MS);
+    if (run) { loadSlide((slide + 1) % items.length); slideTimer = setTimeout(nextSlide, SLIDE_MS); }
   }
   $("play").addEventListener("click", () => {
     playing = !playing;

@@ -33,7 +33,7 @@ Ouvrez-le avec n'importe quel éditeur de texte : chaque photo est une ligne.
 { src: "photos/lac.jpg", titre: "Lac au matin", categorie: "Paysage", lieu: "Annecy", annee: "2025" },
 ```
 
-- La **première** photo de la liste est mise en avant en haut de la page.
+- La **première** photo de la liste est la première du diaporama en haut de la page, où toutes défilent.
 - Les **catégories** créent les filtres automatiquement.
 - Une photo sans `src` affiche une image d'exemple dessinée.
 

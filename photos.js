@@ -41,38 +41,38 @@ const SITE = {
 // 2. Ajoutez une ligne par photo ci-dessous.
 //    src      : chemin du fichier (ex. "photos/montagne.jpg")
 //    titre    : le nom de la photo
-//    categorie: Paysage, Mer, Ville, Nature… (crée les filtres automatiquement)
+//    categorie: Enfance & famille, Maternité & nouveau-né, Événements, Animaux, Gastronomie & vin, Voyage & architecture (crée les filtres automatiquement)
 //    lieu, annee : facultatifs
 //    cadre : facultatif, partie à garder visible en ouverture ("horizontal% vertical%", ex. "50% 30%" = vers le haut)
 //    titre_en, titre_de, titre_it : le titre en anglais, allemand, italien (facultatifs)
-// La première photo de la liste est mise en avant en haut de la page.
+// Toutes les photos défilent en haut de la page, dans l'ordre de la liste.
 //
 // Tant que « src » est vide, le site affiche une image d'exemple dessinée.
 const PHOTOS = [
-  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "", cadre: "50% 86%" },
-  { src: "photos/portrait-bebe-bord-eau.jpg", titre: "Au bord de l'eau", titre_en: 'By the Water', titre_de: 'Am Wasser', titre_it: "In riva all'acqua", categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/poneys-enfants.jpg", titre: 'La balade', titre_en: 'The Pony Ride', titre_de: 'Der Ausritt', titre_it: 'La passeggiata', categorie: 'Nature', w: 1333, h: 2000, lieu: "", annee: "", cadre: "50% 36%" },
-  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Portraits', w: 2000, h: 1333, lieu: "", annee: "", cadre: "88% 50%" },
-  { src: "photos/portrait-enfant-piscine.jpg", titre: 'Jaune soleil', titre_en: 'Sunny Yellow', titre_de: 'Sonnengelb', titre_it: 'Giallo sole', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/poney-criniere.jpg", titre: 'Crinière tressée', titre_en: 'Braided Mane', titre_de: 'Geflochtene Mähne', titre_it: 'Criniera intrecciata', categorie: 'Nature', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/poney-au-pre.jpg", titre: 'Au pré', titre_en: 'In the Meadow', titre_de: 'Auf der Weide', titre_it: 'Al prato', categorie: 'Nature', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/evenement-salle-bleue.jpg", titre: 'La salle en bleu', titre_en: 'The Blue Room', titre_de: 'Der blaue Saal', titre_it: 'La sala in blu', categorie: 'Événements', w: 2000, h: 1333, lieu: "", annee: "" },
-  { src: "photos/evenement-jour-de-fete.jpg", titre: 'Jour de fête', titre_en: 'A Day to Celebrate', titre_de: 'Festtag', titre_it: 'Giorno di festa', categorie: 'Événements', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/maternite-attente.jpg", titre: 'En attendant', titre_en: 'Expecting', titre_de: 'In Erwartung', titre_it: 'In attesa', categorie: 'Portraits', w: 1506, h: 2000, lieu: "", annee: "" },
-  { src: "photos/village-cotier.jpg", titre: 'Village côtier', titre_en: 'Coastal Village', titre_de: 'Küstendorf', titre_it: 'Villaggio sulla costa', categorie: 'Extérieur', w: 1506, h: 2000, lieu: "", annee: "" },
-  { src: "photos/domaine-pierre.jpg", titre: 'Le domaine', titre_en: 'The Estate', titre_de: 'Das Weingut', titre_it: 'La tenuta', categorie: 'Extérieur', w: 2000, h: 1438, lieu: "", annee: "" },
-  { src: "photos/cave-arcades.jpg", titre: 'Sous les arcades', titre_en: 'Under the Arches', titre_de: 'Unter den Arkaden', titre_it: 'Sotto le arcate', categorie: 'Extérieur', w: 1500, h: 2000, lieu: "", annee: "" },
-  { src: "photos/maternite-robe-rouge.jpg", titre: 'Robe rouge', titre_en: 'Red Dress', titre_de: 'Rotes Kleid', titre_it: 'Vestito rosso', categorie: 'Portraits', w: 1506, h: 2000, lieu: "", annee: "" },
-  { src: "photos/filet-vin-rouge.jpg", titre: 'Filet et vin rouge', titre_en: 'Steak and Red Wine', titre_de: 'Filet und Rotwein', titre_it: 'Filetto e vino rosso', categorie: 'Extérieur', w: 1500, h: 2000, lieu: "", annee: "" },
-  { src: "photos/tonneau-collines.jpg", titre: 'Tonneau et collines', titre_en: 'Barrel and Hills', titre_de: 'Fass und Hügel', titre_it: 'Botte e colline', categorie: 'Extérieur', w: 1453, h: 2000, lieu: "", annee: "" },
-  { src: "photos/bebe-fou-rire.jpg", titre: 'Fou rire', titre_en: 'Giggles', titre_de: 'Lachen', titre_it: 'Risata', categorie: 'Portraits', w: 1500, h: 2000, lieu: "", annee: "" },
-  { src: "photos/cave-rayonnages.jpg", titre: 'Rayonnages', titre_en: 'Wine Shelves', titre_de: 'Weinregale', titre_it: 'Scaffali', categorie: 'Extérieur', w: 2000, h: 1974, lieu: "", annee: "" },
-  { src: "photos/planche-gourmande.jpg", titre: 'Planche gourmande', titre_en: 'Charcuterie Board', titre_de: 'Vesperteller', titre_it: 'Tagliere', categorie: 'Extérieur', w: 1500, h: 2000, lieu: "", annee: "" },
-  { src: "photos/bebe-chaumes.jpg", titre: 'Dans les chaumes', titre_en: 'In the Stubble', titre_de: 'Im Stoppelfeld', titre_it: 'Tra le stoppie', categorie: 'Portraits', w: 1500, h: 2000, lieu: "", annee: "" },
-  { src: "photos/cave-a-vin.jpg", titre: 'Cave à vin', titre_en: 'The Wine Cellar', titre_de: 'Weinkeller', titre_it: 'La cantina', categorie: 'Extérieur', w: 1500, h: 2000, lieu: "", annee: "" },
-  { src: "photos/street-ruelle-sud.jpg", titre: 'Ruelle du Sud', titre_en: 'Southern Alley', titre_de: 'Südliche Gasse', titre_it: 'Vicolo del Sud', categorie: 'Street', w: 1500, h: 1905, lieu: "", annee: "" },
+  { src: "photos/portrait-bebe-bord-eau.jpg", titre: "Au bord de l'eau", titre_en: 'By the Water', titre_de: 'Am Wasser', titre_it: "In riva all'acqua", categorie: 'Enfance & famille', w: 1333, h: 2000, lieu: "", annee: "", cadre: "65% 52%" },
+  { src: "photos/domaine-pierre.jpg", titre: 'Le domaine', titre_en: 'The Estate', titre_de: 'Das Weingut', titre_it: 'La tenuta', categorie: 'Voyage & architecture', w: 2000, h: 1438, lieu: "", annee: "", cadre: "90% 40%" },
+  { src: "photos/poneys-enfants.jpg", titre: 'La balade', titre_en: 'The Pony Ride', titre_de: 'Der Ausritt', titre_it: 'La passeggiata', categorie: 'Enfance & famille', w: 1333, h: 2000, lieu: "", annee: "", cadre: "50% 36%" },
+  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Maternité & nouveau-né', w: 2000, h: 1333, lieu: "", annee: "", cadre: "88% 50%" },
+  { src: "photos/filet-vin-rouge.jpg", titre: 'Filet et vin rouge', titre_en: 'Steak and Red Wine', titre_de: 'Filet und Rotwein', titre_it: 'Filetto e vino rosso', categorie: 'Gastronomie & vin', w: 1500, h: 2000, lieu: "", annee: "", cadre: "60% 77%" },
+  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Enfance & famille', w: 1333, h: 2000, lieu: "", annee: "", cadre: "35% 86%" },
+  { src: "photos/village-cotier.jpg", titre: 'Village côtier', titre_en: 'Coastal Village', titre_de: 'Küstendorf', titre_it: 'Villaggio sulla costa', categorie: 'Voyage & architecture', w: 1506, h: 2000, lieu: "", annee: "", cadre: "90% 90%" },
+  { src: "photos/maternite-attente.jpg", titre: 'En attendant', titre_en: 'Expecting', titre_de: 'In Erwartung', titre_it: 'In attesa', categorie: 'Maternité & nouveau-né', w: 1506, h: 2000, lieu: "", annee: "", cadre: "75% 55%" },
+  { src: "photos/evenement-salle-bleue.jpg", titre: 'La salle en bleu', titre_en: 'The Blue Room', titre_de: 'Der blaue Saal', titre_it: 'La sala in blu', categorie: 'Événements', w: 2000, h: 1333, lieu: "", annee: "", cadre: "60% 50%" },
+  { src: "photos/poney-criniere.jpg", titre: 'Crinière tressée', titre_en: 'Braided Mane', titre_de: 'Geflochtene Mähne', titre_it: 'Criniera intrecciata', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "", cadre: "60% 80%" },
+  { src: "photos/portrait-enfant-piscine.jpg", titre: 'Jaune soleil', titre_en: 'Sunny Yellow', titre_de: 'Sonnengelb', titre_it: 'Giallo sole', categorie: 'Enfance & famille', w: 1333, h: 2000, lieu: "", annee: "", cadre: "60% 32%" },
+  { src: "photos/cave-a-vin.jpg", titre: 'Cave à vin', titre_en: 'The Wine Cellar', titre_de: 'Weinkeller', titre_it: 'La cantina', categorie: 'Gastronomie & vin', w: 1500, h: 2000, lieu: "", annee: "", cadre: "50% 70%" },
+  { src: "photos/bebe-fou-rire.jpg", titre: 'Fou rire', titre_en: 'Giggles', titre_de: 'Lachen', titre_it: 'Risata', categorie: 'Enfance & famille', w: 1500, h: 2000, lieu: "", annee: "", cadre: "40% 67%" },
+  { src: "photos/cave-arcades.jpg", titre: 'Sous les arcades', titre_en: 'Under the Arches', titre_de: 'Unter den Arkaden', titre_it: 'Sotto le arcate', categorie: 'Voyage & architecture', w: 1500, h: 2000, lieu: "", annee: "", cadre: "50% 50%" },
+  { src: "photos/maternite-robe-rouge.jpg", titre: 'Robe rouge', titre_en: 'Red Dress', titre_de: 'Rotes Kleid', titre_it: 'Vestito rosso', categorie: 'Maternité & nouveau-né', w: 1506, h: 2000, lieu: "", annee: "", cadre: "65% 38%" },
+  { src: "photos/planche-gourmande.jpg", titre: 'Planche gourmande', titre_en: 'Charcuterie Board', titre_de: 'Vesperteller', titre_it: 'Tagliere', categorie: 'Gastronomie & vin', w: 1500, h: 2000, lieu: "", annee: "", cadre: "50% 55%" },
+  { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Enfance & famille', w: 1333, h: 2000, lieu: "", annee: "", cadre: "25% 12%" },
+  { src: "photos/street-ruelle-sud.jpg", titre: 'Ruelle du Sud', titre_en: 'Southern Alley', titre_de: 'Südliche Gasse', titre_it: 'Vicolo del Sud', categorie: 'Voyage & architecture', w: 1500, h: 1905, lieu: "", annee: "", cadre: "45% 48%" },
+  { src: "photos/evenement-jour-de-fete.jpg", titre: 'Jour de fête', titre_en: 'A Day to Celebrate', titre_de: 'Festtag', titre_it: 'Giorno di festa', categorie: 'Événements', w: 1333, h: 2000, lieu: "", annee: "", cadre: "62% 18%" },
+  { src: "photos/tonneau-collines.jpg", titre: 'Tonneau et collines', titre_en: 'Barrel and Hills', titre_de: 'Fass und Hügel', titre_it: 'Botte e colline', categorie: 'Gastronomie & vin', w: 1453, h: 2000, lieu: "", annee: "", cadre: "70% 72%" },
+  { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Maternité & nouveau-né', w: 1333, h: 2000, lieu: "", annee: "", cadre: "50% 43%" },
+  { src: "photos/poney-au-pre.jpg", titre: 'Au pré', titre_en: 'In the Meadow', titre_de: 'Auf der Weide', titre_it: 'Al prato', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "", cadre: "50% 66%" },
+  { src: "photos/bebe-chaumes.jpg", titre: 'Dans les chaumes', titre_en: 'In the Stubble', titre_de: 'Im Stoppelfeld', titre_it: 'Tra le stoppie', categorie: 'Enfance & famille', w: 1500, h: 2000, lieu: "", annee: "", cadre: "47% 63%" },
+  { src: "photos/cave-rayonnages.jpg", titre: 'Rayonnages', titre_en: 'Wine Shelves', titre_de: 'Weinregale', titre_it: 'Scaffali', categorie: 'Gastronomie & vin', w: 2000, h: 1974, lieu: "", annee: "", cadre: "50% 40%" },
 ];
 
 // Vos séances et tirages (section « Séances »).

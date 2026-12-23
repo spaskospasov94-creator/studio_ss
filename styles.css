@@ -193,11 +193,10 @@ code { font-size: .92em; }
 }
 .slide-cap { margin-right: auto; padding: 8px 0; border: 0; background: none; color: var(--soft); font: 14px var(--text); text-align: left; cursor: zoom-in; }
 .slide-cap strong { color: var(--ink); font-weight: 500; }
-.ticks { display: flex; gap: 6px; }
-.ticks i { position: relative; width: 28px; height: 2px; background: rgba(242, 238, 232, .28); overflow: hidden; }
+.ticks { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ticks i { position: relative; width: 48px; height: 2px; background: rgba(242, 238, 232, .28); overflow: hidden; }
 .ticks i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; }
-.ticks i.done::after { transform: scaleX(1); }
-.ticks i.on::after { animation: tick 6s linear both; }
+.ticks i.on::after { animation: tick 5s linear both; }
 .hero.paused .ticks i.on::after { animation-play-state: paused; }
 @keyframes tick { to { transform: scaleX(1); } }
 .play { width: 40px; height: 40px; }
@@ -451,6 +450,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .85); }
   .hero-text { bottom: 84px; gap: 14px; }
   .actions .btn { flex: 1 1 auto; }
   .slide-cap { font-size: 13px; }
+  .ticks i { display: none; }
   .grid { --row: 128px; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: minmax(0, 1fr); }
