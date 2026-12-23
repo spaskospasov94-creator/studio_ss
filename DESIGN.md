@@ -23,7 +23,7 @@ One family, Archivo (variable weight 100–900, width 62–125 %), self-hosted i
 
 ## Layout
 - Gutter `--pad: max(5vw, 18px)`; sections 72–144px vertical padding; square corners everywhere.
-- Opening: name, line and booking button, then one tall panel per category (stacked on phones); title and keywords bottom-left on a dark gradient. Panels stay dark in the light theme.
+- Opening: name, line and booking button, then category panels: a large one on the left, two stacked on the right (single column on phones, first one taller); title and keywords bottom-left on a dark gradient. Panels stay dark in the light theme.
 - Gallery: justified rows (flex, each tile `--r` = width/height), row height clamp(200px, 22vw, 320px), 128px on phones.
 - Séances: rows, not cards (name · text · price · arrow), whole row links to the form and preselects the subject.
 - About and Contact: 5/6 split, single column under 900px.

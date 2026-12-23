@@ -173,7 +173,8 @@ code { font-size: .92em; }
 .actions { display: flex; align-items: center; gap: 12px; }
 .sub, .actions { animation: rise .7s var(--ease-expo) .25s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.panels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(8px, 1vw, 14px); min-height: 420px; }
+.panels { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: clamp(8px, 1vw, 14px); min-height: 480px; }
+.panel:first-child:not(:last-child) { grid-row: span 2; }
 .panel { position: relative; display: block; overflow: hidden; background: var(--panel); text-decoration: none; isolation: isolate; animation: unveil 1s var(--ease-expo) both; }
 .panel:nth-child(2) { animation-delay: .08s; }
 .panel:nth-child(3) { animation-delay: .16s; }
@@ -181,9 +182,10 @@ code { font-size: .92em; }
 @keyframes unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease, transform 1.2s var(--ease-out); }
 .panel img.on { opacity: 1; }
-.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 12, 11, .88), rgba(13, 12, 11, .5) 26%, transparent 56%); }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 12, 11, .88), rgba(13, 12, 11, .55) 32%, transparent 66%); }
 .panel-text { position: absolute; z-index: 1; left: clamp(18px, 2vw, 30px); right: clamp(18px, 2vw, 30px); bottom: clamp(18px, 2vw, 28px); display: grid; gap: 8px; }
-.panel-text strong { font: 700 clamp(21px, 2.1vw, 32px)/1.05 var(--wide); font-stretch: 125%; text-transform: uppercase; overflow-wrap: anywhere; }
+.panel-text strong { font: 700 clamp(20px, 1.9vw, 30px)/1.08 var(--wide); font-stretch: 125%; text-transform: uppercase; text-wrap: balance; overflow-wrap: break-word; }
+.panel:first-child strong { font-size: clamp(22px, 3vw, 46px); }
 .panel-text small { color: var(--soft); font-size: 15px; line-height: 1.45; }
 .panel:focus-visible { outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) { .panel:hover img { transform: scale(1.03); } }
@@ -443,7 +445,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .85); }
   .hero { min-height: 0; }
   .hero-head > div { flex: 1 1 100%; }
   .actions .btn { flex: 1 1 auto; }
-  .panels { grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: clamp(220px, 40svh, 340px); min-height: 0; }
+  .panels { grid-template-columns: minmax(0, 1fr); grid-auto-rows: clamp(200px, 32svh, 280px); min-height: 0; }
   .grid { --row: 128px; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: minmax(0, 1fr); }

@@ -28,7 +28,7 @@ One person's eye across family and children, maternity and newborns, events, and
 - Gallery with categories, full-screen viewer with keyboard and swipe, download button per photo.
 - Visitors may not upload anything; only the owner adds photos.
 - Contact is by e-mail: a contact form must open the visitor's own e-mail app pre-filled (mailto), so nothing is stored or sent by the site.
-- Services: offered shoot types (portraits, events, miscellaneous, prints). **No weddings: the owner does not shoot them, never mention or offer them.** **Prices: not given yet, show "on request"** until the owner provides real prices.
+- Services: offered shoot types (portraits and families, events and birthdays, series and personal projects, prints). **No weddings: the owner does not shoot them, never mention or offer them.** **Prices: not given yet, show "on request"** until the owner provides real prices.
 - Instagram: **username not given yet**; the link stays hidden until set in `photos.js`.
 - About: **portrait photo and personal text not provided yet**; use a clearly temporary placeholder.
 - Privacy and legal page (Swiss nLPD and GDPR) must stay accurate to what the site does.
