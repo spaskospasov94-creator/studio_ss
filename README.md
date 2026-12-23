@@ -9,6 +9,7 @@ Un site de photographie simple, sans installation : quatre fichiers et un dossie
 | `app.js` | Le fonctionnement (galerie, filtres, plein écran, éditeur) |
 | `photos.js` | **Votre contenu** : nom, textes, contact et liste des photos |
 | `photos/` | **Vos images** (.jpg ou .webp) |
+| `vignettes/` | Versions légères des photos (500, 800 et 1200 px), utilisées quand la photo a `leger: true` |
 | `confidentialite.html`, `legal.js` | Page Confidentialité et mentions légales |
 | `fonts/` | Polices hébergées sur le site |
 
@@ -59,7 +60,7 @@ la version de référence et l'historique de toutes les modifications.
 
 **Fichiers à envoyer** dans le dossier du site chez Infomaniak (gestionnaire de fichiers ou FTP) :
 `index.html`, `styles.css`, `app.js`, `photos.js`, `confidentialite.html`, `legal.js`,
-`.htaccess`, et les dossiers `fonts/` et `photos/`.
+`.htaccess`, et les dossiers `fonts/`, `photos/` et `vignettes/`.
 Ne pas envoyer : `README.md`, `SECURITY.md`, `.github/`, `.git/`.
 
 Pour préparer un ZIP prêt à envoyer :

@@ -129,7 +129,19 @@
   const title = (p) => tr(p, "titre");
   const meta = (p) => [p.categorie && catLabel(p.categorie), tr(p, "lieu"), p.annee].filter(Boolean).map(esc).join(" · ");
   const capHTML = (p) => `<strong>${esc(title(p))}</strong><small>${meta(p)}</small>`;
-  const imgAttrs = (p) => `src="${esc(p.url)}" alt="${esc(title(p))}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async"`;
+  const alt = (p) => tr(p, "desc") || title(p);
+  // Versions légères (dossier vignettes/) : le navigateur prend la plus petite qui suffit à la largeur affichée
+  const setSrc = (im, p, sizes) => {
+    if (p.leger && p.w && p.url === p.src) {
+      const base = "vignettes/" + p.src.split("/").pop().replace(/\.\w+$/, "");
+      im.sizes = sizes;
+      im.srcset = [500, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).concat(p.w > 1200 ? `${p.url} ${p.w}w` : []).join(", ");
+    } else im.removeAttribute("srcset");
+    im.src = p.url;
+  };
+  // Version légère absente : on revient à la photo d'origine
+  document.addEventListener("error", (e) => { if (e.target.srcset) e.target.removeAttribute("srcset"); }, true);
+  const imgAttrs = (p) => `alt="${esc(alt(p))}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async"`;
   // Ordre des filtres ; une catégorie absente de cette liste s'ajoute à la fin
   const CAT_ORDER = ["Portraits & familles", "Événements & anniversaires", "Séries & projets perso"];
   const catRank = (k) => (CAT_ORDER.indexOf(k) + 1) || CAT_ORDER.length + 1;
@@ -150,7 +162,7 @@
     renderPanels();
 
     const portrait = SITE.portrait ? { url: previews[SITE.portrait] || SITE.portrait, titre: SITE.responsable } : items.find((p) => p.src === SITE.photoApropos) || items[Math.min(2, items.length - 1)];
-    if (portrait) { $("about-img").src = portrait.url; $("about-img").alt = SITE.portrait ? (SITE.responsable || name) : title(portrait); }
+    if (portrait) { setSrc($("about-img"), portrait, "(max-width: 900px) 92vw, 40vw"); $("about-img").alt = SITE.portrait ? (SITE.responsable || name) : alt(portrait); }
     $("about-text").textContent = tr(SITE, "apropos") || t("about.default");
 
     const facts = [];
@@ -200,6 +212,7 @@
       g.imgs = [...$("panels").children[i].querySelectorAll("img")];
       // « cadre » (photos.js) : partie de la photo à garder visible quand le panneau la recadre
       g.imgs.forEach((im, k) => { im.style.objectPosition = g.photos[k].cadre || ""; });
+      if (i === 0) g.imgs[0].fetchPriority = "high";
       load(g, 0).classList.add("on");
     });
     turn = 0;
@@ -209,7 +222,10 @@
   // Chaque photo n'est téléchargée que juste avant son tour
   function load(g, k) {
     const im = g.imgs[k];
-    if (!im.hasAttribute("src")) im.src = g.photos[k].url;
+    if (!im.hasAttribute("src")) {
+      const p = g.photos[k], box = im.parentElement;
+      setSrc(im, p, Math.ceil(Math.max(box.clientWidth, p.w ? box.clientHeight * p.w / p.h : 0)) + "px");
+    }
     return im;
   }
   function nextTurn() {
@@ -280,9 +296,14 @@
       if (!p) continue;
       // rangées justifiées : chaque photo garde ses proportions (CSSOM, autorisé par la politique de sécurité)
       if (p.w && p.h) tile.style.setProperty("--r", (p.w / p.h).toFixed(4));
-      const im = tile.querySelector("img");
-      if (im.complete && im.naturalWidth) tile.classList.add("in");
     }
+    // largeurs lues d'un coup, une fois les rangées en place, puis chargement
+    const tiles = [...$("grid").querySelectorAll(".tile")], widths = tiles.map((x) => Math.ceil(x.clientWidth));
+    tiles.forEach((tile, i) => {
+      const im = tile.querySelector("img");
+      setSrc(im, shown[i], `auto, ${widths[i]}px`);
+      if (im.complete && im.naturalWidth) tile.classList.add("in");
+    });
   }
 
   // ── Plein écran ──
@@ -294,8 +315,11 @@
     const im = $("lb-img");
     // dimensions connues avant le chargement : l'image ne saute pas en arrivant
     if (p.w && p.h) { im.width = p.w; im.height = p.h; } else { im.removeAttribute("width"); im.removeAttribute("height"); }
+    // la vignette déjà chargée s'affiche en attendant la grande photo
+    const small = $("grid").querySelector(`.tile[data-i="${current}"] img`);
+    im.style.background = small && small.currentSrc ? `center / 100% 100% no-repeat url("${small.currentSrc}")` : "";
     im.src = p.url;
-    im.alt = title(p);
+    im.alt = alt(p);
     const m = meta(p);
     const dl = $("lb-dl");
     const ext = p.sample ? "svg" : ((p.url.split("?")[0].match(/\.(\w+)$/) || [, "jpg"])[1]);
