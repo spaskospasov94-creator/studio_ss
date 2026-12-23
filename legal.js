@@ -1,10 +1,5 @@
 // Remplit la page Confidentialité avec les informations de photos.js.
 {
-  try {
-    const saved = JSON.parse(localStorage.getItem("ssphoto-modifications-v1"));
-    if (saved && saved.site) Object.assign(SITE, saved.site);
-  } catch { /* stockage indisponible : on garde photos.js */ }
-
   const name = SITE.nom || "ShotbyS";
   const todo = (el, text) => { el.textContent = text; el.classList.add("todo"); };
 

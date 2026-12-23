@@ -95,11 +95,12 @@
   }
 
   // ── Données ──
-  // Modifications faites avec « Modifier le site », gardées dans ce navigateur
+  // Modifications faites avec « Modifier le site », gardées dans ce navigateur.
+  // Reprises seulement à l'adresse #edition : ailleurs, on voit le site public tel qu'il est en ligne.
   const KEY = "ssphoto-modifications-v1";
   const ORIGINAL = JSON.stringify({ site: SITE, photos: PHOTOS });
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY));
+    const saved = location.hash === "#edition" ? JSON.parse(localStorage.getItem(KEY)) : null;
     if (saved && saved.site && Array.isArray(saved.photos)) {
       Object.assign(SITE, saved.site);
       PHOTOS.splice(0, PHOTOS.length, ...saved.photos);
@@ -433,7 +434,11 @@ const SERVICES = ${JSON.stringify(SVC, null, 2)};
     if (!ed.open) ed.showModal();
   }
 
-  $("ed-open").addEventListener("click", openEditor);
+  // Ouvrir l'éditeur recharge la page à l'adresse #edition, pour reprendre le brouillon
+  $("ed-open").addEventListener("click", () => {
+    if (location.hash === "#edition") openEditor(); else location.hash = "#edition";
+  });
+  addEventListener("hashchange", () => { if (location.hash === "#edition") location.reload(); });
   $("ed-close").addEventListener("click", () => ed.close());
   ed.addEventListener("click", (e) => { if (e.target === ed) ed.close(); });
   if (location.hash === "#edition") openEditor();

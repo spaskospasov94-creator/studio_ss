@@ -23,7 +23,7 @@ Un site de photographie simple, sans installation : quatre fichiers et un dossie
 3. Cliquez sur **« Copier le code de photos.js »** (ou « Télécharger photos.js »)
    et remplacez le contenu du fichier `photos.js` du site.
 
-Vos changements restent visibles dans votre navigateur même sans cette dernière étape,
+Vos changements restent en brouillon dans votre navigateur, visibles seulement à l'adresse `#edition`,
 mais seule l'étape 3 les rend visibles pour vos visiteurs.
 
 ### Méthode 2 : modifier `photos.js` directement

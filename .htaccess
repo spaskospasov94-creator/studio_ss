@@ -31,6 +31,14 @@ ErrorDocument 404 /404.html
   Header always unset X-Powered-By
 </IfModule>
 
+# Pages, styles et code : le navigateur vérifie à chaque visite s'il existe une nouvelle version
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header always unset Cache-Control
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 # Fichiers qui ne doivent jamais être servis
 <FilesMatch "(^\.|\.(md|yml|zip)$)">
   Require all denied
@@ -47,9 +55,6 @@ ErrorDocument 404 /404.html
   ExpiresByType application/xml "access plus 1 day"
   ExpiresByType text/xml "access plus 1 day"
   ExpiresByType text/plain "access plus 1 day"
-  ExpiresByType text/css "access plus 1 hour"
-  ExpiresByType application/javascript "access plus 1 hour"
-  ExpiresByType text/javascript "access plus 1 hour"
 </IfModule>
 
 # Polices au bon format
