@@ -21,8 +21,15 @@ s, b = call("GET", "/api/config")
 cfg = json.loads(b).get("result", {})
 print("config", s, json.dumps({k: cfg.get(k) for k in ("connections", "auth", "upload_pool_size", "version")})[:1500])
 host, user, pw = os.environ["FTP_SERVER"].strip(), os.environ["FTP_USERNAME"].strip(), os.environ["FTP_PASSWORD"].strip()
-import hashlib
-emp = lambda x: hashlib.sha256(x.encode()).hexdigest()[:6]
-print("hote identique", emp(host) == "1b4e92", "| hote sans casse", emp(host.lower()) == "1b4e92",
-      "| utilisateur identique", emp(user) == "5167d8", "| sans casse", emp(user.lower()) == "5167d8",
-      "| mot de passe avec espaces autour", os.environ["FTP_PASSWORD"] != pw, "| mot de passe = utilisateur", pw == user)
+for nom, extra in (("simple", {}), ("chemin /", {"path": "/"}), ("port 21", {"path": "/", "port": "21"})):
+    jar.clear()
+    c = {"type": "ftp", "hostname": host, "username": user, "password": pw, **extra}
+    s, b = call("POST", "/api/session", json.dumps(c).encode())
+    r = json.loads(b)
+    print("connexion", nom, s, r.get("status"), r.get("message") or "")
+    if s == 200:
+        s, b = call("GET", "/api/files/ls", path="/")
+        r = json.loads(b)
+        print("liste", s, r.get("status"), len(r.get("results") or []), "elements")
+        call("DELETE", "/api/session")
+        break
