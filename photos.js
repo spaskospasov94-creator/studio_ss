@@ -28,6 +28,8 @@ const SITE = {
   instagram: "shotbys7", // juste le pseudo, sans @ (le lien Instagram s'affiche dès qu'il est rempli)
   // Votre portrait pour « À propos » (ex. "photos/portrait.jpg"). Vide : une de vos photos s'affiche.
   portrait: "",
+  // Photo de la galerie affichée dans « À propos » tant que le portrait est vide
+  photoApropos: "photos/poneys-enfants.jpg",
   // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
   responsable: "Spasko Spasov", // votre nom complet
   adresse: "Ch. du Closel 2c, 1055 Froideville, Suisse",     // adresse postale (rue, NPA, ville, pays)
@@ -44,7 +46,7 @@ const SITE = {
 // 2. Ajoutez une ligne par photo ci-dessous.
 //    src      : chemin du fichier (ex. "photos/montagne.jpg")
 //    titre    : le nom de la photo
-//    categorie: Enfance & famille, Maternité & nouveau-né, Événements, Voyage & architecture (crée les filtres automatiquement)
+//    categorie: Portraits, Événements, Divers (crée les filtres automatiquement)
 //    lieu, annee : facultatifs
 //    cadre : facultatif, partie à garder visible en ouverture ("horizontal% vertical%", ex. "50% 30%" = vers le haut)
 //    titre_en, titre_de, titre_it : le titre en anglais, allemand, italien (facultatifs)
@@ -52,42 +54,36 @@ const SITE = {
 //
 // Tant que « src » est vide, le site affiche une image d'exemple dessinée.
 const PHOTOS = [
-  { src: "photos/portrait-bebe-bord-eau.jpg", titre: "Au bord de l'eau", titre_en: 'By the Water', titre_de: 'Am Wasser', titre_it: "In riva all'acqua", categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "65% 52%" },
-  { src: "photos/street-ruelle-sud.jpg", titre: 'Ruelle du Sud', titre_en: 'Southern Alley', titre_de: 'Südliche Gasse', titre_it: 'Vicolo del Sud', categorie: 'Voyage & architecture', w: 1417, h: 1800, lieu: "", annee: "", cadre: "45% 48%" },
-  { src: "photos/fillette-panda.jpg", titre: "Le grand panda", titre_en: "The Big Panda", titre_de: "Der grosse Panda", titre_it: "Il grande panda", categorie: 'Enfance & famille', w: 1800, h: 1200, lieu: "", annee: "", cadre: "8% 25%" },
-  { src: "photos/maternite-robe-rouge.jpg", titre: 'Robe rouge', titre_en: 'Red Dress', titre_de: 'Rotes Kleid', titre_it: 'Vestito rosso', categorie: 'Maternité & nouveau-né', w: 1355, h: 1800, lieu: "", annee: "", cadre: "65% 38%" },
-  { src: "photos/bebe-eclat-de-rire.jpg", titre: 'Éclat de rire', titre_en: 'Burst of Joy', titre_de: 'Freudenlachen', titre_it: 'Scoppio di gioia', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "35% 60%" },
-  { src: "photos/village-cotier.jpg", titre: 'Village côtier', titre_en: 'Coastal Village', titre_de: 'Küstendorf', titre_it: 'Villaggio sulla costa', categorie: 'Voyage & architecture', w: 1355, h: 1800, lieu: "", annee: "", cadre: "90% 90%" },
-  { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "25% 12%" },
-  { src: "photos/poneys-enfants.jpg", titre: 'La balade', titre_en: 'The Pony Ride', titre_de: 'Der Ausritt', titre_it: 'La passeggiata', categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "50% 36%" },
-  { src: "photos/hotel-chateau.jpg", titre: "L'hôtel aux tourelles", titre_en: "The Turreted Hotel", titre_de: "Das Hotel mit den Türmchen", titre_it: "L'hotel delle torrette", categorie: 'Voyage & architecture', w: 1440, h: 1800, lieu: "", annee: "", cadre: "50% 56%" },
-  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "35% 86%" },
-  { src: "photos/enfants-complices.jpg", titre: 'Complices', titre_en: 'Partners in Play', titre_de: 'Verbündete', titre_it: 'Complici', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "40% 55%" },
-  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Maternité & nouveau-né', w: 1800, h: 1200, lieu: "", annee: "", cadre: "88% 50%" },
-  { src: "photos/domaine-pierre.jpg", titre: 'Le domaine', titre_en: 'The Estate', titre_de: 'Das Weingut', titre_it: 'La tenuta', categorie: 'Voyage & architecture', w: 1800, h: 1294, lieu: "", annee: "", cadre: "90% 40%" },
-  { src: "photos/bebe-quatre-mois.jpg", titre: "Quatre mois", titre_en: "Four Months", titre_de: "Vier Monate", titre_it: "Quattro mesi", categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "60% 45%" },
-  { src: "photos/cave-arcades.jpg", titre: 'Sous les arcades', titre_en: 'Under the Arches', titre_de: 'Unter den Arkaden', titre_it: 'Sotto le arcate', categorie: 'Voyage & architecture', w: 1350, h: 1800, lieu: "", annee: "", cadre: "50% 50%" },
+  { src: "photos/portrait-bebe-bord-eau.jpg", titre: "Au bord de l'eau", titre_en: 'By the Water', titre_de: 'Am Wasser', titre_it: "In riva all'acqua", categorie: 'Portraits', w: 1200, h: 1800, lieu: "", annee: "", cadre: "65% 52%" },
+  { src: "photos/street-ruelle-sud.jpg", titre: 'Ruelle du Sud', titre_en: 'Southern Alley', titre_de: 'Südliche Gasse', titre_it: 'Vicolo del Sud', categorie: 'Divers', w: 1417, h: 1800, lieu: "", annee: "", cadre: "45% 48%" },
+  { src: "photos/fillette-panda.jpg", titre: "Le grand panda", titre_en: "The Big Panda", titre_de: "Der grosse Panda", titre_it: "Il grande panda", categorie: 'Portraits', w: 1800, h: 1200, lieu: "", annee: "", cadre: "8% 25%" },
+  { src: "photos/maternite-robe-rouge.jpg", titre: 'Robe rouge', titre_en: 'Red Dress', titre_de: 'Rotes Kleid', titre_it: 'Vestito rosso', categorie: 'Portraits', w: 1355, h: 1800, lieu: "", annee: "", cadre: "65% 38%" },
+  { src: "photos/bebe-eclat-de-rire.jpg", titre: 'Éclat de rire', titre_en: 'Burst of Joy', titre_de: 'Freudenlachen', titre_it: 'Scoppio di gioia', categorie: 'Portraits', w: 1350, h: 1800, lieu: "", annee: "", cadre: "35% 60%" },
+  { src: "photos/village-cotier.jpg", titre: 'Village côtier', titre_en: 'Coastal Village', titre_de: 'Küstendorf', titre_it: 'Villaggio sulla costa', categorie: 'Divers', w: 1355, h: 1800, lieu: "", annee: "", cadre: "90% 90%" },
+  { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Portraits', w: 1200, h: 1800, lieu: "", annee: "", cadre: "25% 12%" },
+  { src: "photos/poneys-enfants.jpg", titre: 'La balade', titre_en: 'The Pony Ride', titre_de: 'Der Ausritt', titre_it: 'La passeggiata', categorie: 'Portraits', w: 1200, h: 1800, lieu: "", annee: "", cadre: "50% 36%" },
+  { src: "photos/hotel-chateau.jpg", titre: "L'hôtel aux tourelles", titre_en: "The Turreted Hotel", titre_de: "Das Hotel mit den Türmchen", titre_it: "L'hotel delle torrette", categorie: 'Divers', w: 1440, h: 1800, lieu: "", annee: "", cadre: "50% 56%" },
+  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Portraits', w: 1200, h: 1800, lieu: "", annee: "", cadre: "35% 86%" },
+  { src: "photos/enfants-complices.jpg", titre: 'Complices', titre_en: 'Partners in Play', titre_de: 'Verbündete', titre_it: 'Complici', categorie: 'Portraits', w: 1350, h: 1800, lieu: "", annee: "", cadre: "40% 55%" },
+  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Portraits', w: 1800, h: 1200, lieu: "", annee: "", cadre: "88% 50%" },
+  { src: "photos/domaine-pierre.jpg", titre: 'Le domaine', titre_en: 'The Estate', titre_de: 'Das Weingut', titre_it: 'La tenuta', categorie: 'Divers', w: 1800, h: 1294, lieu: "", annee: "", cadre: "90% 40%" },
+  { src: "photos/bebe-quatre-mois.jpg", titre: "Quatre mois", titre_en: "Four Months", titre_de: "Vier Monate", titre_it: "Quattro mesi", categorie: 'Divers', w: 1200, h: 1800, lieu: "", annee: "", cadre: "60% 45%" },
+  { src: "photos/cave-arcades.jpg", titre: 'Sous les arcades', titre_en: 'Under the Arches', titre_de: 'Unter den Arkaden', titre_it: 'Sotto le arcate', categorie: 'Divers', w: 1350, h: 1800, lieu: "", annee: "", cadre: "50% 50%" },
   { src: "photos/evenement-salle-bleue.jpg", titre: 'La salle en bleu', titre_en: 'The Blue Room', titre_de: 'Der blaue Saal', titre_it: 'La sala in blu', categorie: 'Événements', w: 1800, h: 1200, lieu: "", annee: "", cadre: "60% 50%" },
-  { src: "photos/fillette-vespa.jpg", titre: 'En Vespa', titre_en: 'On the Vespa', titre_de: 'Auf der Vespa', titre_it: 'In Vespa', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "30% 52%" },
+  { src: "photos/fillette-vespa.jpg", titre: 'En Vespa', titre_en: 'On the Vespa', titre_de: 'Auf der Vespa', titre_it: 'In Vespa', categorie: 'Portraits', w: 1350, h: 1800, lieu: "", annee: "", cadre: "30% 52%" },
   { src: "photos/evenement-jour-de-fete.jpg", titre: 'Jour de fête', titre_en: 'A Day to Celebrate', titre_de: 'Festtag', titre_it: 'Giorno di festa', categorie: 'Événements', w: 1200, h: 1800, lieu: "", annee: "", cadre: "62% 18%" },
-  { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Maternité & nouveau-né', w: 1200, h: 1800, lieu: "", annee: "", cadre: "50% 43%" },
+  { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Portraits', w: 1200, h: 1800, lieu: "", annee: "", cadre: "50% 43%" },
 ];
 
 // Vos séances et tirages (section « Séances »).
 // prix : laissez "" pour afficher « Prix sur demande », ou écrivez-le (ex. "dès CHF 250").
 // Traductions : nom_en, texte_de, prix_it… comme pour les photos.
 const SERVICES = [
-  { nom: "Enfance & famille", nom_en: "Children & family", nom_de: "Kinder & Familie", nom_it: "Infanzia & famiglia",
-    texte: "Enfants, couples et familles, en studio comme en extérieur, à la lumière naturelle : des portraits vrais et souriants.",
-    texte_en: "Children, couples and families, in the studio or outdoors, in natural light: genuine, happy portraits.",
-    texte_de: "Kinder, Paare und Familien, im Studio oder draussen, bei natürlichem Licht: echte, fröhliche Porträts.",
-    texte_it: "Bambini, coppie e famiglie, in studio o all'aperto, con luce naturale: ritratti veri e sorridenti.",
-    prix: "" },
-  { nom: "Maternité & nouveau-né", nom_en: "Maternity & newborn", nom_de: "Schwangerschaft & Neugeborene", nom_it: "Maternità & neonati",
-    texte: "L'attente, puis les premiers jours : des images douces, au rythme de la maman et du bébé.",
-    texte_en: "The wait, then the first days: gentle images, at the pace of mother and baby.",
-    texte_de: "Die Zeit der Erwartung, dann die ersten Tage: sanfte Bilder, im Rhythmus von Mutter und Kind.",
-    texte_it: "L'attesa, poi i primi giorni: immagini delicate, al ritmo della mamma e del bambino.",
+  { nom: "Portraits", nom_en: "Portraits", nom_de: "Porträts", nom_it: "Ritratti",
+    texte: "Enfants, familles, maternité et nouveau-nés, en studio ou en extérieur : un shooting en douceur, à la lumière naturelle.",
+    texte_en: "Children, families, maternity and newborns, in the studio or outdoors: a relaxed photo shoot in natural light.",
+    texte_de: "Kinder, Familien, Schwangerschaft und Neugeborene, im Studio oder draussen: ein entspanntes Shooting bei natürlichem Licht.",
+    texte_it: "Bambini, famiglie, maternità e neonati, in studio o all'aperto: uno shooting sereno, con luce naturale.",
     prix: "" },
   { nom: "Événements", nom_en: "Events", nom_de: "Anlässe", nom_it: "Eventi",
     texte: "Anniversaires, fêtes, rencontres et petits événements : la journée racontée en images.",
@@ -95,11 +91,11 @@ const SERVICES = [
     texte_de: "Geburtstage, Feste, Treffen und kleine Anlässe: der Tag in Bildern erzählt.",
     texte_it: "Compleanni, feste, incontri e piccoli eventi: la giornata raccontata per immagini.",
     prix: "" },
-  { nom: "Voyage & architecture", nom_en: "Travel & architecture", nom_de: "Reisen & Architektur", nom_it: "Viaggi & architettura",
-    texte: "Bâtiments, domaines, ruelles et paysages : l'esprit d'un lieu, à la bonne lumière.",
-    texte_en: "Buildings, estates, alleys and landscapes: the spirit of a place, in the right light.",
-    texte_de: "Gebäude, Landgüter, Gassen und Landschaften: der Charakter eines Ortes, im richtigen Licht.",
-    texte_it: "Edifici, tenute, vicoli e paesaggi: lo spirito di un luogo, nella luce giusta.",
+  { nom: "Divers", nom_en: "Miscellaneous", nom_de: "Verschiedenes", nom_it: "Varie",
+    texte: "Lieux, architecture, voyages, images créatives : un mélange de styles. Une idée particulière ? Parlons-en.",
+    texte_en: "Places, architecture, travel, creative images: a mix of styles. Have something special in mind? Let's talk.",
+    texte_de: "Orte, Architektur, Reisen, kreative Bilder: eine Mischung verschiedener Stile. Eine besondere Idee? Sprechen wir darüber.",
+    texte_it: "Luoghi, architettura, viaggi, immagini creative: un insieme di stili. Un'idea particolare? Parliamone.",
     prix: "" },
   { nom: "Tirages", nom_en: "Prints", nom_de: "Abzüge", nom_it: "Stampe",
     texte: "Une photo de la galerie vous plaît ? Je la fais tirer pour vous, au format de votre choix.",

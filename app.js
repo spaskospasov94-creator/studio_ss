@@ -131,7 +131,7 @@
   const capHTML = (p) => `<strong>${esc(title(p))}</strong><small>${meta(p)}</small>`;
   const imgAttrs = (p) => `src="${esc(p.url)}" alt="${esc(title(p))}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async"`;
   // Ordre des filtres ; une catégorie absente de cette liste s'ajoute à la fin
-  const CAT_ORDER = ["Enfance & famille", "Maternité & nouveau-né", "Événements", "Voyage & architecture"];
+  const CAT_ORDER = ["Portraits", "Événements", "Divers"];
   const catRank = (k) => (CAT_ORDER.indexOf(k) + 1) || CAT_ORDER.length + 1;
   const cats = () => ["Toutes", ...[...new Set(items.map((p) => p.categorie).filter(Boolean))].sort((a, b) => catRank(a) - catRank(b))];
 
@@ -149,7 +149,7 @@
 
     renderSlides();
 
-    const portrait = SITE.portrait ? { url: previews[SITE.portrait] || SITE.portrait, titre: SITE.responsable } : items[Math.min(2, items.length - 1)];
+    const portrait = SITE.portrait ? { url: previews[SITE.portrait] || SITE.portrait, titre: SITE.responsable } : items.find((p) => p.src === SITE.photoApropos) || items[Math.min(2, items.length - 1)];
     if (portrait) { $("about-img").src = portrait.url; $("about-img").alt = SITE.portrait ? (SITE.responsable || name) : title(portrait); }
     $("about-text").textContent = tr(SITE, "apropos") || t("about.default");
 
