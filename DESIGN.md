@@ -23,17 +23,17 @@ One family, Archivo (variable weight 100–900, width 62–125 %), self-hosted i
 
 ## Layout
 - Gutter `--pad: max(5vw, 18px)`; sections 72–144px vertical padding; square corners everywhere.
-- Hero: 100svh photo, text bottom-left, caption, progress ticks and pause bottom-right.
+- Opening: name, line and booking button, then one tall panel per category (stacked on phones); title and keywords bottom-left on a dark gradient. Panels stay dark in the light theme.
 - Gallery: justified rows (flex, each tile `--r` = width/height), row height clamp(200px, 22vw, 320px), 128px on phones.
 - Séances: rows, not cards (name · text · price · arrow), whole row links to the form and preselects the subject.
 - About and Contact: 5/6 split, single column under 900px.
 
 ## Motion
-- Opening (the one authored moment): photo unveils top-down (clip-path, 1.1s expo), name rises out of a mask (0.9s), sub and buttons follow.
-- Slideshow: first 4 photos, 6s each, 1.4s crossfade, slow 1.08 → 1 drift; pauses off screen, in background tabs and with the pause button.
+- Opening (the one authored moment): name rises out of a mask, panels unveil top-down one after the other (80ms apart).
+- Panels: photos of each category crossfade (1.2s), one panel at a time every 2.4s; stops off screen, in background tabs and with the pause button.
 - Gallery → full screen: the tile morphs into the viewer and back (View Transitions, 0.42s); filters crossfade the same way.
 - Images fade in as they load. Menu (phones) wipes down with a 40ms link stagger.
-- `prefers-reduced-motion`: everything off, slideshow stopped on the first photo.
+- `prefers-reduced-motion`: everything off, panels stay on their first photo.
 
 ## Components
 `.btn` (accent fill) and `.btn.ghost` (outline on photo); `.ico` 48px round tool buttons; `.lang` menu; `.field` inputs 52px, accent border on focus, `aria-invalid` errors under the field.

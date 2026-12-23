@@ -147,7 +147,7 @@
     $("sig").innerHTML = `<span class="line"><span>${esc(SITE.responsable || sig || t("sig.default"))}</span></span>`;
     $("sub").textContent = tr(SITE, "bienvenue") || t("hero.sub", tr(SITE, "ville"));
 
-    renderSlides();
+    renderPanels();
 
     const portrait = SITE.portrait ? { url: previews[SITE.portrait] || SITE.portrait, titre: SITE.responsable } : items.find((p) => p.src === SITE.photoApropos) || items[Math.min(2, items.length - 1)];
     if (portrait) { $("about-img").src = portrait.url; $("about-img").alt = SITE.portrait ? (SITE.responsable || name) : title(portrait); }
@@ -184,65 +184,67 @@
     return `<a class="${cls}" href="https://www.instagram.com/${esc(encodeURIComponent(u))}/" rel="noopener noreferrer" target="_blank">Instagram @${esc(u)}</a>`;
   }
 
-  // ── Diaporama d'ouverture ──
+  // ── Ouverture : un panneau par catégorie, les photos y défilent à tour de rôle ──
   const hero = $("hero");
-  let slide = 0, slideTimer = 0, playing = !still.matches, heroSeen = true;
-  const SLIDE_MS = 5000; // même durée que l'animation « tick » dans styles.css
-  // Toutes les photos défilent ; chacune n'est téléchargée que juste avant son tour
-  function renderSlides() {
-    $("slides").innerHTML = items.map((p) =>
-      `<figure class="slide"><img alt=""${p.w ? ` width="${p.w}" height="${p.h}"` : ""} decoding="async"></figure>`).join("");
-    // « cadre » (photos.js) : partie de la photo à garder visible quand l'écran la recadre
-    $("slides").querySelectorAll("img").forEach((el, i) => { el.style.objectPosition = items[i].cadre || ""; });
-    $("ticks").innerHTML = items.length > 1 ? `<span></span><i></i>` : "";
-    hero.classList.toggle("still", items.length < 2 || still.matches);
-    if (slide >= items.length) slide = 0;
-    goSlide(slide);
-  }
-  function loadSlide(i) {
-    const img = $("slides").children[i].firstElementChild;
-    if (!img.hasAttribute("src")) img.src = items[i].url;
-    return img;
-  }
-  function goSlide(i) {
-    const n = items.length;
-    if (!n) return;
-    slide = (i + n) % n;
-    loadSlide(slide);
-    [...$("slides").children].forEach((el, k) => el.classList.toggle("on", k === slide));
-    const [count, bar] = $("ticks").children;
-    if (count) {
-      count.textContent = `${slide + 1} / ${n}`;
-      bar.classList.remove("on"); void bar.offsetWidth; bar.classList.add("on");
-    }
-    const p = items[slide];
-    $("slide-cap").innerHTML = `<strong>${esc(title(p))}</strong>${meta(p) ? " · " + meta(p) : ""}`;
-    $("slide-cap").setAttribute("aria-label", t("hero.open", title(p)));
+  const TURN_MS = 2400; // un panneau change de photo à chaque tour
+  let panels = [], turn = 0, turnTimer = 0, playing = !still.matches, heroSeen = true;
+  function renderPanels() {
+    panels = cats().slice(1, 5).map((k) => ({ cat: k, photos: items.filter((p) => p.categorie === k), at: 0 }));
+    $("panels").innerHTML = panels.map((g) => {
+      const words = I18N[LANG]["kw." + g.cat];
+      return `<a class="panel" href="#galerie" data-cat="${esc(g.cat)}">` +
+        g.photos.map((p) => `<img alt=""${p.w ? ` width="${p.w}" height="${p.h}"` : ""} decoding="async">`).join("") +
+        `<span class="panel-text"><strong>${esc(catLabel(g.cat))}</strong>${words ? `<small>${esc(words)}</small>` : ""}</span></a>`;
+    }).join("");
+    panels.forEach((g, i) => {
+      g.imgs = [...$("panels").children[i].querySelectorAll("img")];
+      // « cadre » (photos.js) : partie de la photo à garder visible quand le panneau la recadre
+      g.imgs.forEach((im, k) => { im.style.objectPosition = g.photos[k].cadre || ""; });
+      load(g, 0).classList.add("on");
+    });
+    turn = 0;
+    hero.classList.toggle("still", still.matches || !panels.some((g) => g.photos.length > 1));
     schedule();
   }
-  // Passe à la suivante dès qu'elle est chargée (connexion lente : on garde la photo en cours)
-  function nextSlide() {
-    const i = (slide + 1) % items.length, img = loadSlide(i), from = slide;
-    const go = () => { if (slide === from && running()) goSlide(i); };
-    if (img.complete) go();
-    else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", go, { once: true }); }
+  // Chaque photo n'est téléchargée que juste avant son tour
+  function load(g, k) {
+    const im = g.imgs[k];
+    if (!im.hasAttribute("src")) im.src = g.photos[k].url;
+    return im;
   }
-  const running = () => playing && heroSeen && !document.hidden && items.length > 1 && !still.matches;
+  function nextTurn() {
+    const g = panels[turn % panels.length], k = (g.at + 1) % g.photos.length;
+    turn++;
+    if (k !== g.at) {
+      const im = load(g, k);
+      // Pas encore chargée : on garde la photo en cours et on réessaie au tour suivant
+      if (im.complete && im.naturalWidth) { g.imgs[g.at].classList.remove("on"); im.classList.add("on"); g.at = k; }
+    }
+    schedule();
+  }
+  const running = () => playing && heroSeen && !document.hidden && !hero.classList.contains("still");
   function schedule() {
-    clearTimeout(slideTimer);
+    clearTimeout(turnTimer);
     const run = running();
-    hero.classList.toggle("paused", !run);
-    if (run) { loadSlide((slide + 1) % items.length); slideTimer = setTimeout(nextSlide, SLIDE_MS); }
+    hero.classList.toggle("paused", !playing);
+    if (!run) return;
+    const g = panels[turn % panels.length];
+    load(g, (g.at + 1) % g.photos.length);
+    turnTimer = setTimeout(nextTurn, TURN_MS);
   }
   $("play").addEventListener("click", () => {
     playing = !playing;
     $("play").setAttribute("aria-label", t(playing ? "hero.pause" : "hero.play"));
-    goSlide(slide);
+    schedule();
   });
   document.addEventListener("visibilitychange", schedule);
-  $("slide-cap").addEventListener("click", () => { cat = "Toutes"; renderFilters(); renderGrid(); open(slide, items, null); });
+  // Un panneau ouvre la galerie sur sa catégorie
+  $("panels").addEventListener("click", (e) => {
+    const a = e.target.closest(".panel");
+    if (a) { cat = a.dataset.cat; renderFilters(); renderGrid(); }
+  });
 
-  // en-tête : transparent sur la photo d'ouverture, opaque ensuite
+  // en-tête : sans filet sur l'ouverture, avec filet ensuite
   const top = $("top");
   new IntersectionObserver(([e]) => {
     top.classList.toggle("solid", !e.isIntersecting);

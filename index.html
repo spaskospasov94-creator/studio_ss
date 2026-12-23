@@ -114,23 +114,20 @@
 
 <main id="haut">
   <section class="hero" id="hero" aria-labelledby="sig">
-    <div class="slides" id="slides"></div>
-    <div class="hero-text">
-      <h1 class="sig" id="sig"><span class="line"><span>Spasko Spasov</span></span></h1>
-      <p class="sub" id="sub">Photographe à Froideville, Suisse. Famille, maternité, événements et architecture.</p>
+    <div class="hero-head">
+      <div>
+        <h1 class="sig" id="sig"><span class="line"><span>Spasko Spasov</span></span></h1>
+        <p class="sub" id="sub">Photographe à Froideville, Suisse. Famille, maternité, événements et architecture.</p>
+      </div>
       <div class="actions">
-        <a class="btn" href="#galerie" data-i18n="btn.work">Voir les photos</a>
-        <a class="btn ghost" href="#seances" data-i18n="btn.book">Réserver une séance</a>
+        <button class="ico play" id="play" type="button" aria-label="Mettre le diaporama en pause" data-i18n-aria="hero.pause">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <a class="btn" href="#contact" data-i18n="btn.book">Réserver une séance</a>
       </div>
     </div>
-    <div class="hero-meta">
-      <button class="slide-cap" id="slide-cap" type="button"></button>
-      <div class="ticks" id="ticks" aria-hidden="true"></div>
-      <button class="ico play" id="play" type="button" aria-label="Mettre le diaporama en pause" data-i18n-aria="hero.pause">
-        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-      </button>
-    </div>
+    <div class="panels" id="panels"></div>
   </section>
 
   <section class="band" id="galerie" aria-labelledby="g-titre">
