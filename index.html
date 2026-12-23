@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spasko Spasov · Photographe à Froideville (Vaud)</title>
@@ -188,9 +188,12 @@
         <textarea id="f-msg" name="message" rows="5" required aria-describedby="f-msg-err"></textarea>
         <p class="err" id="f-msg-err"></p>
       </div>
+      <!-- Piège à robots : invisible, doit rester vide -->
+      <div class="hp" aria-hidden="true"><label for="f-web">Ne pas remplir</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="field wide send">
-        <button class="btn" type="submit" data-i18n="f.send">Préparer mon e-mail</button>
-        <p class="note" data-i18n="f.note">Le bouton ouvre votre messagerie avec le message prêt. Rien n'est envoyé ni enregistré par ce site.</p>
+        <button class="btn" type="submit" id="f-send" data-i18n="f.send">Envoyer ma demande</button>
+        <p class="note" data-i18n="f.note">Votre demande m'arrive par e-mail, via le service Web3Forms.</p>
+        <a class="note-link" href="confidentialite.html#donnees" data-i18n="f.privacy">Confidentialité</a>
         <p class="done" id="f-done" role="status"></p>
       </div>
     </form>

@@ -45,10 +45,11 @@ const I18N = {
     "about.find": "Ailleurs",
     "contact.write": "Écrivez-moi",
     "f.name": "Votre nom", "f.email": "Votre e-mail", "f.subject": "Sujet", "f.date": "Date souhaitée", "f.optional": "facultatif",
-    "f.msg": "Votre message", "f.other": "Autre chose", "f.send": "Préparer mon e-mail",
-    "f.note": "Le bouton ouvre votre messagerie avec le message prêt. Rien n'est envoyé ni enregistré par ce site.",
+    "f.msg": "Votre message", "f.other": "Autre chose", "f.send": "Envoyer ma demande",
+    "f.note": "Votre demande m'arrive par e-mail, via le service Web3Forms.", "f.privacy": "Confidentialité",
     "f.err.name": "Indiquez votre nom.", "f.err.email": "Indiquez une adresse e-mail valide, par exemple nom@exemple.ch.", "f.err.msg": "Écrivez quelques mots sur votre demande.",
-    "f.done": (e) => `Votre messagerie devrait s'ouvrir avec le message. Si rien ne se passe, écrivez-moi directement à ${e}.`,
+    "f.sending": "Envoi en cours…", "f.ok": "Merci ! Votre demande est bien envoyée. Je vous réponds dès que possible.",
+    "f.fail": "L'envoi n'a pas fonctionné. Votre message est toujours là : réessayez, ou écrivez-moi à",
     "f.copy": "Copier l'adresse", "f.copied": "Adresse copiée",
     "mail.subject": (s) => `Demande via ShotbyS : ${s}`, "mail.from": "Nom", "mail.reply": "Répondre à",
     "nf.title": "Cette page n'existe pas", "nf.text": "Le lien est peut-être ancien ou mal recopié. Les photos, elles, sont toujours là.", "nf.back": "Retour aux photos",
@@ -97,10 +98,11 @@ const I18N = {
     "about.find": "Elsewhere",
     "contact.write": "Write to me",
     "f.name": "Your name", "f.email": "Your e-mail", "f.subject": "Subject", "f.date": "Preferred date", "f.optional": "optional",
-    "f.msg": "Your message", "f.other": "Something else", "f.send": "Prepare my e-mail",
-    "f.note": "The button opens your e-mail app with the message ready. Nothing is sent or stored by this site.",
+    "f.msg": "Your message", "f.other": "Something else", "f.send": "Send my request",
+    "f.note": "Your request reaches me by e-mail, through the Web3Forms service.", "f.privacy": "Privacy",
     "f.err.name": "Enter your name.", "f.err.email": "Enter a valid e-mail address, for example name@example.com.", "f.err.msg": "Write a few words about your request.",
-    "f.done": (e) => `Your e-mail app should open with the message. If nothing happens, write to me directly at ${e}.`,
+    "f.sending": "Sending…", "f.ok": "Thank you! Your request has been sent. I'll reply as soon as possible.",
+    "f.fail": "Sending didn't work. Your message is still here: try again, or write to me at",
     "f.copy": "Copy the address", "f.copied": "Address copied",
     "mail.subject": (s) => `Request via ShotbyS: ${s}`, "mail.from": "Name", "mail.reply": "Reply to",
     "nf.title": "This page doesn't exist", "nf.text": "The link may be old or mistyped. The photos are still here.", "nf.back": "Back to the photos",
@@ -110,8 +112,8 @@ const I18N = {
     "legal.title": "Privacy and legal notice",
     "legal.back": "Back to the site", "legal.home.aria": "ShotbyS, home",
     "legal.notice": "This is a translation provided for convenience. In case of doubt, the French version prevails.",
-    "legal.intro": "In short: this site sets <strong>no cookies</strong>, uses <strong>no analytics</strong> or advertising, sends and stores <strong>no forms</strong> (the contact form simply opens your own e-mail app) and loads <strong>no external services</strong>. The typeface is hosted on the site itself.",
-    "legal.updated": "Last updated: 21 December 2026",
+    "legal.intro": "In short: this site sets <strong>no cookies</strong>, uses <strong>no analytics</strong> or advertising, and loads <strong>no external services</strong> when you browse it. Only if you send the contact form does your request go through the <strong>Web3Forms</strong> service, which forwards it to me by e-mail. The typeface is hosted on the site itself.",
+    "legal.updated": "Last updated: 23 December 2026",
     "toc.aria": "Contents",
     "toc.editeur": "Publisher", "toc.donnees": "Data processed", "toc.droits": "Your rights", "toc.photos": "Photos and copyright", "toc.securite": "Security",
     "legal.editeur.h2": "Publisher and data controller",
@@ -124,8 +126,8 @@ const I18N = {
     <p>On every visit, the server of the host Infomaniak automatically records technical data in logs: your IP address, the date and time, the page requested and the type of browser. These logs are used only for the security and proper operation of the site, are kept for a limited time and stay in Switzerland. I do not use them to track or identify visitors. To learn more, see Infomaniak's privacy policy at <a href="https://www.infomaniak.com/en" rel="noopener noreferrer" target="_blank">infomaniak.com</a>.</p>
     <p>Legal basis (GDPR): legitimate interest in providing a safe and available website (Art. 6(1)(f)).</p>
     <h3>When you contact me</h3>
-    <p>The contact form on this site sends nothing itself: it prepares an e-mail in your own e-mail app, which you check and send yourself.</p>
-    <p>If you write to me by e-mail or message, I use your name, your address and the content of your message only to reply to you and, where relevant, to prepare a service. This data is neither sold nor passed on to third parties. I delete it when it is no longer needed, subject to legal retention obligations (for example accounting).</p>
+    <p>When you send the contact form, your name, e-mail address, subject, preferred date and message are sent over an encrypted connection to the <a href="https://web3forms.com/" rel="noopener noreferrer" target="_blank">Web3Forms</a> service, which forwards them to my mailbox. That provider also receives technical data such as your IP address, may keep requests for a limited time and may process them outside Switzerland and the European Union. If you prefer, write to me directly by e-mail: the form is optional.</p>
+    <p>Whether you use the form, e-mail or a message, I use your name, your address and the content of your message only to reply to you and, where relevant, to prepare a service. This data is neither sold nor passed on to any other third party. I delete it when it is no longer needed, subject to legal retention obligations (for example accounting).</p>
     <p>Legal basis (GDPR): pre-contractual measures or performance of a contract (Art. 6(1)(b)), otherwise legitimate interest in answering your request (Art. 6(1)(f)).</p>
     <h3>Links to other sites</h3>
     <p>The link to Instagram takes you away from this site. Meta's privacy policy then applies. No data is sent to Instagram unless you click that link.</p>
@@ -182,10 +184,11 @@ const I18N = {
     "about.find": "Anderswo",
     "contact.write": "Schreiben Sie mir",
     "f.name": "Ihr Name", "f.email": "Ihre E-Mail", "f.subject": "Thema", "f.date": "Gewünschtes Datum", "f.optional": "freiwillig",
-    "f.msg": "Ihre Nachricht", "f.other": "Etwas anderes", "f.send": "E-Mail vorbereiten",
-    "f.note": "Die Schaltfläche öffnet Ihr E-Mail-Programm mit der fertigen Nachricht. Diese Website sendet und speichert nichts.",
+    "f.msg": "Ihre Nachricht", "f.other": "Etwas anderes", "f.send": "Anfrage senden",
+    "f.note": "Ihre Anfrage erreicht mich per E-Mail, über den Dienst Web3Forms.", "f.privacy": "Datenschutz",
     "f.err.name": "Geben Sie Ihren Namen ein.", "f.err.email": "Geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.ch.", "f.err.msg": "Schreiben Sie ein paar Worte zu Ihrer Anfrage.",
-    "f.done": (e) => `Ihr E-Mail-Programm sollte sich mit der Nachricht öffnen. Falls nicht, schreiben Sie mir direkt an ${e}.`,
+    "f.sending": "Wird gesendet…", "f.ok": "Vielen Dank! Ihre Anfrage wurde gesendet. Ich antworte so bald wie möglich.",
+    "f.fail": "Das Senden hat nicht geklappt. Ihre Nachricht ist noch da: Versuchen Sie es erneut oder schreiben Sie mir an",
     "f.copy": "Adresse kopieren", "f.copied": "Adresse kopiert",
     "mail.subject": (s) => `Anfrage über ShotbyS: ${s}`, "mail.from": "Name", "mail.reply": "Antwort an",
     "nf.title": "Diese Seite gibt es nicht", "nf.text": "Der Link ist vielleicht alt oder falsch abgeschrieben. Die Fotos sind aber noch da.", "nf.back": "Zurück zu den Fotos",
@@ -195,8 +198,8 @@ const I18N = {
     "legal.title": "Datenschutz und Impressum",
     "legal.back": "Zurück zur Website", "legal.home.aria": "ShotbyS, Startseite",
     "legal.notice": "Diese Übersetzung dient nur der Information. Im Zweifelsfall gilt die französische Fassung.",
-    "legal.intro": "Kurz gesagt: Diese Website setzt <strong>keine Cookies</strong>, verwendet <strong>keine Reichweitenmessung</strong> und keine Werbung, sendet und speichert <strong>keine Formulare</strong> (das Kontaktformular öffnet einfach Ihr eigenes E-Mail-Programm) und lädt <strong>keine externen Dienste</strong>. Die Schrift liegt auf der Website selbst.",
-    "legal.updated": "Letzte Aktualisierung: 21. Dezember 2026",
+    "legal.intro": "Kurz gesagt: Diese Website setzt <strong>keine Cookies</strong>, verwendet <strong>keine Reichweitenmessung</strong> und keine Werbung, und lädt beim Besuch <strong>keine externen Dienste</strong>. Nur wenn Sie das Kontaktformular absenden, läuft Ihre Anfrage über den Dienst <strong>Web3Forms</strong>, der sie mir per E-Mail weiterleitet. Die Schrift liegt auf der Website selbst.",
+    "legal.updated": "Letzte Aktualisierung: 23. Dezember 2026",
     "toc.aria": "Inhalt",
     "toc.editeur": "Herausgeber", "toc.donnees": "Bearbeitete Daten", "toc.droits": "Ihre Rechte", "toc.photos": "Fotos und Urheberrecht", "toc.securite": "Sicherheit",
     "legal.editeur.h2": "Herausgeber und Verantwortlicher",
@@ -209,8 +212,8 @@ const I18N = {
     <p>Bei jedem Besuch speichert der Server des Hosters Infomaniak automatisch technische Daten in Protokollen: Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und den Browsertyp. Diese Protokolle dienen ausschliesslich der Sicherheit und dem Betrieb der Website, werden nur begrenzt aufbewahrt und bleiben in der Schweiz. Ich nutze sie nicht, um Besucher zu verfolgen oder zu identifizieren. Mehr dazu in der Datenschutzerklärung von Infomaniak auf <a href="https://www.infomaniak.com/de" rel="noopener noreferrer" target="_blank">infomaniak.com</a>.</p>
     <p>Rechtsgrundlage (DSGVO): berechtigtes Interesse an einer sicheren und verfügbaren Website (Art. 6 Abs. 1 lit. f).</p>
     <h3>Wenn Sie mich kontaktieren</h3>
-    <p>Das Kontaktformular der Website übermittelt selbst nichts: Es bereitet eine E-Mail in Ihrem eigenen E-Mail-Programm vor, die Sie selbst prüfen und senden.</p>
-    <p>Wenn Sie mir per E-Mail oder Nachricht schreiben, verwende ich Ihren Namen, Ihre Adresse und den Inhalt Ihrer Nachricht nur, um Ihnen zu antworten und gegebenenfalls eine Leistung vorzubereiten. Diese Daten werden weder verkauft noch an Dritte weitergegeben. Ich lösche sie, sobald sie nicht mehr benötigt werden, vorbehaltlich gesetzlicher Aufbewahrungspflichten (zum Beispiel in der Buchhaltung).</p>
+    <p>Wenn Sie das Kontaktformular absenden, werden Ihr Name, Ihre E-Mail-Adresse, das Thema, das gewünschte Datum und Ihre Nachricht verschlüsselt an den Dienst <a href="https://web3forms.com/" rel="noopener noreferrer" target="_blank">Web3Forms</a> übermittelt, der sie an mein Postfach weiterleitet. Dieser Anbieter erhält auch technische Daten wie Ihre IP-Adresse, kann Anfragen für begrenzte Zeit aufbewahren und sie ausserhalb der Schweiz und der Europäischen Union bearbeiten. Wenn Sie möchten, schreiben Sie mir direkt per E-Mail: Das Formular ist freiwillig.</p>
+    <p>Ob per Formular, E-Mail oder Nachricht: Ich verwende Ihren Namen, Ihre Adresse und den Inhalt Ihrer Nachricht nur, um Ihnen zu antworten und gegebenenfalls eine Leistung vorzubereiten. Diese Daten werden weder verkauft noch an andere Dritte weitergegeben. Ich lösche sie, sobald sie nicht mehr benötigt werden, vorbehaltlich gesetzlicher Aufbewahrungspflichten (zum Beispiel in der Buchhaltung).</p>
     <p>Rechtsgrundlage (DSGVO): vorvertragliche Massnahmen oder Vertragserfüllung (Art. 6 Abs. 1 lit. b), sonst berechtigtes Interesse an der Beantwortung Ihrer Anfrage (lit. f).</p>
     <h3>Links zu anderen Websites</h3>
     <p>Der Link zu Instagram führt Sie von dieser Website weg. Dann gilt die Datenschutzerklärung von Meta. Es werden keine Daten an Instagram gesendet, solange Sie diesen Link nicht anklicken.</p>
@@ -267,10 +270,11 @@ const I18N = {
     "about.find": "Altrove",
     "contact.write": "Scrivetemi",
     "f.name": "Il vostro nome", "f.email": "La vostra e-mail", "f.subject": "Argomento", "f.date": "Data desiderata", "f.optional": "facoltativo",
-    "f.msg": "Il vostro messaggio", "f.other": "Altro", "f.send": "Prepara la mia e-mail",
-    "f.note": "Il pulsante apre la vostra applicazione e-mail con il messaggio pronto. Questo sito non invia né salva nulla.",
+    "f.msg": "Il vostro messaggio", "f.other": "Altro", "f.send": "Invia la mia richiesta",
+    "f.note": "La vostra richiesta mi arriva per e-mail, tramite il servizio Web3Forms.", "f.privacy": "Privacy",
     "f.err.name": "Indicate il vostro nome.", "f.err.email": "Indicate un indirizzo e-mail valido, per esempio nome@esempio.ch.", "f.err.msg": "Scrivete qualche parola sulla vostra richiesta.",
-    "f.done": (e) => `La vostra applicazione e-mail dovrebbe aprirsi con il messaggio. Se non succede nulla, scrivetemi direttamente a ${e}.`,
+    "f.sending": "Invio in corso…", "f.ok": "Grazie! La vostra richiesta è stata inviata. Vi risponderò appena possibile.",
+    "f.fail": "L'invio non è riuscito. Il vostro messaggio è ancora qui: riprovate, oppure scrivetemi a",
     "f.copy": "Copia l'indirizzo", "f.copied": "Indirizzo copiato",
     "mail.subject": (s) => `Richiesta tramite ShotbyS: ${s}`, "mail.from": "Nome", "mail.reply": "Rispondere a",
     "nf.title": "Questa pagina non esiste", "nf.text": "Il link forse è vecchio o copiato male. Le foto invece sono ancora qui.", "nf.back": "Torna alle foto",
@@ -280,8 +284,8 @@ const I18N = {
     "legal.title": "Privacy e note legali",
     "legal.back": "Torna al sito", "legal.home.aria": "ShotbyS, home",
     "legal.notice": "Questa traduzione è fornita a titolo informativo. In caso di dubbio fa fede la versione francese.",
-    "legal.intro": "In breve: questo sito <strong>non usa cookie</strong>, <strong>nessuno strumento di statistica</strong> né pubblicità, non invia né salva <strong>nessun modulo</strong> (il modulo di contatto apre semplicemente la vostra applicazione e-mail) e non carica <strong>nessun servizio esterno</strong>. Il carattere è ospitato sul sito stesso.",
-    "legal.updated": "Ultimo aggiornamento: 21 dicembre 2026",
+    "legal.intro": "In breve: questo sito <strong>non usa cookie</strong>, <strong>nessuno strumento di statistica</strong> né pubblicità, e durante la visita non carica <strong>nessun servizio esterno</strong>. Solo se inviate il modulo di contatto, la richiesta passa dal servizio <strong>Web3Forms</strong>, che me la inoltra per e-mail. Il carattere è ospitato sul sito stesso.",
+    "legal.updated": "Ultimo aggiornamento: 23 dicembre 2026",
     "toc.aria": "Indice",
     "toc.editeur": "Editore", "toc.donnees": "Dati trattati", "toc.droits": "I vostri diritti", "toc.photos": "Foto e diritto d'autore", "toc.securite": "Sicurezza",
     "legal.editeur.h2": "Editore e titolare del trattamento",
@@ -294,8 +298,8 @@ const I18N = {
     <p>A ogni visita, il server dell'hosting Infomaniak registra automaticamente dati tecnici nei registri: il vostro indirizzo IP, la data e l'ora, la pagina richiesta e il tipo di browser. Questi registri servono unicamente alla sicurezza e al buon funzionamento del sito, sono conservati per un periodo limitato e restano in Svizzera. Non li utilizzo per seguire o identificare i visitatori. Per saperne di più, consultate l'informativa sulla privacy di Infomaniak su <a href="https://www.infomaniak.com/it" rel="noopener noreferrer" target="_blank">infomaniak.com</a>.</p>
     <p>Base giuridica (RGPD): interesse legittimo a offrire un sito sicuro e disponibile (art. 6 par. 1 lett. f).</p>
     <h3>Quando mi contattate</h3>
-    <p>Il modulo di contatto del sito non trasmette nulla da solo: prepara un'e-mail nella vostra applicazione di posta, che rileggete e inviate voi stessi.</p>
-    <p>Se mi scrivete per e-mail o messaggio, utilizzo il vostro nome, il vostro indirizzo e il contenuto del messaggio unicamente per rispondervi e, se del caso, per preparare una prestazione. Questi dati non vengono venduti né trasmessi a terzi. Li cancello quando non sono più necessari, fatti salvi gli obblighi legali di conservazione (ad esempio contabili).</p>
+    <p>Quando inviate il modulo di contatto, il vostro nome, l'indirizzo e-mail, l'argomento, la data desiderata e il messaggio vengono trasmessi con una connessione cifrata al servizio <a href="https://web3forms.com/" rel="noopener noreferrer" target="_blank">Web3Forms</a>, che li inoltra alla mia casella di posta. Questo fornitore riceve anche dati tecnici come il vostro indirizzo IP, può conservare le richieste per un periodo limitato e trattarle fuori dalla Svizzera e dall'Unione europea. Se preferite, scrivetemi direttamente per e-mail: il modulo è facoltativo.</p>
+    <p>Che usiate il modulo, l'e-mail o un messaggio, utilizzo il vostro nome, il vostro indirizzo e il contenuto del messaggio unicamente per rispondervi e, se del caso, per preparare una prestazione. Questi dati non vengono venduti né trasmessi ad altri terzi. Li cancello quando non sono più necessari, fatti salvi gli obblighi legali di conservazione (ad esempio contabili).</p>
     <p>Base giuridica (RGPD): misure precontrattuali o esecuzione di un contratto (art. 6 par. 1 lett. b), altrimenti interesse legittimo a rispondere alla vostra richiesta (lett. f).</p>
     <h3>Link ad altri siti</h3>
     <p>Il link a Instagram vi fa lasciare questo sito. Si applica allora l'informativa sulla privacy di Meta. Nessun dato viene inviato a Instagram finché non cliccate su quel link.</p>

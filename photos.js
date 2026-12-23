@@ -22,6 +22,9 @@ const SITE = {
   ville_de: "Froideville, Schweiz",
   ville_it: "Froideville, Svizzera",
   email: "spaskospasov94@gmail.com",
+  // Clé publique Web3Forms : les demandes du formulaire arrivent à l'adresse liée à cette clé.
+  // Vide : le bouton ouvre la messagerie du visiteur.
+  formulaire: "",
   instagram: "shotbys7", // juste le pseudo, sans @ (le lien Instagram s'affiche dès qu'il est rempli)
   // Votre portrait pour « À propos » (ex. "photos/portrait.jpg"). Vide : une de vos photos s'affiche.
   portrait: "",

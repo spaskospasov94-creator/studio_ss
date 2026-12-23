@@ -390,15 +390,56 @@
   }
   form.addEventListener("focusout", (e) => { if (e.target.getAttribute("aria-invalid")) check(e.target.id); });
   form.addEventListener("input", (e) => { if (e.target.getAttribute("aria-invalid") === "true") check(e.target.id); });
-  form.addEventListener("submit", (e) => {
+  // Envoi direct par Web3Forms ; en cas d'échec, le message reste dans le formulaire et l'adresse s'affiche
+  let sending = false;
+  function formState(kind, text) {
+    const done = $("f-done");
+    done.className = "done" + (kind === "bad" ? " bad" : "");
+    done.textContent = text;
+    if (kind === "bad") {
+      const a = document.createElement("a");
+      a.href = "mailto:" + SITE.email;
+      a.textContent = SITE.email;
+      done.append(" ", a);
+    }
+  }
+  async function sendForm(data) {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", signal: stop.signal, referrerPolicy: "strict-origin-when-cross-origin",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      const j = await r.json();
+      return r.ok && j.success === true;
+    } catch { return false; } finally { clearTimeout(timer); }
+  }
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (sending) return;
     const bad = CHECKS.map((c) => c[0]).filter((id) => !check(id));
     if (bad.length) { $(bad[0]).focus(); return; }
     const v = (id) => $(id).value.trim();
     const date = v("f-date") ? new Date(v("f-date") + "T12:00").toLocaleDateString(LANG + "-CH", { day: "numeric", month: "long", year: "numeric" }) : "";
     const body = [v("f-msg"), "", "—", `${t("mail.from")} : ${v("f-name")}`, `${t("mail.reply")} : ${v("f-email")}`, date && `${t("f.date")} : ${date}`].filter((x) => x !== "").join("\n");
-    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(t("mail.subject", v("f-subject")))}&body=${encodeURIComponent(body)}`;
-    $("f-done").textContent = t("f.done", SITE.email);
+    const subject = t("mail.subject", v("f-subject"));
+    if (!SITE.formulaire) {
+      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    if ($("f-web").value) { form.reset(); formState("ok", t("f.ok")); return; } // robot
+    const btn = $("f-send");
+    sending = true;
+    btn.setAttribute("aria-disabled", "true");
+    btn.textContent = t("f.sending");
+    formState("", "");
+    const ok = await sendForm({ access_key: SITE.formulaire, subject, from_name: "ShotbyS", name: v("f-name"), email: v("f-email"), message: body });
+    sending = false;
+    btn.removeAttribute("aria-disabled");
+    btn.textContent = t("f.send");
+    if (ok) form.reset();
+    formState(ok ? "ok" : "bad", t(ok ? "f.ok" : "f.fail"));
   });
 
   // ── Éditeur « Modifier le site » ──
