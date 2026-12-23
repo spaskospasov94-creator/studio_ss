@@ -131,7 +131,7 @@
   const capHTML = (p) => `<strong>${esc(title(p))}</strong><small>${meta(p)}</small>`;
   const imgAttrs = (p) => `src="${esc(p.url)}" alt="${esc(title(p))}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async"`;
   // Ordre des filtres ; une catégorie absente de cette liste s'ajoute à la fin
-  const CAT_ORDER = ["Enfance & famille", "Maternité & nouveau-né", "Événements", "Animaux", "Gastronomie & vin", "Voyage & architecture"];
+  const CAT_ORDER = ["Enfance & famille", "Maternité & nouveau-né", "Événements", "Voyage & architecture"];
   const catRank = (k) => (CAT_ORDER.indexOf(k) + 1) || CAT_ORDER.length + 1;
   const cats = () => ["Toutes", ...[...new Set(items.map((p) => p.categorie).filter(Boolean))].sort((a, b) => catRank(a) - catRank(b))];
 

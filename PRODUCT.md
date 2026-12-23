@@ -16,7 +16,7 @@ Visitors read the site in French, English, German or Italian, mostly on phones.
 ShotbyS (shotbys.art) is the personal portfolio of Spasko Spasov, a photographer based in Froideville, Switzerland. Portfolio first: show the work well. It must also make it easy to ask for a shoot or a print. Success: visitors browse the photos, and the ones who want something write to him.
 
 ## Positioning
-One person's eye across family and children, maternity and newborns, events, animals, food and wine, and travel and architecture. Swiss-based, available in four languages, direct contact with the photographer himself (no agency, no booking platform).
+One person's eye across family and children, maternity and newborns, events, and travel and architecture. Swiss-based, available in four languages, direct contact with the photographer himself (no agency, no booking platform).
 
 ## Operating Context
 - Static site hosted at Infomaniak (Swiss hosting, 10 MB plan), uploaded by hand as a ZIP in the Web FTP. No server code, no database, no third-party services.
@@ -28,7 +28,7 @@ One person's eye across family and children, maternity and newborns, events, ani
 - Gallery with categories, full-screen viewer with keyboard and swipe, download button per photo.
 - Visitors may not upload anything; only the owner adds photos.
 - Contact is by e-mail: a contact form must open the visitor's own e-mail app pre-filled (mailto), so nothing is stored or sent by the site.
-- Services: offered shoot types (family, maternity and newborn, events, animals, food and wine, travel and architecture, prints). **Prices: not given yet, show "on request"** until the owner provides real prices.
+- Services: offered shoot types (family, maternity and newborn, events, travel and architecture, prints). **Prices: not given yet, show "on request"** until the owner provides real prices.
 - Instagram: **username not given yet**; the link stays hidden until set in `photos.js`.
 - About: **portrait photo and personal text not provided yet**; use a clearly temporary placeholder.
 - Privacy and legal page (Swiss nLPD and GDPR) must stay accurate to what the site does.
