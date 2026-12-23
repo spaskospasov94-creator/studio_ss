@@ -54,11 +54,9 @@ const PHOTOS = [
   { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Nouveau-né', w: 2000, h: 1333, lieu: "", annee: "" },
   { src: "photos/portrait-enfant-piscine.jpg", titre: 'Jaune soleil', titre_en: 'Sunny Yellow', titre_de: 'Sonnengelb', titre_it: 'Giallo sole', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
   { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/portrait-deux-hommes.jpg", titre: 'Entre nous', titre_en: 'Side by Side', titre_de: 'Zu zweit', titre_it: 'Fianco a fianco', categorie: 'Portraits', w: 2000, h: 1333, lieu: "", annee: "" },
   { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Nouveau-né', w: 1333, h: 2000, lieu: "", annee: "" },
   { src: "photos/poney-criniere.jpg", titre: 'Crinière tressée', titre_en: 'Braided Mane', titre_de: 'Geflochtene Mähne', titre_it: 'Criniera intrecciata', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "" },
   { src: "photos/poney-au-pre.jpg", titre: 'Au pré', titre_en: 'In the Meadow', titre_de: 'Auf der Weide', titre_it: 'Al prato', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/poney-preparatifs.jpg", titre: 'En selle', titre_en: 'In the Saddle', titre_de: 'Im Sattel', titre_it: 'In sella', categorie: 'Animaux', w: 1333, h: 2000, lieu: "", annee: "" },
   { src: "photos/evenement-salle-bleue.jpg", titre: 'La salle en bleu', titre_en: 'The Blue Room', titre_de: 'Der blaue Saal', titre_it: 'La sala in blu', categorie: 'Événements', w: 2000, h: 1333, lieu: "", annee: "" },
   { src: "photos/evenement-jour-de-fete.jpg", titre: 'Jour de fête', titre_en: 'A Day to Celebrate', titre_de: 'Festtag', titre_it: 'Giorno di festa', categorie: 'Événements', w: 1333, h: 2000, lieu: "", annee: "" },
 ];
