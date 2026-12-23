@@ -22,7 +22,7 @@ const SITE = {
   ville_de: "Froideville, Schweiz",
   ville_it: "Froideville, Svizzera",
   email: "spaskospasov94@gmail.com",
-  instagram: "", // juste le pseudo, sans @ (le lien Instagram s'affiche dès qu'il est rempli)
+  instagram: "shotbys7", // juste le pseudo, sans @ (le lien Instagram s'affiche dès qu'il est rempli)
   // Votre portrait pour « À propos » (ex. "photos/portrait.jpg"). Vide : une de vos photos s'affiche.
   portrait: "",
   // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
