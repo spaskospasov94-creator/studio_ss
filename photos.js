@@ -58,9 +58,7 @@ const PHOTOS = [
   { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Maternité & nouveau-né', w: 1800, h: 1200, lieu: "", annee: "", cadre: "88% 50%" },
   { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "35% 86%" },
   { src: "photos/village-cotier.jpg", titre: 'Village côtier', titre_en: 'Coastal Village', titre_de: 'Küstendorf', titre_it: 'Villaggio sulla costa', categorie: 'Voyage & architecture', w: 1355, h: 1800, lieu: "", annee: "", cadre: "90% 90%" },
-  { src: "photos/portrait-enfant-piscine.jpg", titre: 'Jaune soleil', titre_en: 'Sunny Yellow', titre_de: 'Sonnengelb', titre_it: 'Giallo sole', categorie: 'Enfance & famille', w: 1200, h: 1800, lieu: "", annee: "", cadre: "60% 32%" },
   { src: "photos/evenement-salle-bleue.jpg", titre: 'La salle en bleu', titre_en: 'The Blue Room', titre_de: 'Der blaue Saal', titre_it: 'La sala in blu', categorie: 'Événements', w: 1800, h: 1200, lieu: "", annee: "", cadre: "60% 50%" },
-  { src: "photos/bebe-fou-rire.jpg", titre: 'Fou rire', titre_en: 'Giggles', titre_de: 'Lachen', titre_it: 'Risata', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "40% 67%" },
   { src: "photos/cave-arcades.jpg", titre: 'Sous les arcades', titre_en: 'Under the Arches', titre_de: 'Unter den Arkaden', titre_it: 'Sotto le arcate', categorie: 'Voyage & architecture', w: 1350, h: 1800, lieu: "", annee: "", cadre: "50% 50%" },
   { src: "photos/enfants-complices.jpg", titre: 'Complices', titre_en: 'Partners in Play', titre_de: 'Verbündete', titre_it: 'Complici', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "40% 55%" },
   { src: "photos/maternite-robe-rouge.jpg", titre: 'Robe rouge', titre_en: 'Red Dress', titre_de: 'Rotes Kleid', titre_it: 'Vestito rosso', categorie: 'Maternité & nouveau-né', w: 1355, h: 1800, lieu: "", annee: "", cadre: "65% 38%" },
@@ -70,8 +68,6 @@ const PHOTOS = [
   { src: "photos/evenement-jour-de-fete.jpg", titre: 'Jour de fête', titre_en: 'A Day to Celebrate', titre_de: 'Festtag', titre_it: 'Giorno di festa', categorie: 'Événements', w: 1200, h: 1800, lieu: "", annee: "", cadre: "62% 18%" },
   { src: "photos/fillette-vespa.jpg", titre: 'En Vespa', titre_en: 'On the Vespa', titre_de: 'Auf der Vespa', titre_it: 'In Vespa', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "30% 52%" },
   { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Maternité & nouveau-né', w: 1200, h: 1800, lieu: "", annee: "", cadre: "50% 43%" },
-  { src: "photos/bebe-chaumes.jpg", titre: 'Dans les chaumes', titre_en: 'In the Stubble', titre_de: 'Im Stoppelfeld', titre_it: 'Tra le stoppie', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "47% 63%" },
-  { src: "photos/bebe-petites-mains.jpg", titre: 'Petites mains', titre_en: 'Little Hands', titre_de: 'Kleine Hände', titre_it: 'Manine', categorie: 'Enfance & famille', w: 1350, h: 1800, lieu: "", annee: "", cadre: "38% 60%" },
 ];
 
 // Vos séances et tirages (section « Séances »).
