@@ -432,7 +432,7 @@
       location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       return;
     }
-    if ($("f-web").value) { clearForm(); formState("ok", t("f.ok")); return; } // robot
+    if ($("f-bot").checked) { formState("bad", t("f.fail")); return; } // robot : jamais de faux « Merci »
     const btn = $("f-send");
     sending = true;
     btn.setAttribute("aria-disabled", "true");

@@ -188,8 +188,8 @@
         <textarea id="f-msg" name="message" rows="5" required aria-describedby="f-msg-err"></textarea>
         <p class="err" id="f-msg-err"></p>
       </div>
-      <!-- Piège à robots : invisible, doit rester vide -->
-      <div class="hp" aria-hidden="true"><label for="f-web">Ne pas remplir</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <!-- Piège à robots : case invisible, jamais cochée par le remplissage automatique -->
+      <div class="hp" aria-hidden="true"><label for="f-bot">Ne pas cocher</label><input id="f-bot" name="botcheck" type="checkbox" tabindex="-1"></div>
       <div class="field wide send">
         <button class="btn" type="submit" id="f-send" data-i18n="f.send">Envoyer ma demande</button>
         <p class="note" data-i18n="f.note">Votre demande m'arrive par e-mail, via le service Web3Forms.</p>
