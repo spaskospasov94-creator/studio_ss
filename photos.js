@@ -43,15 +43,16 @@ const SITE = {
 //    titre    : le nom de la photo
 //    categorie: Paysage, Mer, Ville, Nature… (crée les filtres automatiquement)
 //    lieu, annee : facultatifs
+//    cadre : facultatif, partie à garder visible en ouverture ("horizontal% vertical%", ex. "50% 30%" = vers le haut)
 //    titre_en, titre_de, titre_it : le titre en anglais, allemand, italien (facultatifs)
 // La première photo de la liste est mise en avant en haut de la page.
 //
 // Tant que « src » est vide, le site affiche une image d'exemple dessinée.
 const PHOTOS = [
-  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
+  { src: "photos/portrait-enfant-ete.jpg", titre: "Éclat d'été", titre_en: 'Summer Light', titre_de: 'Sommerlicht', titre_it: "Luce d'estate", categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "", cadre: "50% 86%" },
   { src: "photos/portrait-bebe-bord-eau.jpg", titre: "Au bord de l'eau", titre_en: 'By the Water', titre_de: 'Am Wasser', titre_it: "In riva all'acqua", categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/poneys-enfants.jpg", titre: 'La balade', titre_en: 'The Pony Ride', titre_de: 'Der Ausritt', titre_it: 'La passeggiata', categorie: 'Nature', w: 1333, h: 2000, lieu: "", annee: "" },
-  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Portraits', w: 2000, h: 1333, lieu: "", annee: "" },
+  { src: "photos/poneys-enfants.jpg", titre: 'La balade', titre_en: 'The Pony Ride', titre_de: 'Der Ausritt', titre_it: 'La passeggiata', categorie: 'Nature', w: 1333, h: 2000, lieu: "", annee: "", cadre: "50% 36%" },
+  { src: "photos/nouveau-ne-premiers-jours.jpg", titre: 'Premiers jours', titre_en: 'First Days', titre_de: 'Erste Tage', titre_it: 'Primi giorni', categorie: 'Portraits', w: 2000, h: 1333, lieu: "", annee: "", cadre: "88% 50%" },
   { src: "photos/portrait-enfant-piscine.jpg", titre: 'Jaune soleil', titre_en: 'Sunny Yellow', titre_de: 'Sonnengelb', titre_it: 'Giallo sole', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
   { src: "photos/portrait-petite-fille.jpg", titre: 'Douceur du matin', titre_en: 'Morning Light', titre_de: 'Morgenlicht', titre_it: 'Luce del mattino', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },
   { src: "photos/nouveau-ne-sommeil.jpg", titre: 'Sommeil', titre_en: 'Peaceful Sleep', titre_de: 'Schlaf', titre_it: 'Sonno sereno', categorie: 'Portraits', w: 1333, h: 2000, lieu: "", annee: "" },

@@ -189,6 +189,8 @@
     const list = items.slice(0, 4);
     $("slides").innerHTML = list.map((p, i) =>
       `<figure class="slide${i === slide ? " on" : ""}"><img src="${esc(p.url)}" alt=""${p.w ? ` width="${p.w}" height="${p.h}"` : ""}${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></figure>`).join("");
+    // « cadre » (photos.js) : partie de la photo à garder visible quand l'écran la recadre
+    $("slides").querySelectorAll("img").forEach((el, i) => { el.style.objectPosition = list[i].cadre || ""; });
     $("ticks").innerHTML = list.length > 1 ? list.map(() => "<i></i>").join("") : "";
     hero.classList.toggle("still", list.length < 2 || still.matches);
     if (slide >= list.length) slide = 0;
