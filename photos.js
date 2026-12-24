@@ -30,6 +30,31 @@ const SITE = {
   portrait: "",
   // Photo de la galerie affichée dans « À propos » tant que le portrait est vide
   photoApropos: "photos/poneys-enfants.jpg",
+  // Ordre des photos dans l'animation d'ouverture (la galerie suit l'ordre de la liste PHOTOS).
+  // Une photo absente d'ici reste dans la galerie sans passer dans l'animation. Liste vide : toutes défilent.
+  animation: [
+    // Portraits & familles
+    "photos/bebe-sourire.jpg",
+    "photos/fillette-panda.jpg",
+    "photos/bebe-eclat-de-rire.jpg",
+    "photos/nouveau-ne-premiers-jours.jpg",
+    "photos/fillette-vespa.jpg",
+    "photos/portrait-petite-fille.jpg",
+    "photos/portrait-bebe-bord-eau.jpg",
+    "photos/enfants-complices.jpg",
+    "photos/poneys-enfants.jpg",
+    "photos/portrait-enfant-ete.jpg",
+    "photos/maternite-robe-rouge.jpg",
+    // Événements & anniversaires
+    "photos/evenement-jour-de-fete.jpg",
+    "photos/evenement-salle-bleue.jpg",
+    // Séries & projets perso
+    "photos/village-cotier.jpg",
+    "photos/domaine-pierre.jpg",
+    "photos/hotel-chateau.jpg",
+    "photos/bebe-quatre-mois.jpg",
+    "photos/cave-arcades.jpg",
+  ],
   // Pour la page « Confidentialité et mentions légales » (obligatoire en Suisse et dans l'UE)
   responsable: "Spasko Spasov", // votre nom complet
   adresse: "Ch. du Closel 2c, 1055 Froideville, Suisse",     // adresse postale (rue, NPA, ville, pays)
@@ -52,7 +77,7 @@ const SITE = {
 //    desc  : facultatif, ce qu'on voit sur la photo (lu par Google et les lecteurs d'écran), avec desc_en, desc_de, desc_it
 //    leger : true si les versions légères existent dans « vignettes/ » (nom-500.webp, nom-800.webp, nom-1200.webp)
 //    titre_en, titre_de, titre_it : le titre en anglais, allemand, italien (facultatifs)
-// Toutes les photos défilent en haut de la page, dans l'ordre de la liste.
+// La galerie suit l'ordre de cette liste ; l'animation d'ouverture suit « animation » ci-dessus.
 //
 // Tant que « src » est vide, le site affiche une image d'exemple dessinée.
 const PHOTOS = [

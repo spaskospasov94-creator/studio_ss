@@ -201,7 +201,13 @@
   const TURN_MS = 2400; // un panneau change de photo à chaque tour
   let panels = [], turn = 0, turnTimer = 0, playing = !still.matches, heroSeen = true;
   function renderPanels() {
-    panels = cats().slice(1, 5).map((k) => ({ cat: k, photos: items.filter((p) => p.categorie === k), at: 0 }));
+    // « animation » (photos.js) : ordre choisi pour l'ouverture ; sans choix pour une catégorie, toutes ses photos
+    const order = SITE.animation || [];
+    panels = cats().slice(1, 5).map((k) => {
+      const all = items.filter((p) => p.categorie === k);
+      const chosen = order.map((s) => all.find((p) => p.src === s)).filter(Boolean);
+      return { cat: k, photos: chosen.length ? chosen : all, at: 0 };
+    });
     $("panels").innerHTML = panels.map((g) => {
       const words = I18N[LANG]["kw." + g.cat];
       return `<a class="panel" href="#galerie" data-cat="${esc(g.cat)}">` +
