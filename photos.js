@@ -27,7 +27,7 @@ const SITE = {
   formulaire: "e39b1885-2ad5-4845-b423-b0518b9c3690",
   instagram: "shotbys7", // juste le pseudo, sans @ (le lien Instagram s'affiche dès qu'il est rempli)
   // Votre portrait pour « À propos » (ex. "photos/portrait.jpg"). Vide : une de vos photos s'affiche.
-  portrait: "",
+  portrait: "photos/portrait-spasko-spasov.jpg",
   // Photo de la galerie affichée dans « À propos » tant que le portrait est vide
   photoApropos: "photos/poneys-enfants.jpg",
   // Ordre des photos dans l'animation d'ouverture (la galerie suit l'ordre de la liste PHOTOS).
