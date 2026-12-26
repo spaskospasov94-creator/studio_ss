@@ -122,29 +122,31 @@ const PHOTOS = [
 // Vos séances et tirages (section « Séances »).
 // prix : laissez "" pour afficher « Prix sur demande », ou écrivez-le (ex. "dès CHF 250").
 // Traductions : nom_en, texte_de, prix_it… comme pour les photos.
+// photo : facultatif, la photo montrée à côté (sinon la première de la catégorie). cadre : partie à garder visible.
+// tirage : true présente la photo comme un tirage papier, avec une marge blanche.
 const SERVICES = [
   { nom: "Portraits & familles", nom_en: "Portraits & families", nom_de: "Porträts & Familien", nom_it: "Ritratti & famiglie",
     texte: "Enfants, familles, maternité et nouveau-nés, en studio ou en extérieur : un shooting en douceur, à la lumière naturelle.",
     texte_en: "Children, families, maternity and newborns, in the studio or outdoors: a relaxed photo shoot in natural light.",
     texte_de: "Kinder, Familien, Schwangerschaft und Neugeborene, im Studio oder draussen: ein entspanntes Shooting bei natürlichem Licht.",
     texte_it: "Bambini, famiglie, maternità e neonati, in studio o all'aperto: uno shooting sereno, con luce naturale.",
-    prix: "" },
+    prix: "", photo: "photos/fillette-vespa.jpg", cadre: "50% 48%" },
   { nom: "Événements & anniversaires", nom_en: "Events & birthdays", nom_de: "Anlässe & Geburtstage", nom_it: "Eventi & compleanni",
     texte: "Anniversaires, fêtes, rencontres et petits événements : la journée racontée en images.",
     texte_en: "Birthdays, parties, gatherings and small events: the day told in pictures.",
     texte_de: "Geburtstage, Feste, Treffen und kleine Anlässe: der Tag in Bildern erzählt.",
     texte_it: "Compleanni, feste, incontri e piccoli eventi: la giornata raccontata per immagini.",
-    prix: "" },
+    prix: "", photo: "photos/evenement-salle-bleue.jpg" },
   { nom: "Séries & projets perso", nom_en: "Series & personal projects", nom_de: "Serien & eigene Projekte", nom_it: "Serie & progetti personali",
     texte: "Lieux, architecture, voyages, images créatives : ce que je photographie par passion. Une idée à réaliser ensemble ? Parlons-en.",
     texte_en: "Places, architecture, travel, creative images: what I photograph for the love of it. An idea to create together? Let's talk.",
     texte_de: "Orte, Architektur, Reisen, kreative Bilder: was ich aus Leidenschaft fotografiere. Eine gemeinsame Idee? Sprechen wir darüber.",
     texte_it: "Luoghi, architettura, viaggi, immagini creative: ciò che fotografo per passione. Un'idea da realizzare insieme? Parliamone.",
-    prix: "" },
+    prix: "", photo: "photos/domaine-pierre.jpg", cadre: "100% 50%" },
   { nom: "Tirages", nom_en: "Prints", nom_de: "Abzüge", nom_it: "Stampe",
     texte: "Une photo de la galerie vous plaît ? Je la fais tirer pour vous, au format de votre choix.",
     texte_en: "Like a photo from the gallery? I'll have it printed for you, in the size you choose.",
     texte_de: "Gefällt Ihnen ein Foto aus der Galerie? Ich lasse es für Sie drucken, im Format Ihrer Wahl.",
     texte_it: "Vi piace una foto della galleria? La faccio stampare per voi, nel formato che preferite.",
-    prix: "" },
+    prix: "", photo: "photos/hotel-chateau.jpg", tirage: true },
 ];

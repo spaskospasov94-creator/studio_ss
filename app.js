@@ -173,8 +173,17 @@
 
     $("svc").innerHTML = SVC.map((v, i) =>
       `<li><a href="#contact" data-svc="${i}" aria-label="${esc(t("service.ask") + " : " + tr(v, "nom"))}">` +
+      `<span class="shot${v.tirage ? " print" : ""}"><img alt="" loading="lazy" decoding="async"></span>` +
       `<h3>${esc(tr(v, "nom"))}</h3><p>${esc(tr(v, "texte"))}</p><span class="price">${esc(tr(v, "prix") || t("price.ask"))}</span>` +
       `<span class="go">${ICON_GO}</span></a></li>`).join("");
+    // une photo par séance : « photo » (photos.js), sinon la première de la catégorie
+    [...$("svc").querySelectorAll(".shot")].forEach((box, i) => {
+      const v = SVC[i], p = items.find((x) => x.src && x.src === v.photo) || items.find((x) => x.categorie === v.nom) || items[0];
+      if (!p) { box.remove(); return; }
+      const im = box.firstElementChild;
+      im.style.objectPosition = v.cadre || p.cadre || "";
+      setSrc(im, p, "(max-width: 900px) 92vw, 340px");
+    });
     $("seances").hidden = !SVC.length;
     const sel = $("f-subject"), keep = sel.value;
     sel.innerHTML = [...SVC.map((v) => tr(v, "nom")), t("f.other")].map((n) => `<option>${esc(n)}</option>`).join("");
@@ -297,20 +306,54 @@
     $("grid").innerHTML = shown.map((p, i) =>
       `<button class="tile" type="button" data-i="${i}" aria-label="${esc(t("tile.open", title(p)))}"><img ${imgAttrs(p)}><span class="cap">${capHTML(p)}</span></button>`).join("")
       || `<p class="empty">${esc(t("grid.empty"))}</p>`;
-    for (const tile of $("grid").children) {
-      const p = shown[+tile.dataset.i];
-      if (!p) continue;
-      // rangées justifiées : chaque photo garde ses proportions (CSSOM, autorisé par la politique de sécurité)
-      if (p.w && p.h) tile.style.setProperty("--r", (p.w / p.h).toFixed(4));
+    layoutGrid();
+  }
+  // Rangées justifiées : chaque photo garde ses proportions et chaque rangée remplit toute la largeur.
+  // On cherche le découpage le plus proche d'une alternance grande rangée / rangée normale, sans trou à la fin.
+  const ratio = (p) => (p.w && p.h ? p.w / p.h : 1.5);
+  let gridW = 0;
+  function layoutGrid() {
+    const grid = $("grid"), tiles = [...grid.querySelectorAll(".tile")], n = tiles.length;
+    gridW = grid.clientWidth;
+    if (!n || !gridW) return;
+    const phone = gridW < 700;
+    const goals = (phone ? [0.95, 0.62] : gridW < 1100 ? [0.56, 0.4] : [0.42, 0.31]).map((k) => k * gridW);
+    // best[i][k] : meilleur découpage des i premières photos, la rangée suivante visant goals[k]
+    const best = Array.from({ length: n + 1 }, () => [null, null]);
+    best[0][0] = { cost: 0 };
+    for (let i = 0; i < n; i++) for (const k of [0, 1]) {
+      if (!best[i][k]) continue;
+      let sum = 0;
+      for (let j = i; j < n && j < i + 6; j++) {
+        sum += ratio(shown[j]);
+        const cost = best[i][k].cost + Math.log(gridW / sum / goals[k]) ** 2, next = best[j + 1][1 - k];
+        if (!next || cost < next.cost) best[j + 1][1 - k] = { cost, from: i, k };
+      }
     }
+    const rows = [];
+    let end = best[n][0] && (!best[n][1] || best[n][0].cost <= best[n][1].cost) ? 0 : 1;
+    for (let i = n; i > 0;) { const b = best[i][end]; rows.unshift([b.from, i]); i = b.from; end = b.k; }
+    const focused = document.activeElement;
+    grid.replaceChildren(...rows.map(([from, to]) => {
+      const row = document.createElement("div"), set = tiles.slice(from, to);
+      row.className = "row";
+      const sum = set.reduce((s, _, i) => s + ratio(shown[from + i]), 0);
+      // très peu de photos : la rangée ne devient pas plus haute que l'écran
+      row.style.maxWidth = Math.round(sum * Math.max(goals[0] * 1.35, 320)) + "px";
+      set.forEach((tile, i) => tile.style.setProperty("--r", ratio(shown[from + i]).toFixed(4)));
+      row.append(...set);
+      return row;
+    }));
+    if (tiles.includes(focused)) focused.focus({ preventScroll: true });
     // largeurs lues d'un coup, une fois les rangées en place, puis chargement
-    const tiles = [...$("grid").querySelectorAll(".tile")], widths = tiles.map((x) => Math.ceil(x.clientWidth));
+    const widths = tiles.map((x) => Math.ceil(x.clientWidth));
     tiles.forEach((tile, i) => {
-      const im = tile.querySelector("img");
-      setSrc(im, shown[i], `auto, ${widths[i]}px`);
+      const im = tile.querySelector("img"), sizes = `auto, ${widths[i]}px`;
+      if (im.hasAttribute("src")) im.sizes = sizes; else setSrc(im, shown[i], sizes);
       if (im.complete && im.naturalWidth) tile.classList.add("in");
     });
   }
+  new ResizeObserver(() => { if ($("grid").clientWidth !== gridW) layoutGrid(); }).observe($("grid"));
 
   // ── Plein écran ──
   const lb = $("lb");
@@ -369,7 +412,7 @@
     const p = shown[+tile.dataset.i];
     if (p && !p.w && e.target.naturalWidth) {
       p.w = e.target.naturalWidth; p.h = e.target.naturalHeight;
-      tile.style.setProperty("--r", (p.w / p.h).toFixed(4));
+      layoutGrid();
     }
   }, true);
   $("grid").addEventListener("click", (e) => {

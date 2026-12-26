@@ -17,16 +17,17 @@ The dark photographer portfolio, done straight: the photograph is the page. Chro
 
 ## Type
 One family, Archivo (variable weight 100–900, width 62–125 %), self-hosted in `fonts/`.
-- Display (`--wide`, width 125 %, uppercase): name 800 at clamp(44px, 8.4vw, 96px); section titles 700 at clamp(28px, 4.2vw, 52px); service names 700 at 20–28px.
+- Display (`--wide`, width 125 %, uppercase): name 800 at clamp(32px, 5.6vw, 92px); section titles 700 at clamp(28px, 4.2vw, 52px); panel titles 700 at 17–32px. Capitals stop there.
+- Service names and "Comment ça se passe": normal width, sentence case, 600 at 21–28px.
 - Text (`--text`, normal width): body 17px/1.6, leads 18px, labels 14–15px.
 - Metric-matched fallbacks (`Archivo Fallback`, `Archivo Wide Fallback`) keep text still while the font loads.
 
 ## Layout
-- Gutter `--pad: max(5vw, 18px)`; sections 72–144px vertical padding; square corners everywhere.
+- Gutter `--pad: max(5vw, 18px)`; sections 64–112px vertical padding; square corners everywhere. Photos run edge to edge, `--gap` (4–8px) between them.
 - Opening: name, line and booking button, then category panels: a large one on the left, two stacked on the right (single column on phones, first one taller); title and keywords bottom-left on a dark gradient. Panels stay dark in the light theme.
-- Gallery: justified rows (flex, each tile `--r` = width/height), row height clamp(200px, 22vw, 320px), 128px on phones.
-- Séances: rows, not cards (name · text · price · arrow), whole row links to the form and preselects the subject.
-- About and Contact: 5/6 split, single column under 900px.
+- Gallery: full-width justified rows, no crop, no hole at the end. `layoutGrid()` picks the row breaks closest to a tall row / normal row rhythm (42 % / 31 % of the width; taller on tablets and phones).
+- Séances: rows, not cards (photo · name · text and price · arrow; two columns on tablets, stacked on phones). Photo set by `photo` in `SERVICES`; `tirage: true` shows it as a print with a white margin. Whole row links to the form and preselects the subject.
+- About and Contact: 5/6 split, single column under 900px. The portrait touches the left edge and fills its section.
 
 ## Motion
 - Opening (the one authored moment): name rises out of a mask, panels unveil top-down one after the other (80ms apart).
