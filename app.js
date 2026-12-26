@@ -308,50 +308,102 @@
       || `<p class="empty">${esc(t("grid.empty"))}</p>`;
     layoutGrid();
   }
-  // Rangées justifiées : chaque photo garde ses proportions et chaque rangée remplit toute la largeur.
-  // On cherche le découpage le plus proche d'une alternance grande rangée / rangée normale, sans trou à la fin.
+  // Galerie superposée : les photos vont par scènes de trois (deux sur téléphone), chacune posée sur le bord
+  // de sa voisine. On essaie toutes les dispositions et on garde celle qui laisse les sujets visibles
+  // (« sujet » dans photos.js) avec le moins de vide. Unités : largeur de la galerie = 1.
   const ratio = (p) => (p.w && p.h ? p.w / p.h : 1.5);
+  const subject = (p) => {
+    const v = String(p.sujet || "").trim().split(/[\s,]+/).map(Number);
+    return v.length === 4 && v.every(Number.isFinite) ? v.map((n) => n / 100) : [0.25, 0.15, 0.75, 0.75];
+  };
+  const orders = (n) => (n === 1 ? [[0]] : n === 2 ? [[0, 1], [1, 0]] : [[0, 1, 2], [2, 1, 0], [1, 0, 2], [0, 2, 1], [1, 2, 0], [2, 0, 1]]);
+  const cross = (a, b) => [Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)];
+  // part du sujet de « under » cachée par « over »
+  function hidden(under, over) {
+    const [l, t0, r, b] = under.s, slip = 0.02; // marge pour le glissement au défilement
+    const box = { x: under.x + l * under.w, y: under.y + t0 * under.h - slip, w: (r - l) * under.w, h: (b - t0) * under.h + 2 * slip };
+    const [cx, cy] = cross(box, over);
+    return cx > 0 && cy > 0 ? (cx * cy) / (box.w * box.h) : 0;
+  }
+  const DROPS = { 1: [[0]], 2: [[0, 0.22], [0.22, 0], [0, 0.4], [0.4, 0]], 3: [[0, 0.2, 0.06], [0.16, 0, 0.26], [0.26, 0.1, 0], [0.06, 0.24, 0], [0, 0.12, 0.3], [0.2, 0, 0.1]] };
+  function scenes(list, phone) {
+    const size = phone ? 2 : 3, gap = phone ? 0.05 : 0.03, placed = [];
+    let rest = list.map((p, i) => ({ i, r: ratio(p), s: subject(p) })), last = -1, side = 0;
+    while (rest.length) {
+      const n = rest.length % size === 1 && rest.length > 1 && !phone ? 2 : Math.min(size, rest.length), set = rest.slice(0, n);
+      rest = rest.slice(n);
+      let best = null;
+      const floor = placed.reduce((m, q) => Math.max(m, q.y + q.h), 0);
+      const attempt = (tiles, cost, drop) => {
+        // devant ou derrière : chaque paire voisine est essayée dans les deux sens
+        for (let z = 0; z < 1 << (n - 1); z++) {
+          let c = cost;
+          const t1 = tiles.map((q) => ({ ...q, z: 1 }));
+          for (let k = 1; k < n; k++) t1[k].z = t1[k - 1].z + (z >> (k - 1) & 1 ? 1 : -1);
+          for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
+            const [cx, cy] = cross(t1[a], t1[b]), on = cx > 0 && cy > 0;
+            if (b > a + 1) { if (on) c += 5; continue; }
+            if (!on) { c += 3; continue; }
+            const [under, over] = t1[a].z < t1[b].z ? [t1[a], t1[b]] : [t1[b], t1[a]];
+            c += 40 * hidden(under, over);
+            // celle de derrière doit dépasser en haut ou en bas, sinon on croit voir deux photos côte à côte
+            const peek = Math.max(over.y - under.y, under.y + under.h - over.y - over.h);
+            c += Math.max(0, (phone ? 0.09 : 0.06) - peek) * 30;
+            const part = cx * cy / Math.min(under.w * under.h, over.w * over.h);
+            c += Math.max(0, 0.07 - part) * 8 + Math.max(0, part - 0.2) * 8;
+          }
+          // la scène remonte dans les creux de la précédente, sans la toucher
+          let lift = placed.length ? -Infinity : 0;
+          for (const q of placed) for (const u of t1) if (u.x < q.x + q.w + gap / 2 && q.x < u.x + u.w + gap / 2) lift = Math.max(lift, q.y + q.h + gap - u.y);
+          if (!Number.isFinite(lift)) lift = floor;
+          c += (Math.max(...t1.map((q) => q.y + q.h)) + lift - floor) * 1.1 + (drop === last ? 0.25 : 0);
+          if (!best || c < best.c) best = { c, drop, t: t1.map((q) => ({ ...q, y: q.y + lift, front: q.z > Math.min(...t1.map((u) => u.z)) })) };
+        }
+      };
+      const area = phone ? [0.4, 0.27] : [0.21, 0.1, 0.075];
+      for (const [oi, order] of orders(n).entries()) for (const sizes of orders(n)) {
+        const row = order.map((k, x) => ({ ...set[k], w: Math.sqrt(area[sizes[x]] * set[k].r) }));
+        for (const over of n === 1 ? [0] : phone ? [0.07, 0.11] : [0.04, 0.065]) {
+          // une photo seule reste raisonnable ; sinon la scène va presque d'un bord à l'autre
+          const wide = n === 1 ? Math.min(1, (phone ? 0.92 : 0.46) * Math.sqrt(set[0].r)) : phone ? 1 : 0.95;
+          const k = (wide + over * (n - 1)) / row.reduce((m, q) => m + q.w, 0);
+          for (const [d, drop] of DROPS[n].entries()) {
+            let x = side ? 1 - wide : 0;
+            const tiles = row.map((q, m) => {
+              const w = q.w * k, h = w / q.r, tile = { ...q, x, y: drop[m] * (phone ? 0.8 : 0.75), w, h };
+              x += w - over;
+              return tile;
+            });
+            attempt(tiles, oi * 0.03, d);
+          }
+        }
+        // téléphone : deux photos en escalier, plus grandes, dès qu'il y a un format paysage
+        if (phone && n === 2 && set.some((q) => q.r > 1)) for (const flip of [0, 1]) for (const dip of [0.1, 0.16]) {
+          const [a, b] = order.map((k) => set[k]), wa = a.r > 1 ? 0.88 : 0.6, wb = b.r > 1 ? 0.8 : 0.52;
+          attempt([{ ...a, x: flip ? 1 - wa : 0, y: 0, w: wa, h: wa / a.r }, { ...b, x: flip ? 0 : 1 - wb, y: wa / a.r - dip, w: wb, h: wb / b.r }], oi * 0.03, 9);
+        }
+      }
+      placed.push(...best.t);
+      last = best.drop;
+      side = 1 - side;
+    }
+    return placed;
+  }
   let gridW = 0;
   function layoutGrid() {
-    const grid = $("grid"), tiles = [...grid.querySelectorAll(".tile")], n = tiles.length;
+    const grid = $("grid"), tiles = [...grid.querySelectorAll(".tile")];
     gridW = grid.clientWidth;
-    if (!n || !gridW) return;
-    const phone = gridW < 700;
-    const goals = (phone ? [0.95, 0.62] : gridW < 1100 ? [0.56, 0.4] : [0.42, 0.31]).map((k) => k * gridW);
-    // best[i][k] : meilleur découpage des i premières photos, la rangée suivante visant goals[k]
-    const best = Array.from({ length: n + 1 }, () => [null, null]);
-    best[0][0] = { cost: 0 };
-    for (let i = 0; i < n; i++) for (const k of [0, 1]) {
-      if (!best[i][k]) continue;
-      let sum = 0;
-      for (let j = i; j < n && j < i + 6; j++) {
-        sum += ratio(shown[j]);
-        const cost = best[i][k].cost + Math.log(gridW / sum / goals[k]) ** 2, next = best[j + 1][1 - k];
-        if (!next || cost < next.cost) best[j + 1][1 - k] = { cost, from: i, k };
-      }
-    }
-    const rows = [];
-    let end = best[n][0] && (!best[n][1] || best[n][0].cost <= best[n][1].cost) ? 0 : 1;
-    for (let i = n; i > 0;) { const b = best[i][end]; rows.unshift([b.from, i]); i = b.from; end = b.k; }
-    const focused = document.activeElement;
-    grid.replaceChildren(...rows.map(([from, to]) => {
-      const row = document.createElement("div"), set = tiles.slice(from, to);
-      row.className = "row";
-      const sum = set.reduce((s, _, i) => s + ratio(shown[from + i]), 0);
-      // très peu de photos : la rangée ne devient pas plus haute que l'écran
-      row.style.maxWidth = Math.round(sum * Math.max(goals[0] * 1.35, 320)) + "px";
-      set.forEach((tile, i) => tile.style.setProperty("--r", ratio(shown[from + i]).toFixed(4)));
-      row.append(...set);
-      return row;
-    }));
-    if (tiles.includes(focused)) focused.focus({ preventScroll: true });
-    // largeurs lues d'un coup, une fois les rangées en place, puis chargement
-    const widths = tiles.map((x) => Math.ceil(x.clientWidth));
-    tiles.forEach((tile, i) => {
-      const im = tile.querySelector("img"), sizes = `auto, ${widths[i]}px`;
-      if (im.hasAttribute("src")) im.sizes = sizes; else setSrc(im, shown[i], sizes);
+    if (!tiles.length) { grid.style.height = ""; return; }
+    if (!gridW) return;
+    const placed = scenes(shown, gridW < 700), px = (v) => Math.round(v * gridW) + "px";
+    grid.style.height = px(Math.max(...placed.map((q) => q.y + q.h)));
+    for (const q of placed) {
+      const tile = tiles[q.i], im = tile.querySelector("img"), sizes = `auto, ${Math.ceil(q.w * gridW)}px`;
+      Object.assign(tile.style, { left: px(q.x), top: px(q.y), width: px(q.w), height: px(q.h), zIndex: q.z + 3 });
+      tile.classList.toggle("front", q.front);
+      if (im.hasAttribute("src")) im.sizes = sizes; else setSrc(im, shown[q.i], sizes);
       if (im.complete && im.naturalWidth) tile.classList.add("in");
-    });
+    }
   }
   new ResizeObserver(() => { if ($("grid").clientWidth !== gridW) layoutGrid(); }).observe($("grid"));
 

@@ -25,13 +25,14 @@ One family, Archivo (variable weight 100–900, width 62–125 %), self-hosted i
 ## Layout
 - Gutter `--pad: max(5vw, 18px)`; sections 64–112px vertical padding; square corners everywhere. Photos run edge to edge, `--gap` (4–8px) between them.
 - Opening: name, line and booking button, then category panels: a large one on the left, two stacked on the right (single column on phones, first one taller); title and keywords bottom-left on a dark gradient. Panels stay dark in the light theme.
-- Gallery: full-width justified rows, no crop, no hole at the end. `layoutGrid()` picks the row breaks closest to a tall row / normal row rhythm (42 % / 31 % of the width; taller on tablets and phones).
+- Gallery: overlapping collage, no crop. `scenes()` groups photos by three (two on phones), tries every arrangement and keeps the one that leaves subjects visible (`sujet` in `photos.js`), shows a clear corner and wastes least space. Front photos are cut out by a line in the page colour. Scenes alternate between the left and right edge.
 - Séances: rows, not cards (photo · name · text and price · arrow; two columns on tablets, stacked on phones). Photo set by `photo` in `SERVICES`; `tirage: true` shows it as a print with a white margin. Whole row links to the form and preselects the subject.
 - About and Contact: 5/6 split, single column under 900px. The portrait touches the left edge and fills its section.
 
 ## Motion
 - Opening (the one authored moment): name rises out of a mask, panels unveil top-down one after the other (80ms apart).
 - Panels: photos of each category crossfade (1.2s), one panel at a time every 2.4s; stops off screen, in background tabs and with the pause button.
+- Gallery: front photos drift 18px on scroll (computers only, CSS `view()` timeline); the photo under the cursor or focus comes to the front.
 - Gallery → full screen: the tile morphs into the viewer and back (View Transitions, 0.42s); filters crossfade the same way.
 - Images fade in as they load. Menu (phones) wipes down with a 40ms link stagger.
 - `prefers-reduced-motion`: everything off, panels stay on their first photo.

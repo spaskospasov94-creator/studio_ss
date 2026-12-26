@@ -213,14 +213,24 @@ code { font-size: .92em; }
 .filters button[aria-pressed=true]::after { transform: scaleX(1); }
 .filters button sup { font-size: 11px; color: var(--muted); margin-left: 3px; }
 @media (hover: hover) and (pointer: fine) { .filters button:hover { color: var(--ink); } }
-#galerie { padding-left: 0; padding-right: 0; padding-bottom: 0; }
+#galerie { padding-left: 0; padding-right: 0; }
 #galerie .s-head { padding: 0 max(var(--pad), env(safe-area-inset-right, 0px)) 0 max(var(--pad), env(safe-area-inset-left, 0px)); margin-bottom: clamp(24px, 2.6vw, 40px); }
-.grid, .row { display: flex; gap: var(--gap); }
-.grid { flex-direction: column; }
+/* Photos superposées : app.js calcule la place de chacune ; un liseré de la couleur du fond découpe celle de devant */
+.grid { position: relative; isolation: isolate; }
 .tile {
-  --r: 1.5; position: relative; flex: var(--r) 1 0; aspect-ratio: var(--r);
-  padding: 0; border: 0; background: var(--panel); cursor: zoom-in; overflow: hidden;
+  position: absolute; padding: 0; border: 0; background: var(--panel); cursor: zoom-in; overflow: hidden;
+  box-shadow: 0 0 0 clamp(4px, .55vw, 10px) var(--bg);
 }
+/* La photo visée passe devant, entière */
+.tile:focus-visible { z-index: 9 !important; }
+@media (hover: hover) and (pointer: fine) { .tile:hover { z-index: 9 !important; } }
+/* Au défilement, les photos de devant glissent un peu plus vite que les autres */
+@supports (animation-timeline: view()) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .tile.front { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes drift { from { translate: 0 18px; } to { translate: 0 -18px; } }
 .tile img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease, transform .9s var(--ease-out); }
 .tile.in img { opacity: 1; }
 .tile .cap {
