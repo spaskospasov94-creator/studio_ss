@@ -30,6 +30,8 @@ const SITE = {
   portrait: "photos/portrait-spasko-spasov.jpg",
   // Photo de la galerie affichée dans « À propos » tant que le portrait est vide
   photoApropos: "photos/poneys-enfants.jpg",
+  // Grande photo pleine largeur avant « Écrivez-moi » (vide : pas de photo)
+  photoPleine: "photos/domaine-pierre.jpg",
   // Ordre des photos dans l'animation d'ouverture (la galerie suit l'ordre de la liste PHOTOS).
   // Une photo absente d'ici reste dans la galerie sans passer dans l'animation. Liste vide : toutes défilent.
   animation: [
@@ -144,7 +146,7 @@ const SERVICES = [
     texte_en: "Places, architecture, travel, creative images: what I photograph for the love of it. An idea to create together? Let's talk.",
     texte_de: "Orte, Architektur, Reisen, kreative Bilder: was ich aus Leidenschaft fotografiere. Eine gemeinsame Idee? Sprechen wir darüber.",
     texte_it: "Luoghi, architettura, viaggi, immagini creative: ciò che fotografo per passione. Un'idea da realizzare insieme? Parliamone.",
-    prix: "", photo: "photos/domaine-pierre.jpg", cadre: "100% 50%" },
+    prix: "", photo: "photos/village-cotier.jpg" },
   { nom: "Tirages", nom_en: "Prints", nom_de: "Abzüge", nom_it: "Stampe",
     texte: "Une photo de la galerie vous plaît ? Je la fais tirer pour vous, au format de votre choix.",
     texte_en: "Like a photo from the gallery? I'll have it printed for you, in the size you choose.",
