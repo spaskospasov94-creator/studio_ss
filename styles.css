@@ -173,7 +173,7 @@ code { font-size: .92em; }
 .sig .line > span { display: block; white-space: nowrap; animation: line-up .8s var(--ease-expo) .05s both, zoom 1.5s var(--ease-expo) .15s both; }
 @keyframes line-up { from { transform: translateY(105%); } }
 @keyframes zoom { from { font-stretch: 62%; font-weight: 500; } }
-.sub { margin: 14px 0 0; max-width: 40em; color: var(--soft); font: 500 clamp(19px, 1.6vw, 24px)/1.35 var(--voice); text-wrap: pretty; }
+.sub { margin: 14px 0 0; max-width: 40em; color: var(--soft); font: 500 clamp(19px, 1.6vw, 24px)/1.35 var(--voice); text-wrap: pretty; white-space: pre-line; }
 .actions { display: flex; align-items: center; gap: 12px; }
 .sub { animation: rise .8s var(--ease-expo) .45s both; }
 .actions { animation: rise .8s var(--ease-expo) .6s both; }
