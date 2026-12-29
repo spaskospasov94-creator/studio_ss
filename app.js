@@ -165,24 +165,23 @@
     if (portrait) { setSrc($("about-img"), portrait, "(max-width: 900px) 92vw, 40vw"); $("about-img").alt = SITE.portrait ? (SITE.responsable || name) : alt(portrait); }
     $("about-text").textContent = tr(SITE, "apropos") || t("about.default");
 
-    const facts = [];
-    if (SITE.ville) facts.push([t("about.where"), esc(tr(SITE, "ville"))]);
-    facts.push([t("about.what"), esc(t("about.subjects"))]);
-    if (SITE.instagram) facts.push([t("about.find"), igLink("")]);
-    $("facts").innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("");
+    const prenom = (SITE.responsable || "").trim().split(/\s+/)[0];
+    $("a-titre").textContent = prenom ? t("about.hello", prenom) : t("about.title");
+    $("about-ig").innerHTML = SITE.instagram ? `${esc(t("about.ig"))} ${igLink("")}` : "";
+    $("f-msg").placeholder = t("f.hello");
 
     $("svc").innerHTML = SVC.map((v, i) =>
       `<li><a href="#contact" data-svc="${i}" aria-label="${esc(t("service.ask") + " : " + tr(v, "nom"))}">` +
       `<span class="shot${v.tirage ? " print" : ""}"><img alt="" loading="lazy" decoding="async"></span>` +
-      `<h3>${esc(tr(v, "nom"))}</h3><p>${esc(tr(v, "texte"))}</p><span class="price">${esc(tr(v, "prix") || t("price.ask"))}</span>` +
-      `<span class="go">${ICON_GO}</span></a></li>`).join("");
+      `<h3>${esc(tr(v, "nom"))}<span class="go">${ICON_GO}</span></h3><p>${esc(tr(v, "texte"))}</p>` +
+      (tr(v, "prix") ? `<span class="price">${esc(tr(v, "prix"))}</span>` : "") + `</a></li>`).join("");
     // une photo par séance : « photo » (photos.js), sinon la première de la catégorie
     [...$("svc").querySelectorAll(".shot")].forEach((box, i) => {
       const v = SVC[i], p = items.find((x) => x.src && x.src === v.photo) || items.find((x) => x.categorie === v.nom) || items[0];
       if (!p) { box.remove(); return; }
       const im = box.firstElementChild;
       im.style.objectPosition = v.cadre || p.cadre || "";
-      setSrc(im, p, "(max-width: 900px) 92vw, 340px");
+      setSrc(im, p, "(max-width: 600px) 92vw, 44vw");
     });
     $("seances").hidden = !SVC.length;
     const sel = $("f-subject"), keep = sel.value;

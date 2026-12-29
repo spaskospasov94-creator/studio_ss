@@ -16,9 +16,9 @@ The dark photographer portfolio, done straight: the photograph is the page. Chro
 | `--err` | #ffb09e | form errors |
 
 ## Type
-One family, Archivo (variable weight 100–900, width 62–125 %), self-hosted in `fonts/`.
-- Display (`--wide`, width 125 %, uppercase): name 800 at clamp(32px, 5.6vw, 92px); section titles 700 at clamp(28px, 4.2vw, 52px); panel titles 700 at 17–32px. Capitals stop there.
-- Service names and "Comment ça se passe": normal width, sentence case, 600 at 21–28px.
+Two voices. Archivo (variable weight 100–900, width 62–125 %) for the name and the interface; Alegreya (`--voice`, weight 400–900, drawn with a pen) for everything Spasko says. Both self-hosted in `fonts/`.
+- Name (`--wide`, width 125 %, uppercase 800, clamp(32px, 5.6vw, 92px)): the only capitals on the site.
+- Section titles: Alegreya 700, sentence case, clamp(38px, 4.8vw, 68px). Panel titles 23–44px. Statements (opening line, steps, about) 500 at 19–27px.
 - Text (`--text`, normal width): body 17px/1.6, leads 18px, labels 14–15px.
 - Metric-matched fallbacks (`Archivo Fallback`, `Archivo Wide Fallback`) keep text still while the font loads.
 
@@ -26,7 +26,8 @@ One family, Archivo (variable weight 100–900, width 62–125 %), self-hosted i
 - Gutter `--pad: max(5vw, 18px)`; sections 64–112px vertical padding; square corners everywhere. Photos run edge to edge, `--gap` (4–8px) between them.
 - Opening: name, line and booking button, then category panels: a large one on the left, two stacked on the right (single column on phones, first one taller); title and keywords bottom-left on a dark gradient. Panels stay dark in the light theme.
 - Gallery: overlapping collage, no crop. `scenes()` groups photos by three (two on phones), tries every arrangement and keeps the one that leaves subjects visible (`sujet` in `photos.js`), shows a clear corner and wastes least space. Front photos are cut out by a line in the page colour. Scenes alternate between the left and right edge.
-- Séances: rows, not cards (photo · name · text and price · arrow; two columns on tablets, stacked on phones). Photo set by `photo` in `SERVICES`; `tirage: true` shows it as a print with a white margin. Whole row links to the form and preselects the subject.
+- Séances: two staggered columns, each photo in its own format (one on phones), no repeated price line: `prix` shows only when filled in. `tirage: true` shows the photo as a white-bordered print, tilted 2 degrees. The whole block links to the form and preselects the subject. The steps are told in one paragraph, never numbered.
+- Texts speak in the first person; no data tables or label/value lists on the home page. `typo()` in `i18n.js` handles apostrophes and French spaces.
 - About and Contact: 5/6 split, single column under 900px. The portrait touches the left edge and fills its section.
 
 ## Motion
@@ -38,7 +39,7 @@ One family, Archivo (variable weight 100–900, width 62–125 %), self-hosted i
 - `prefers-reduced-motion`: everything off, panels stay on their first photo.
 
 ## Components
-`.btn` (accent fill) and `.btn.ghost` (outline on photo); `.ico` 48px round tool buttons; `.lang` menu; `.field` inputs 52px, accent border on focus, `aria-invalid` errors under the field.
+`.btn` (accent fill) and `.btn.ghost` (outline on photo); `.ico` 48px round tool buttons; `.lang` menu; `.field` inputs 52px, a single line below, accent on focus, `aria-invalid` errors under the field.
 
 ## Assets and provenance
 - `img/logo-*.png`, favicons: the owner's camera logo (supplied by the owner, recoloured).

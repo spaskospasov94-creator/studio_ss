@@ -31,12 +31,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=20261223">
-<link rel="stylesheet" href="styles.css?v=20261227">
-<script src="theme.js?v=20261223"></script>
-<link rel="preload" href="i18n.js?v=20261223" as="script">
-<link rel="preload" href="photos.js?v=20261229" as="script">
-<link rel="preload" href="app.js?v=20261227" as="script">
+<link rel="stylesheet" href="fonts/fonts.css?v=20261230">
+<link rel="stylesheet" href="styles.css?v=20261230">
+<script src="theme.js?v=20261230"></script>
+<link rel="preload" href="i18n.js?v=20261230" as="script">
+<link rel="preload" href="photos.js?v=20261230" as="script">
+<link rel="preload" href="app.js?v=20261230" as="script">
 <!-- Fiche pour Google (lue par les moteurs de recherche, jamais exécutée). -->
 <script type="application/ld+json">
 {
@@ -118,7 +118,7 @@
     <div class="hero-head">
       <div>
         <h1 class="sig" id="sig"><span class="line"><span>Spasko Spasov</span></span></h1>
-        <p class="sub" id="sub">Photographe à Froideville, Suisse. Famille, maternité, événements et architecture.</p>
+        <p class="sub" id="sub">Photographe à Froideville, Suisse. J'aime photographier les familles, les futures mamans, les fêtes et les vieilles pierres.</p>
       </div>
       <div class="actions">
         <button class="ico play" id="play" type="button" aria-label="Mettre le diaporama en pause" data-i18n-aria="hero.pause">
@@ -133,7 +133,7 @@
 
   <section class="band" id="galerie" aria-labelledby="g-titre">
     <div class="s-head">
-      <h2 id="g-titre" data-i18n="gallery.title">Galerie</h2>
+      <h2 id="g-titre" data-i18n="gallery.title">Mes photos</h2>
       <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie" data-i18n-aria="filters.aria"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -141,25 +141,22 @@
 
   <section class="band services" id="seances" aria-labelledby="s-titre">
     <div class="s-head stack">
-      <h2 id="s-titre" data-i18n="services.title">Séances et tirages</h2>
+      <h2 id="s-titre" data-i18n="services.title">Et si on faisait des photos ?</h2>
       <p class="lead" data-i18n="services.lead">Chaque projet est différent, du petit portrait à la grande fête. Décrivez-moi votre idée : je vous propose un prix adapté à l'ampleur du projet.</p>
     </div>
     <ul class="svc" id="svc"></ul>
-    <h3 class="steps-title" data-i18n="steps.title">Comment ça se passe</h3>
-    <ol class="steps">
-      <li><h4 data-i18n="steps.1.t">Vous m'écrivez</h4><p data-i18n="steps.1.p">Racontez-moi votre idée, avec une date si vous en avez une.</p></li>
-      <li><h4 data-i18n="steps.2.t">Je vous fais une offre</h4><p data-i18n="steps.2.p">Le prix dépend de l'ampleur du projet. Vous le connaissez avant de vous décider.</p></li>
-      <li><h4 data-i18n="steps.3.t">On prépare la séance</h4><p data-i18n="steps.3.p">Le lieu, le moment et le nombre de photos se décident ensemble.</p></li>
-      <li><h4 data-i18n="steps.4.t">Vous recevez vos photos</h4><p data-i18n="steps.4.p">Je les trie, je les retouche et je vous les envoie dans le délai convenu.</p></li>
-    </ol>
+    <div class="steps">
+      <h3 data-i18n="steps.title">Comment ça se passe</h3>
+      <p data-i18n="steps.text">Racontez-moi votre idée, avec une date si vous en avez une. Je vous fais une offre, et vous connaissez le prix avant de vous décider. Ensuite on choisit ensemble le lieu, le moment et le nombre de photos. Après la séance, je trie, je retouche et je vous envoie vos images dans le délai convenu.</p>
+    </div>
   </section>
 
   <section class="band about" id="apropos" aria-labelledby="a-titre">
     <figure class="portrait"><img id="about-img" loading="lazy" decoding="async" alt="" width="1200" height="1500"></figure>
     <div class="about-body">
-      <h2 id="a-titre" data-i18n="about.title">À propos</h2>
+      <h2 id="a-titre">Bonjour, moi c'est Spasko</h2>
       <p class="about-text" id="about-text">Chaque image de ce site est un moment que j'ai eu envie de garder et de partager : une lumière, un lieu, une atmosphère. Merci de prendre le temps de les regarder. Bonne visite !</p>
-      <dl class="facts" id="facts"></dl>
+      <p class="about-ig" id="about-ig"></p>
     </div>
   </section>
 
@@ -196,7 +193,7 @@
       <!-- Piège à robots : case invisible, jamais cochée par le remplissage automatique -->
       <div class="hp" aria-hidden="true"><label for="f-bot">Ne pas cocher</label><input id="f-bot" name="botcheck" type="checkbox" tabindex="-1"></div>
       <div class="field wide send">
-        <button class="btn" type="submit" id="f-send" data-i18n="f.send">Envoyer ma demande</button>
+        <button class="btn" type="submit" id="f-send" data-i18n="f.send">Envoyer mon message</button>
         <p class="note" data-i18n="f.note">Votre demande m'arrive par e-mail, via le service Web3Forms.</p>
         <a class="note-link" href="confidentialite.html#donnees" data-i18n="f.privacy">Confidentialité</a>
         <p class="done" id="f-done" role="status"></p>
@@ -280,8 +277,8 @@
   </button>
 </dialog>
 
-<script src="i18n.js?v=20261223"></script>
-<script src="photos.js?v=20261229"></script>
-<script src="app.js?v=20261227"></script>
+<script src="i18n.js?v=20261230"></script>
+<script src="photos.js?v=20261230"></script>
+<script src="app.js?v=20261230"></script>
 </body>
 </html>
