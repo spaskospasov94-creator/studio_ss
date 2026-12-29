@@ -31,8 +31,9 @@ Two voices. Archivo (variable weight 100–900, width 62–125 %) for the name a
 - About and Contact: 5/6 split, single column under 900px. The portrait touches the left edge and fills its section.
 
 ## Motion
-- Opening (the one authored moment): name rises out of a mask, panels unveil top-down one after the other (80ms apart).
-- Panels: photos of each category crossfade (1.2s), one panel at a time every 2.4s; stops off screen, in background tabs and with the pause button.
+- Opening (the one authored moment, about 2s): the name widens like a zoom (Archivo width 62 → 125 %) while the main photo opens as a seven-blade aperture, ember first, photo as soon as it is loaded (`iris()`, `opening()` in `app.js`); the two other panels slide in from the right, captions follow.
+- Scroll: titles and texts rise once, session photos unveil from below, the print is laid down and settles at its tilt (`.rev` → `.seen`). Without script nothing is hidden.
+- Panels: the shown photo advances slowly (1 → 1.06 in 8s); photos of each category crossfade (1.2s), one panel at a time every 2.4s; stops off screen, in background tabs and with the pause button.
 - Gallery: front photos drift 18px on scroll (computers only, CSS `view()` timeline); the photo under the cursor or focus comes to the front.
 - Gallery → full screen: the tile morphs into the viewer and back (View Transitions, 0.42s); filters crossfade the same way.
 - Images fade in as they load. Menu (phones) wipes down with a 40ms link stagger.

@@ -703,5 +703,49 @@ const SERVICES = ${JSON.stringify(SVC, null, 2)};
     $("ed-msg").textContent = "Modifications annulées : retour au contenu de photos.js.";
   });
 
+  // ── Ouverture et apparitions ──
+  // La grande photo s'ouvre comme un diaphragme : la braise d'abord, la photo dès qu'elle est chargée.
+  function iris(el, w, h, options) {
+    const N = 7, R = Math.hypot(w, h) / 2 / Math.cos(Math.PI / N) + 2, frames = [];
+    for (let f = 0; f <= 32; f++) {
+      const x = f / 32, p = x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, r = R * p, spin = (p - 1) * 1.5;
+      const pts = Array.from({ length: N }, (_, i) => {
+        const q = spin + i * 2 * Math.PI / N;
+        return `${(w / 2 + r * Math.cos(q)).toFixed(1)}px ${(h / 2 + r * Math.sin(q)).toFixed(1)}px`;
+      });
+      frames.push({ clipPath: `polygon(${pts.join(",")})` });
+    }
+    return el.animate(frames, { duration: 1250, easing: "linear", fill: "backwards", ...options });
+  }
+  function opening() {
+    const box = $("panels").firstElementChild;
+    if (still.matches || !box || !box.animate) return;
+    document.documentElement.classList.add("anim");
+    const w = box.clientWidth, h = box.clientHeight, im = box.querySelector("img"), ember = document.createElement("i");
+    ember.className = "ember";
+    box.prepend(ember);
+    iris(ember, w, h, { delay: 150 });
+    im.style.clipPath = "circle(0)";
+    const start = performance.now();
+    const show = () => {
+      const play = iris(im, w, h, { delay: Math.max(0, 370 - (performance.now() - start)) });
+      im.style.clipPath = "";
+      play.finished.catch(() => {}).then(() => ember.remove());
+    };
+    if (im.complete && im.naturalWidth) show();
+    else { im.addEventListener("load", show, { once: true }); im.addEventListener("error", () => { im.style.clipPath = ""; ember.remove(); }, { once: true }); }
+
+    // plus bas : chaque élément encore hors de l'écran apparaît quand on y arrive, une seule fois
+    const io = new IntersectionObserver((list) => {
+      for (const e of list) if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -12% 0px" });
+    for (const el of document.querySelectorAll("main h2, .services .lead, .svc li, .steps, .portrait, .about-text, .about-ig, .contact .lead, .ways, .form")) {
+      if (el.getBoundingClientRect().top < innerHeight) continue;
+      el.classList.add("rev");
+      io.observe(el);
+    }
+  }
+
   renderSite();
+  opening();
 }

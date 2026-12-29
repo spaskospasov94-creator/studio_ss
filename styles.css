@@ -169,23 +169,36 @@ code { font-size: .92em; }
 .hero-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; padding: 0 max(var(--pad), env(safe-area-inset-right, 0px)) 0 max(var(--pad), env(safe-area-inset-left, 0px)); }
 .sig { font-family: var(--wide); font-stretch: 125%; text-transform: uppercase; font-weight: 800; font-size: clamp(32px, 5.6vw, 92px); line-height: .95; letter-spacing: -.012em; }
 .sig .line { display: block; overflow: hidden; padding-bottom: .04em; }
-.sig .line > span { display: block; animation: line-up .9s var(--ease-expo) .1s both; }
+/* Le nom s'élargit comme un zoom : la largeur de la police est animée */
+.sig .line > span { display: block; white-space: nowrap; animation: line-up .8s var(--ease-expo) .05s both, zoom 1.5s var(--ease-expo) .15s both; }
 @keyframes line-up { from { transform: translateY(105%); } }
+@keyframes zoom { from { font-stretch: 62%; font-weight: 500; } }
 .sub { margin: 14px 0 0; max-width: 40em; color: var(--soft); font: 500 clamp(19px, 1.6vw, 24px)/1.35 var(--voice); text-wrap: pretty; }
 .actions { display: flex; align-items: center; gap: 12px; }
-.sub, .actions { animation: rise .7s var(--ease-expo) .25s both; }
+.sub { animation: rise .8s var(--ease-expo) .45s both; }
+.actions { animation: rise .8s var(--ease-expo) .6s both; }
+[data-page=accueil] .mark, [data-page=accueil] .menu-btn { animation: drop .7s var(--ease-expo) both; }
+@media (min-width: 901px) { [data-page=accueil] .top nav { animation: drop .7s var(--ease-expo) .1s both; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 .panels { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: var(--gap); min-height: 480px; }
 .panel:first-child:not(:last-child) { grid-row: span 2; }
-.panel { position: relative; display: block; overflow: hidden; background: var(--panel); text-decoration: none; isolation: isolate; animation: unveil 1s var(--ease-expo) both; }
-.panel:nth-child(2) { animation-delay: .08s; }
-.panel:nth-child(3) { animation-delay: .16s; }
-.panel:nth-child(4) { animation-delay: .24s; }
-@keyframes unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease, transform 1.2s var(--ease-out); }
-.panel img.on { opacity: 1; }
+.panel { position: relative; display: block; overflow: hidden; background: var(--panel); text-decoration: none; isolation: isolate; }
+.panel:nth-child(n+2) { animation: slide 1.2s var(--ease-expo) .45s both; }
+.panel:nth-child(3) { animation-delay: .6s; }
+.panel:nth-child(4) { animation-delay: .75s; }
+@keyframes slide { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.anim .panel:first-child { background: none; }
+.anim .panel:first-child::after { animation: fade .7s ease 1s backwards; }
+.ember { position: absolute; inset: 0; background: var(--accent); }
+.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: settle 2.4s var(--ease-expo) .3s backwards; transition: opacity 1.2s ease, transform 1.2s var(--ease-out), scale 1s linear 1.2s; }
+/* La photo affichée avance très lentement ; elle revient à sa taille une fois invisible */
+.panel img.on { opacity: 1; scale: 1.06; transition: opacity 1.2s ease, transform 1.2s var(--ease-out), scale 8s linear; }
+.hero.paused .panel img { transition: opacity 1.2s ease; }
+@keyframes settle { from { scale: 1.3; } }
 .panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 12, 11, .8), rgba(13, 12, 11, .42) 20%, transparent 46%); }
 .panel-text { position: absolute; z-index: 1; left: clamp(18px, 2vw, 30px); right: clamp(18px, 2vw, 30px); bottom: clamp(16px, 1.7vw, 26px); display: grid; gap: 4px; }
+.panel-text { animation: rise .9s var(--ease-expo) 1.1s both; }
 .panel:first-child .panel-text { left: max(var(--pad), env(safe-area-inset-left, 0px)); }
 .panel-text strong { font: 700 clamp(23px, 1.9vw, 30px)/1.1 var(--voice); text-wrap: balance; overflow-wrap: break-word; }
 .panel:first-child strong { font-size: clamp(28px, 2.8vw, 44px); }
@@ -232,8 +245,8 @@ code { font-size: .92em; }
   }
 }
 @keyframes drift { from { translate: 0 18px; } to { translate: 0 -18px; } }
-.tile img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease, transform .9s var(--ease-out); }
-.tile.in img { opacity: 1; }
+.tile img { width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.14; transition: opacity .7s ease, scale 1.6s var(--ease-expo), transform .9s var(--ease-out); }
+.tile.in img { opacity: 1; scale: 1; }
 .tile .cap {
   position: absolute; inset: auto 0 0; display: grid; gap: 2px; padding: 48px 16px 14px; text-align: left; color: var(--ink);
   background: linear-gradient(transparent, rgba(13, 12, 11, .78)); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .4s var(--ease-out);
@@ -504,6 +517,21 @@ dialog::backdrop { background: rgba(0, 0, 0, .85); }
   .filters button:focus-visible { outline-offset: -2px; }
   #galerie .s-head { gap: 8px; margin-bottom: 14px; }
 }
+
+/* Apparitions au défilement : app.js pose « rev » sur ce qui est encore hors de l'écran, puis « seen » */
+.anim .rev { transition: opacity .8s ease, translate 1s var(--ease-expo); }
+.anim .rev:not(.seen) { opacity: 0; translate: 0 34px; }
+.anim .svc .rev, .anim .rev.portrait { transition: none; }
+.anim .svc .rev:not(.seen), .anim .rev.portrait:not(.seen) { opacity: 1; translate: none; }
+.anim .rev .shot:not(.print), .anim .rev.portrait { transition: clip-path 1.2s var(--ease-expo); clip-path: inset(0); }
+.anim .rev:not(.seen) .shot:not(.print), .anim .rev.portrait:not(.seen) { clip-path: inset(100% 0 0 0); }
+.anim .rev .shot:not(.print) img, .anim .rev.portrait img { transition: scale 1.7s var(--ease-expo), transform .9s var(--ease-out); }
+.anim .rev:not(.seen) .shot:not(.print) img, .anim .rev.portrait:not(.seen) img { scale: 1.25; }
+.anim .rev h3, .anim .rev p { transition: opacity .7s ease .25s, translate .9s var(--ease-expo) .25s, color .2s; }
+.anim .rev:not(.seen) h3, .anim .rev:not(.seen) p { opacity: 0; translate: 0 20px; }
+/* Le tirage est posé sur la table */
+.anim .rev .print img { transition: rotate .9s var(--ease-expo), scale .9s var(--ease-expo), opacity .4s ease; }
+.anim .rev:not(.seen) .print img { opacity: 0; rotate: 7deg; scale: 1.18; }
 
 /* Mouvement réduit : tout s'affiche sans animation */
 @media (prefers-reduced-motion: reduce) {
